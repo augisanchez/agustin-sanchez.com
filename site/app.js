@@ -1,14 +1,16 @@
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* work table: the image slides to the active row and wipes to its project */
+/* work table: nothing is active until a row is hovered or focused. The image slides to the active row and wipes to its project, and wipes away when the pointer leaves */
 const work=$('.work');
 if(work){
-  const pv=$('.pv'),rows=$$('.row'),im=$$('.pv img');let cur=-1,y=0,to=0,raf=0;
+  const pv=$('.pv'),rows=$$('.row'),im=$$('.pv img');let cur=-1,y=0,to=0,raf=0,off=-1e3;
   const step=()=>{y+=(to-y)*(RM?1:.14);pv.style.transform=`translateY(${y}px)`;raf=Math.abs(to-y)>.3?requestAnimationFrame(step):0};
-  window.setRow=i=>{if(i===cur)return;im.forEach((e,j)=>{e.classList.toggle('was',j===cur);e.classList.toggle('on',j===i)});rows.forEach((r,j)=>r.classList.toggle('on',j===i));cur=i;
-    const r=rows[i].parentElement;to=Math.max(0,Math.min(r.offsetTop+r.offsetHeight/2-20-pv.offsetHeight/2,work.offsetHeight-pv.offsetHeight-40));raf||step()};
-  rows.forEach((r,i)=>{r.onpointerenter=e=>e.pointerType==='mouse'&&setRow(i);r.onfocus=()=>setRow(i)});
-  setRow(0);
+  window.setRow=i=>{if(i===cur)return;im.forEach((e,j)=>{e.classList.toggle('was',i>=0&&j===cur);e.classList.toggle('on',j===i)});rows.forEach((r,j)=>r.classList.toggle('on',j===i));const none=cur<0;cur=i;
+    if(i<0){off=performance.now();return}
+    const r=rows[i].parentElement;to=Math.max(0,Math.min(r.offsetTop+r.offsetHeight/2-20-pv.offsetHeight/2,work.offsetHeight-pv.offsetHeight-40));if(none&&performance.now()-off>500)y=to;raf||step()};
+  window.restRow=()=>setRow(rows.findIndex(r=>r.matches(':hover')&&matchMedia('(hover:hover)').matches||r.matches(':focus-visible')));
+  rows.forEach((r,i)=>{r.onpointerenter=e=>e.pointerType==='mouse'&&setRow(i);r.onfocus=()=>r.matches(':focus-visible')&&setRow(i);r.onblur=restRow});
+  work.onpointerleave=restRow;addEventListener('pageshow',e=>e.persisted&&!('onpagereveal' in window)&&restRow());
 }
 /* headline lines rise on first view */
 const big=$('.big[data-rise]');
@@ -20,7 +22,7 @@ const idOf=u=>{try{return new URL(u).pathname.split('/').pop().replace('.html','
 const tag=id=>{const r=work&&$(`.row[data-id="${id}"]`);if(!r)return;const i=$$('.row').indexOf(r);setRow(i);const th=$('.th',r);(th.offsetWidth?th:$('.pv')).style.viewTransitionName='cover';$('strong',r).style.viewTransitionName='title'};
 const untag=()=>$$('.th,.pv,.row strong').forEach(e=>e.style.viewTransitionName='');
 addEventListener('pageswap',e=>{if(e.viewTransition&&e.activation){tag(idOf(e.activation.entry.url));e.viewTransition.finished.finally(untag)}});
-addEventListener('pagereveal',e=>{if(e.viewTransition&&window.navigation?.activation?.from){tag(idOf(navigation.activation.from.url));e.viewTransition.finished.finally(untag)}});
+addEventListener('pagereveal',e=>{if(e.viewTransition&&window.navigation?.activation?.from){tag(idOf(navigation.activation.from.url));e.viewTransition.finished.finally(()=>{untag();work&&restRow()})}else work&&restRow()});
 /* videos play only in view */
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!RM?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.3});$$('video').forEach(v=>io.observe(v));
 /* photographs */
