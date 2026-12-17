@@ -221,3 +221,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;p
 .bleed .imp p,.bleed .sys,.bleed+.after .next em{font-size:var(--f-note)}.bleed .main p{font-size:var(--f-body)}.bleed .main p,.bleed .path p{max-width:none}
 .bleed .wed li{grid-template-columns:max(136px,8.2em) minmax(0,1fr);font-size:var(--f-body)}.bleed .tag{font-size:max(16px,.95em)}
 .bleed .facts div{grid-template-columns:max(5.4em,23%) minmax(0,1fr)}
+
+/* Team plate: titles share a line and text shares a line across each row. An odd last person takes the full row */
+.crew ul{row-gap:clamp(40px,6vh,64px)}.crew strong{font-size:var(--f-lead);letter-spacing:-.035em;line-height:1.08;text-wrap:pretty}
+.crew li p{margin-top:10px;max-width:none}
+@media (min-width:800px){.crew strong{font-size:calc(var(--f-lead)*.82)}.crew ul{row-gap:0}.crew li{display:grid;grid-row:span 2;grid-template-rows:subgrid;align-content:start}
+.crew li p{margin:12px 0 clamp(48px,7vh,72px);font-size:calc(var(--f-body)*.86)}.crew li:last-child:nth-child(odd){grid-column:1/-1}.crew li:last-child p,.crew li:nth-last-child(2):nth-child(odd) p{margin-bottom:0}}
