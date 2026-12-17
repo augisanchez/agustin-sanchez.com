@@ -1,10 +1,43 @@
 {
   "images": {
-    "sizes": [480, 828, 1200, 1600, 2048],
-    "formats": ["image/avif", "image/webp"],
+    "sizes": [
+      480,
+      828,
+      1200,
+      1600,
+      2048
+    ],
+    "formats": [
+      "image/avif",
+      "image/webp"
+    ],
     "minimumCacheTTL": 2678400
   },
   "redirects": [
-    { "source": "/work/portraits.html", "destination": "/work/photography.html", "permanent": true }
+    {
+      "source": "/work.html",
+      "destination": "/#work",
+      "permanent": false
+    },
+    {
+      "source": "/work/archa.html",
+      "destination": "/work/allcampus.html",
+      "permanent": false
+    },
+    {
+      "source": "/work/design-direction.html",
+      "destination": "/work/studio-leadership.html",
+      "permanent": false
+    },
+    {
+      "source": "/work/photography.html",
+      "destination": "/photography.html",
+      "permanent": false
+    },
+    {
+      "source": "/work/portraits.html",
+      "destination": "/photography.html",
+      "permanent": false
+    }
   ]
 }
