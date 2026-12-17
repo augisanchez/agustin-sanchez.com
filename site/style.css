@@ -221,3 +221,20 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;p
 .bleed .imp p,.bleed .sys,.bleed+.after .next em{font-size:var(--f-note)}.bleed .main p{font-size:var(--f-body)}.bleed .main p,.bleed .path p{max-width:none}
 .bleed .wed li{grid-template-columns:max(136px,8.2em) minmax(0,1fr);font-size:var(--f-body)}.bleed .tag{font-size:max(16px,.95em)}
 .bleed .facts div{grid-template-columns:max(5.4em,23%) minmax(0,1fr)}
+
+/* Team plate: titles share a line and text shares a line across each row. An odd last person takes the full row */
+.crew ul{row-gap:clamp(40px,6vh,64px)}.crew strong{font-size:var(--f-lead);letter-spacing:-.035em;line-height:1.08;text-wrap:pretty}
+.crew li p{margin-top:10px;max-width:none}
+@media (min-width:800px){.crew strong{font-size:calc(var(--f-lead)*.82)}.crew ul{row-gap:0}.crew li{display:grid;grid-row:span 2;grid-template-rows:subgrid;align-content:start}
+.crew li p{margin:12px 0 clamp(48px,7vh,72px);font-size:calc(var(--f-body)*.86)}.crew li:last-child:nth-child(odd){grid-column:1/-1}.crew li:last-child p,.crew li:nth-last-child(2):nth-child(odd) p{margin-bottom:0}}
+
+/* AllCampus: before and after, side by side. Gaps on the left, one solid day on the right */
+.two-up{display:grid;gap:clamp(44px,7vh,64px) clamp(28px,5vw,72px)}@media (min-width:700px){.two-up{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bleed .day h4,.bleed .day .slots+h4{font-size:calc(var(--f-lead)*.82);margin:0}.day .two-up p{font-size:calc(var(--f-body)*.86);line-height:1.4;margin-top:8px}
+.calls{display:grid;gap:4px;height:clamp(150px,15vw,216px);margin-top:clamp(20px,2.4vw,32px)}.calls .slots{gap:4px}.calls .slots i{height:auto;padding:0;border:0;background:#D5D8DD}.calls .slots .on{background:var(--blue)}
+
+/* Case study titles, one step lighter. The largest goes a touch further, because the same weight looks heavier at that size */
+.case .big{font-weight:560}.case .desc{font-weight:500}
+.case .t h3,.case .t h4,.case .t .k,.case h4,.imp h3,.imp h4,.sys h4,.case .sys strong,.so,.path h4,.path h5,.goal div strong,.wed strong,.crew strong,.fq blockquote,.story .party figcaption,.after .next strong{font-weight:600}
+/* the description under a section title: smaller than the body text */
+.case .t .lead{font-weight:500}.case .t .k{font-size:max(17px,calc(var(--f-body)*.8));line-height:1.4;letter-spacing:-.012em}.case .t h3+.k{margin-top:.75em}.case .t .k+p{margin-top:1em}
