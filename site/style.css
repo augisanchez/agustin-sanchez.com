@@ -1,3 +1,5 @@
+/* stand-in while Archivo loads: Arial scaled to Archivo's width, so text does not reflow when the font arrives */
+@font-face{font-family:'Archivo fallback';src:local('Arial'),local('ArialMT'),local('Helvetica');size-adjust:97.9%}
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
 /* type scale, 1.5 between steps at desktop: 18 note, 27 body, 40 lead, 60 section, 86 title, 128 quote.
@@ -5,7 +7,7 @@
 --f-note:clamp(15px,1.3vw,18px);--f-body:clamp(18px,1.98vw,27px);--f-lead:clamp(25px,2.95vw,40px);--f-sec:clamp(34px,4.4vw,60px);--f-title:clamp(40px,6vw,86px);--f-quote:clamp(40px,8.8vw,128px);--measure:29.5em;
 --ink:#0E1116;--paper:#E9EAEC;--mid:#50555F;--blue:#0A4FB0;--hi:#FFE14A;--p:clamp(20px,4vw,64px);--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1)}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--paper);color:var(--ink);font:400 18px/1.45 'Archivo',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.45 'Archivo','Archivo fallback',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img,video{display:block;max-width:100%}a{color:inherit}ul{list-style:none}button{font:inherit;color:inherit;background:none;border:0}
 :focus-visible{outline:2px solid var(--blue);outline-offset:4px}[tabindex="-1"]:focus{outline:0}
 .skip{position:fixed;left:20px;top:-60px;z-index:50;background:var(--ink);color:#fff;padding:10px 14px}.skip:focus{top:10px}
@@ -71,11 +73,12 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;p
 
 @media (prefers-reduced-motion:no-preference){
 @view-transition{navigation:auto}
-.ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}.ln>span{display:block;animation:rise .9s var(--out) both;animation-delay:calc(var(--i)*70ms)}
+.ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}.ln>span{display:block;animation:rise .6s var(--out) both;animation-delay:calc(var(--i)*55ms)}
 @keyframes rise{from{transform:translateY(105%)}to{transform:none}}
-::view-transition-group(cover),::view-transition-group(title){animation-duration:.6s;animation-timing-function:var(--io)}
-::view-transition-old(cover),::view-transition-new(cover){width:100%;height:100%;object-fit:cover}
-::view-transition-old(root){animation-duration:.2s}::view-transition-new(root){animation-duration:.35s}}
+::view-transition-old(root){animation-duration:.15s}::view-transition-new(root){animation-duration:.2s}
+.wv{animation:wave .45s var(--out) both;animation-delay:calc(var(--w)*55ms + 60ms)}
+@keyframes wave{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+dialog[open],dialog[open]::backdrop{animation:fade .18s ease-out}@keyframes fade{from{opacity:0}}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}html{scroll-behavior:auto}}
 
 .snd{position:relative}.snd video{display:block;aspect-ratio:4/5;object-fit:cover}

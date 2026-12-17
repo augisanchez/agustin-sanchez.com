@@ -17,16 +17,12 @@ const big=$('.big[data-rise]');
 if(big&&!RM)document.fonts.ready.then(()=>{const t=big.textContent.trim();big.setAttribute('aria-label',t);big.innerHTML=t.split(' ').map(w=>`<i style="font-style:normal">${w}</i>`).join(' ');
   const L=[];let top=null;$$('i',big).forEach(e=>{if(e.offsetTop!==top){L.push([]);top=e.offsetTop}L.at(-1).push(e.textContent)});
   big.innerHTML=L.map((l,i)=>`<span class="ln" aria-hidden="true"><span style="--i:${i}">${l.join(' ')}</span></span>`).join('');addEventListener('resize',()=>big.textContent=t,{once:true})});
-/* carry the picture and title between table and case */
-const idOf=u=>{try{return new URL(u).pathname.split('/').pop().replace('.html','')}catch{return''}};
-const tag=id=>{const r=work&&$(`.row[data-id="${id}"]`);if(!r)return;const i=$$('.row').indexOf(r);setRow(i);const th=$('.th',r);(th.offsetWidth?th:$('.pv')).style.viewTransitionName='cover';$('strong',r).style.viewTransitionName='title'};
-const untag=()=>$$('.th,.pv,.row strong').forEach(e=>e.style.viewTransitionName='');
-addEventListener('pageswap',e=>{if(e.viewTransition&&e.activation){tag(idOf(e.activation.entry.url));e.viewTransition.finished.finally(untag)}});
-addEventListener('pagereveal',e=>{if(e.viewTransition&&window.navigation?.activation?.from){tag(idOf(navigation.activation.from.url));e.viewTransition.finished.finally(()=>{untag();work&&restRow()})}else work&&restRow()});
+/* home: keep the hover picture in step after a page swap */
+work&&addEventListener('pagereveal',()=>restRow());
 /* videos play only in view */
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!RM?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.3});$$('video').forEach(v=>io.observe(v));
 /* photographs */
-const d=$('dialog');if(d){const di=$('img',d);$$('.wall button').forEach(b=>b.onclick=()=>{const s=$('img',b),open=()=>{s.style.viewTransitionName='';di.src=s.src;di.alt=s.alt;di.style.viewTransitionName='photo';d.showModal()};if(RM||!document.startViewTransition)return open();s.style.viewTransitionName='photo';document.startViewTransition(open)});d.onclick=()=>d.close()}
+const d=$('dialog');if(d){const di=$('img',d);$$('.wall button').forEach(b=>b.onclick=()=>{const s=$('img',b);di.src=s.src;di.alt=s.alt;d.showModal()});d.onclick=()=>d.close()}
 
 /* music clips: silent until asked, only one with sound at a time */
 $$('.snd button').forEach(b=>{
@@ -61,3 +57,5 @@ if(bars.length){
   addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(upd)},{passive:true});
   addEventListener('resize',size);size();
 }
+/* first screen arrives as one short wave: the blocks in view fade up in order, the rest of the page is already there */
+if(!RM){let w=0;const vh=innerHeight;$$('main>:not(h1.big),main>article>:not(h1.big),.work li').forEach(e=>{if(e.querySelector('.work li')||w>9)return;const r=e.getBoundingClientRect();if(r.top<vh&&r.bottom>0){e.style.setProperty('--w',w++);e.classList.add('wv')}})}
