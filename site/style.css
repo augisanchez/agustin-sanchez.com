@@ -238,3 +238,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;p
 .case .t h3,.case .t h4,.case .t .k,.case h4,.imp h3,.imp h4,.sys h4,.case .sys strong,.so,.path h4,.path h5,.goal div strong,.wed strong,.crew strong,.fq blockquote,.story .party figcaption,.after .next strong{font-weight:600}
 /* the description under a section title: smaller than the body text */
 .case .t .lead{font-weight:500}.case .t .k{font-size:max(17px,calc(var(--f-body)*.8));line-height:1.4;letter-spacing:-.012em}.case .t h3+.k{margin-top:.75em}.case .t .k+p{margin-top:1em}
+
+/* Role and collaboration: one yellow section, same build as Impact. What I did, who I worked with, what came of it */
+.crew{margin-top:clamp(150px,26vh,280px);padding:clamp(56px,10vh,110px) var(--p) clamp(64px,11vh,120px)}.crew+.imp{margin-top:0}
+.crew .tag{background:#000;color:var(--hi)}.crew h3{font-weight:600;font-size:var(--f-sec);letter-spacing:-.045em;line-height:1.02;text-wrap:balance;margin-top:18px}
+.crew h4{font-size:var(--f-lead);letter-spacing:-.035em;line-height:1.08}.rl p{font-size:var(--f-body);line-height:1.5;margin-top:1em;text-wrap:pretty}.rl .k{font-weight:600;font-size:max(17px,calc(var(--f-body)*.8));line-height:1.4;letter-spacing:-.012em;margin-top:.75em}.rl h4+p{margin-top:.5em}
+.crew>h4{margin:clamp(64px,10vh,104px) 0 clamp(28px,4.5vh,44px)}.crew ul+.rl{margin-top:clamp(64px,10vh,104px)}
+.crew h4{text-wrap:balance}.crew li strong{font-size:var(--f-body);letter-spacing:-.025em;line-height:1.2}.crew li p{font-size:max(17px,calc(var(--f-body)*.86));margin-top:6px}
