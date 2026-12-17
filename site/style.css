@@ -208,3 +208,16 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;p
 .part h4,.day .slots+h4{border:0;padding-top:0}.part .t *+h4{margin-top:2.4em}.part .t>h4:first-child{margin-top:0}
 .bar,.bar.stuck{border:0}
 .sys .rec li{border:0;padding:5px 0}
+
+/* Story case studies: one column and larger text.
+   --col is the one column: titles, text and pictures share it. It is measured in body text, so a line holds about 65
+   characters from tablet up, whatever the size. Every size grows in a straight line with the window. */
+.bleed,.bleed+.after{
+--f-note:clamp(17px,15.5px + .35vw,22px);--f-body:clamp(20px,16.9px + 1.05vw,36px);--f-lead:clamp(27px,22px + 1.55vw,50px);--f-sec:clamp(33px,26px + 2.06vw,63px);--f-title:clamp(40px,30px + 3.55vw,92px);--f-quote:clamp(42px,20px + 6vw,132px);
+--col:calc(var(--f-body)*32);--p:max(clamp(20px,4vw,64px),calc(50% - var(--col)/2));--body:100%;font-size:var(--f-note)}
+.bleed .desc{font-size:var(--f-lead);line-height:1.18;letter-spacing:-.03em;max-width:none;text-wrap:pretty}
+.bleed .t .lead{font-size:calc(var(--f-lead)*1.12);line-height:1.14;font-weight:500}
+.bleed figcaption{max-width:none!important}.bleed .facts dd{max-width:none}
+.bleed .imp p,.bleed .sys,.bleed+.after .next em{font-size:var(--f-note)}.bleed .main p{font-size:var(--f-body)}.bleed .main p,.bleed .path p{max-width:none}
+.bleed .wed li{grid-template-columns:max(136px,8.2em) minmax(0,1fr);font-size:var(--f-body)}.bleed .tag{font-size:max(16px,.95em)}
+.bleed .facts div{grid-template-columns:max(5.4em,23%) minmax(0,1fr)}
