@@ -276,3 +276,6 @@ background:repeating-linear-gradient(-45deg,var(--ink) 0 1.5px,transparent 1.5px
 .bleed .imp h4{font-size:calc(var(--f-lead)*1.12)}
 .d>div:has(>:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:599px){.d>div:has(>:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}}
 .bleed .cover{margin-inline:var(--pi) calc(var(--pi) + var(--sh));aspect-ratio:auto;overflow:visible}.bleed .cover img{aspect-ratio:16/9;height:auto;object-fit:cover}
+/* home: the scope line is part of the first screen. Beside the top of the portrait on desktop, above it on a phone */
+.who{align-items:start}
+@media (max-width:820px){.who>div{order:-1}}
