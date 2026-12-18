@@ -261,7 +261,7 @@ dialog[open],dialog[open]::backdrop{animation:fade .18s ease-out}@keyframes fade
    Headers 25% larger. Pictures run a little wider than the text, so a screenshot reads as a picture and not more text.
    Every picture carries the same shadow: offset down and right at 45°, drawn as diagonal lines */
 .bleed,.bleed+.after{--f-sec:clamp(41px,32.5px + 2.58vw,79px);--f-title:clamp(48px,37.5px + 4.44vw,115px);--f-h4:calc(var(--f-lead)*1.25);
---ow:calc(clamp(20px,4vw,64px) - 10px);--pi:max(10px,calc(var(--p) - var(--ow)));--sh:clamp(8px,.9vw,16px)}
+--ow:calc(clamp(20px,4vw,64px) - 10px);--pi:max(10px,calc(var(--p) - var(--ow)));--sh:clamp(4px,.45vw,8px)}
 .bleed .t h4,.bleed .crew>h4,.bleed .crew .rl h4{font-size:var(--f-h4)}
 .bleed .day h4,.bleed .day .slots+h4{font-size:calc(var(--f-h4)*.82)}
 .bleed .imp h3{font-size:var(--f-title)}
@@ -270,6 +270,7 @@ dialog[open],dialog[open]::backdrop{animation:fade .18s ease-out}@keyframes fade
 .sh{display:block;position:relative;isolation:isolate}
 .sh>img,.sh>video{display:block;position:relative;z-index:1}
 .sh:after{content:"";position:absolute;inset:var(--sh) calc(-1*var(--sh)) calc(-1*var(--sh)) var(--sh);z-index:0;
+box-sizing:border-box;border:1.5px solid var(--ink);
 background:repeating-linear-gradient(-45deg,var(--ink) 0 1.5px,transparent 1.5px 6px)}
 .story figure figcaption{margin-top:calc(var(--sh) + 14px)}
 .story :is(.d,.p,.ba)>div{gap:calc(var(--sh) + clamp(12px,1.6vw,24px))}.story .grid{gap:calc(var(--sh) + clamp(6px,.9vw,12px))}
@@ -279,3 +280,4 @@ background:repeating-linear-gradient(-45deg,var(--ink) 0 1.5px,transparent 1.5px
 /* home: the scope line is part of the first screen. Beside the top of the portrait on desktop, above it on a phone */
 .who{align-items:start}
 @media (max-width:820px){.who>div{order:-1}}
+@media (min-width:900px){.tiles:has(>li:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
