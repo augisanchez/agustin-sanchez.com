@@ -1177,3 +1177,23 @@ main:has(>.lost.full)+footer{display:none}
 .read i{position:absolute;top:0;left:0;right:0;height:calc(var(--read,0) * 100%);background:radial-gradient(circle,var(--acc) 1.1px,transparent 1.6px) 1px 1px/4px 4px,var(--paper);box-shadow:0 2px 0 var(--acc)}
 .up .read{top:calc(6px + 14px)}  /* nav hidden: the bar grows up to just under the top strip */
 @media print,(max-width:560px){.read{display:none}}  /* phones have no registration column and images run to the edge */
+
+/* AllCampus blueprint diagrams (dg.py ac-friction, ac-day). Outline = before/the work, hatch band = getting to the work, solid = new. */
+.dgx.fx ul{list-style:none;margin:0;padding:0;display:grid;gap:clamp(14px,1.6vw,20px)}
+.dgx.fx li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3em;align-items:center;gap:clamp(12px,2vw,28px)}
+.dgx.fx .dts{display:flex;flex-wrap:wrap;gap:6px}
+.dgx.fx .dts i{width:14px;height:14px;border:1.5px solid var(--ink);border-radius:50%;box-sizing:border-box}
+.dgx.fx b{font-weight:700;font-size:var(--f-copy);text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.dgx.fx li{grid-template-columns:minmax(0,1fr) 3em}.dgx.fx li>.mk{grid-column:1/-1}}
+.dgx.bp .bpr+.bpr{margin-top:clamp(28px,3vw,44px)}
+.dgx.bp .rh{margin-bottom:10px}
+.dgx.bp .bpc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1vw,14px);align-items:start}
+.dgx.bp ol{list-style:none;margin:0;padding:0;display:grid;gap:clamp(6px,.7vw,10px)}
+.case .dgx.bp li{position:relative;outline:1.5px solid var(--ink);outline-offset:-1.5px;padding:clamp(10px,1vw,14px);font-size:calc(var(--f-body)*.72);line-height:1.3;font-weight:600;min-height:64px;box-sizing:border-box}
+.case .dgx.bp li.sg{outline:0;min-height:0;padding:0 0 2px;font:500 var(--f-micro)/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.case .dgx.bp li.x{padding-left:calc(clamp(10px,1vw,14px) + 12px);font-weight:500}
+.dgx.bp li.x::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--hatch);border-right:1px solid var(--ink)}
+.dgx.bp .one{background:var(--result);color:var(--paper);font-weight:700;font-size:calc(var(--f-body)*.8);line-height:1.3;padding:clamp(12px,1.2vw,16px);margin-bottom:clamp(8px,1vw,14px)}
+@media (max-width:760px){.dgx.bp .bpc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:420px){.dgx.bp .bpc{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.case .dgx.bp li{min-height:0}}
