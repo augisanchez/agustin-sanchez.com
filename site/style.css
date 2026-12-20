@@ -1121,3 +1121,5 @@ main:has(>.lost)+footer{margin-top:0}
 @media (min-width:561px){html{scroll-padding-top:112px}}
 /* About on narrow screens: space between the portrait and the heading */
 @media (max-width:820px){.ab-open{row-gap:clamp(24px,4vh,36px)}}
+/* Contact email can break on the smallest screens */
+.sec.hello a[href^=mailto]{overflow-wrap:anywhere}

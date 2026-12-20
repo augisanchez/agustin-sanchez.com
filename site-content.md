@@ -175,7 +175,7 @@ ELSEWHERE.
 
 ### Contact
 If you want to work together, reach out directly.
-hello@agustin-sanchez.com
+agustin.sanchez@gmail.com
 
 ### Links
 
