@@ -1138,3 +1138,8 @@ main a:not(.btn):not(.next):not(.row),.case .t a{color:var(--acc);text-decoratio
 /* Results in drawings: SVG fills follow --result. Component results use --result at their source rules. */
 .draw svg [fill=currentColor],.dgx svg [fill=currentColor]{fill:var(--result)}
 .draw svg .ys{stroke:var(--result)}
+/* Annotation pinned to an illustration: mono, boxed tag, hairline leader. Reads as a note on the drawing, not body copy. */
+.path .lay:has(.pnote){position:relative}
+.path .pnote{font:500 var(--f-micro)/1.5 var(--mono);text-transform:uppercase;letter-spacing:.06em;max-width:32ch;margin:0 0 16px;padding:0 0 0 12px;border-left:1px solid var(--ink);color:var(--ink)}
+.path .pnote span{display:inline-block;margin-right:8px;padding:0 5px;border:1px solid var(--ink);font-weight:600}
+@media (min-width:900px){.path .pnote{position:absolute;top:4px;right:0;margin:0}}
