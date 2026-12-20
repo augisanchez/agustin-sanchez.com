@@ -43,6 +43,11 @@
       "source": "/plastic-palms-radio/:path*",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/plastic-palms-radio/",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }
