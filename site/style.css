@@ -1143,3 +1143,14 @@ main a:not(.btn):not(.next):not(.row),.case .t a{color:var(--acc);text-decoratio
 .path .pnote{font:500 var(--f-micro)/1.5 var(--mono);text-transform:uppercase;letter-spacing:.06em;max-width:32ch;margin:0 0 16px;padding:0 0 0 12px;border-left:1px solid var(--ink);color:var(--ink)}
 .path .pnote span{display:inline-block;margin-right:8px;padding:0 5px;border:1px solid var(--ink);font-weight:600}
 @media (min-width:900px){.path .pnote{position:absolute;top:4px;right:0;margin:0}}
+/* Dot shadow on every framed picture: home and about portraits, studio hero, photography prints */
+.ab-side .sh{max-width:520px}
+.who .sh,.ab-side .sh{margin-right:var(--sh);margin-bottom:var(--sh)}
+.wall{column-gap:calc(16px + var(--sh))}
+.wall button.sh{margin-bottom:calc(16px + var(--sh))}
+.bleed .cover.dots{margin-inline:var(--pi) calc(var(--pi) + var(--sh))}
+/* TPJ system diagrams: titles read as subsection heads (same as .t h4), not as new sections */
+.case .sys h4{font-size:var(--f-copy);letter-spacing:-.02em;line-height:1.2}
+.case .sys .so{font-size:var(--f-copy);line-height:1.55;letter-spacing:0}
+.case .sys .pt+.pt{margin-top:clamp(56px,8vh,96px)}
+.case .sys .fin strong{font-size:var(--f-copy);line-height:1.2;letter-spacing:-.02em}
