@@ -2,7 +2,7 @@
 
 Product Design Leader
 
-Miami, FL | hello@agustin-sanchez.com | agustin-sanchez.com | linkedin.com/in/agustinsanchez
+Miami, FL | agustin.sanchez@gmail.com | agustin-sanchez.com | linkedin.com/in/agustinsanchez
 
 ## Summary
 

@@ -15,7 +15,7 @@ same_as:
   - https://thephotographicjournal.com
   - https://byagustin.medium.com
   - https://www.youtube.com/@augisanchez
-email: hello@agustin-sanchez.com
+email: agustin.sanchez@gmail.com
 updated: 2026-12-19
 ---
 
