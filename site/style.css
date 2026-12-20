@@ -1197,3 +1197,24 @@ main:has(>.lost.full)+footer{display:none}
 @media (max-width:760px){.dgx.bp .bpc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media (max-width:420px){.dgx.bp .bpc{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.case .dgx.bp li{min-height:0}}
+
+/* AllCampus full blueprint (dg.py ac-blueprint): stages across, lanes down. Circle = one flagged pain point, small outline square = one system. */
+.dgx.bpf .g{display:grid;grid-template-columns:minmax(0,11em) repeat(6,minmax(0,1fr));gap:0 clamp(8px,1vw,14px);align-items:start;padding:clamp(12px,1.2vw,16px) 0;border-top:1px solid var(--ink)}
+.dgx.bpf .g.hd{border-top:0;padding-top:0}
+.dgx.bpf .g.hd .mk{padding-bottom:2px}
+.dgx.bpf .vis{border-top:1px dashed var(--ink);margin-top:-1px}
+.dgx.bpf .vis+.g{border-top:0}
+.dgx.bpf .g.sub{border-top:0;padding-top:0}
+.case .dgx.bpf .stu{font-size:calc(var(--f-body)*.72);line-height:1.3;font-weight:600}
+.dgx.bpf .sp{grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px clamp(12px,1.4vw,20px)}
+.case .dgx.bpf .sp p{font-size:calc(var(--f-body)*.72);line-height:1.3}
+.dgx.bpf .dts,.dgx.bpf .sq{display:flex;flex-wrap:wrap;gap:5px}
+.dgx.bpf .dts i{width:13px;height:13px;border:1.5px solid var(--ink);border-radius:50%;box-sizing:border-box}
+.dgx.bpf .sq i{width:9px;height:9px;border:1px solid var(--ink);box-sizing:border-box}
+@media (max-width:760px){.dgx.bpf .g{grid-template-columns:minmax(0,1fr);gap:8px}.dgx.bpf .g.hd{display:none}
+.dgx.bpf .sp{grid-column:auto}
+.case .dgx.bpf .stu,.dgx.bpf .cl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:center}
+.case .dgx.bpf .stu::before,.dgx.bpf .cl::before{content:attr(data-c);font:500 var(--f-micro)/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.case .dgx.bpf .stu{font-weight:600}.dgx.bpf .e{display:none}}
+.case .dgx.bpf .g p.stu,.case .dgx.bpf .sp p,.case .dgx.bp li:not(.sg){font-size:var(--f-note)}
+.case .dgx.bp .one{font-size:var(--f-copy)}
