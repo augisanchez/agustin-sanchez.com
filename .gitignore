@@ -8,10 +8,6 @@ leadership-photo.jpg
 # Keep private/scratch docs out by name if needed.
 8th-light-ai-pricing-summary.md
 
-# Astro build cache (source only — built output in /plastic-palms-radio is kept)
-plastic-palms-radio-source/dist/
-plastic-palms-radio-source/.astro/
-plastic-palms-radio-source/node_modules/
 
 # Audio files — too large for GitHub, upload to server separately
 *.mp3

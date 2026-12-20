@@ -38,6 +38,11 @@
       "source": "/work/portraits.html",
       "destination": "/photography.html",
       "permanent": false
+    },
+    {
+      "source": "/plastic-palms-radio/:path*",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }
