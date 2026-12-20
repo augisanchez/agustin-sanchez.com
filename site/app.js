@@ -92,3 +92,8 @@ if(!RM){let w=0;const vh=innerHeight;$$('main>:not(h1.big),main>article>:not(h1.
   if(window.ResizeObserver)new ResizeObserver(soon).observe(document.body);
   if(document.fonts)document.fonts.ready.then(soon);
 })();
+
+/* reading progress on articles: a hatched track that fills with ultramarine dots as you scroll */
+if($('.case,.note')){const r=document.createElement('div'),de=document.documentElement;let t=0;r.className='read';r.setAttribute('aria-hidden','true');r.innerHTML='<i></i>';document.body.prepend(r);
+  const u=()=>{t=0;const m=de.scrollHeight-innerHeight;r.style.setProperty('--read',m>0?Math.min(1,Math.max(0,scrollY/m)).toFixed(4):0)};
+  addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(u)},{passive:true});addEventListener('resize',u);u()}
