@@ -534,11 +534,12 @@ body:has(.case) .tag{color:var(--ink)}
 .case .facts{padding-bottom:clamp(8px,1.5vh,16px)}
 .case .story>.t:first-child{margin-top:0;padding-top:clamp(40px,6vh,72px);padding-bottom:clamp(56px,9vh,100px)}
 /* body: big type keeps the width, reading copy drops to book size in a column offset right */
-.case .part .t>:is(p:not(.k):not(.tag),h4,ul,ol,dl){font-size:var(--f-copy);line-height:1.55;letter-spacing:0;max-width:34em;margin-left:auto}
-.case .part .t>h4{font-size:calc(var(--f-copy)*1.35);line-height:1.2;letter-spacing:-.02em}
+.case .part .t>:is(p:not(.k):not(.tag),ul,ol,dl){font-size:var(--f-copy);line-height:1.55;letter-spacing:0;max-width:34em;margin-left:auto}
+.case .part .t>h4{max-width:34em;margin-left:auto}
 .case .part .t>:is(p,h4)+:is(p,ul,ol){margin-top:.8em}
 .case .part .t>.k{max-width:22em}
-.case .crew .rl>:is(p:not(.k),h4,ul,ol){font-size:var(--f-copy);line-height:1.55;letter-spacing:0;max-width:34em;margin-left:auto}
+.case .crew .rl>:is(p:not(.k),ul,ol){font-size:var(--f-copy);line-height:1.55;letter-spacing:0;max-width:34em;margin-left:auto}
+.case .crew .rl>h4{max-width:34em;margin-left:auto}
 .case .crew li p{font-size:var(--f-copy);line-height:1.5}
 @media (max-width:820px){.case .crew .rl>:is(p:not(.k),h4,ul,ol){max-width:none;margin-left:0}}
 @media (max-width:820px){.case .part .t>:is(p:not(.k):not(.tag),h4,ul,ol,dl){max-width:none;margin-left:0}}
@@ -1154,3 +1155,7 @@ main a:not(.btn):not(.next):not(.row),.case .t a{color:var(--acc);text-decoratio
 .case .sys .so{font-size:var(--f-copy);line-height:1.55;letter-spacing:0}
 .case .sys .pt+.pt{margin-top:clamp(56px,8vh,96px)}
 .case .sys .fin strong{font-size:var(--f-copy);line-height:1.2;letter-spacing:-.02em}
+/* Subsection heads: one size, clearly a title on their own (between the lead line and the section title) */
+body:has(.case){--f-sub:calc(var(--f-copy)*1.6)}
+.case .part .t>h4,.case .crew .rl>h4,.case .sys h4{font-size:var(--f-sub);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+.case .part .t>h4{margin-top:2.2em}
