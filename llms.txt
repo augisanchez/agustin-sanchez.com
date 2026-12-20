@@ -1,0 +1,42 @@
+# Agustin Sanchez
+
+> Product design leader in Miami, Florida, United States (Eastern Time). Design Director at 8th Light, a software consultancy, leading the design studio: a team of four designers across the US and UK. More than 20 years in product design, design leadership, design systems and AI product design, across healthcare, education, financial services, sports and creative tools.
+
+Key facts, each sourced from the resume and case studies on this site:
+
+- Current role: Design Director, 8th Light (2025 to now). Promoted from Principal Designer. Since August 2026, leads the design studio.
+- Team leadership: leads four designers across the US and UK. Earlier, directed a team of 4 to 6 designers at Wayfinder (2013 to 2022).
+- Organization building: wrote an eight-level design career framework with competencies and an AI expectation. Designed a six-course AI fluency curriculum for designers.
+- Business: client lead on design-led pursuits. Two design-led engagements won in two months.
+- Product outcomes: led product design on a 0-to-1 chronic pain therapy product (Healing Track) that went live a week ahead of plan and shipped an AI coach first prototyped by Agustin. Reframed a CRM refresh into a platform restructure at AllCampus: 20 to 30% more advisor calls and 25% faster advisor onboarding (client-reported).
+- Practice: product strategy, user research, service design, design systems, interaction design, conversation design for AI products, prototyping in HTML, CSS and React, accessibility.
+- Also: founder and publisher of The Photographic Journal since 2011.
+
+## Profile and resume
+
+- [Profile for agents](https://www.agustin-sanchez.com/profile.md): the facts above, in more detail, in Markdown
+- [Resume, Markdown](https://www.agustin-sanchez.com/resume/resume.md): full work history, plain text
+- [Resume, PDF](https://www.agustin-sanchez.com/resume/agustin-sanchez-resume.pdf)
+- [Resume, JSON Resume schema](https://www.agustin-sanchez.com/resume/resume.json)
+
+## Case studies
+
+- [Leading a design studio through change](https://www.agustin-sanchez.com/work/studio-leadership.html): design leadership, staffing, career framework, AI curriculum
+- [Healing Track](https://www.agustin-sanchez.com/work/healing-track.html): 0-to-1 digital health product with an AI coach
+- [AllCampus](https://www.agustin-sanchez.com/work/allcampus.html): platform restructure for education-benefits advisors
+- [A genomics company's first product](https://www.agustin-sanchez.com/work/genomics.html): design direction on a life sciences product, built as working software in seven weeks
+- [The Photographic Journal](https://www.agustin-sanchez.com/work/the-photographic-journal.html): rebuild of an independent publication
+- [Creative cross-training](https://www.agustin-sanchez.com/work/cross-training.html): photography, music and woodworking, and what they teach about leading design
+
+## Contact
+
+- Email: hello@agustin-sanchez.com
+- LinkedIn: https://www.linkedin.com/in/agustinsanchez
+- Instagram: https://www.instagram.com/augi_sanchez/
+- The Photographic Journal: https://thephotographicjournal.com
+- Medium: https://byagustin.medium.com
+- YouTube: https://www.youtube.com/@augisanchez
+
+## Optional
+
+- [Photography](https://www.agustin-sanchez.com/photography.html)
