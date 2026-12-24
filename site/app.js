@@ -56,6 +56,21 @@ if($('.case,.note')){const r=document.createElement('div'),de=document.documentE
     items(f).forEach(e=>{const b=e.getBoundingClientRect();if(b.width*b.height<4||b.right<r.left||b.left>r.right){e.classList.remove('wq');return}e.classList.add('wq');e.style.setProperty('--d',Math.round(Math.max(0,(b.left-r.left)/W*.55+(b.top-r.top)/H*.45)*1100)+'ms')})};
   fs.forEach(f=>items(f).forEach(e=>e.classList.add('wq')));
   const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){go(e.target);e.target.classList.add('in');o.unobserve(e.target)}}),{rootMargin:'0px 0px -15% 0px'});fs.forEach(f=>o.observe(f))}}
+/* everything else arrives the same way. Objects (cards, facts, frames, photographs, people, results) fade up in a short wave, left to right, then down.
+   Reading text never moves. Runs once per object, and only for things still below the first screen when the page has already painted. */
+{const G=[['.work .pj','.po>*'],['.sec>h2,.set>h2'],['.roles .job'],['.hello .hi','h2,p'],['.facts>div'],['.story h3,.crew h3,.imp h3'],['.ex .fr'],['figure.w:not(.ex)'],['figure.d:not(.ex)>div>*'],['figure.g .grid>*'],
+    ['.q blockquote,.fq blockquote'],['.party>div>*'],['.crew li'],['.imp .main'],['.tiles>li'],['.after .next','.shot,.txt'],['.ab-row'],['.wall button']];
+  if(!RM&&'IntersectionObserver' in window){const of=new Map(),painted=performance.getEntriesByName('first-contentful-paint').length>0,vh=innerHeight;
+    const done=e=>{e.classList.remove('arr','in');e.style.removeProperty('--ad')};
+    const o=new IntersectionObserver(es=>{const now=es.filter(e=>e.isIntersecting);if(!now.length){es.forEach(e=>{if(e.boundingClientRect.bottom<0){(of.get(e.target)||[]).forEach(done);o.unobserve(e.target)}});return}
+      const top=Math.min(...now.map(e=>e.boundingClientRect.top));
+      now.forEach(({target:t,boundingClientRect:r})=>{o.unobserve(t);of.get(t).forEach((e,i)=>{
+        const own=e===t?0:i*70;e.style.setProperty('--ad',Math.round(Math.min(620,Math.max(0,r.left)/innerWidth*330+Math.max(0,r.top-top)*.25+own))+'ms');
+        e.addEventListener('animationend',v=>{if(v.target===e)done(e)});e.classList.add('in')})})},{rootMargin:'0px 0px -7% 0px'});
+    G.forEach(([q,k])=>$$(q).forEach(t=>{if(t.closest('.dgx')||of.has(t))return;const r=t.getBoundingClientRect();if(painted&&r.top<vh&&r.bottom>0)return;
+      const it=k?$$(k,t):[t];if(!it.length)return;it.forEach(e=>e.classList.add('arr'));of.set(t,it);o.observe(t)}));
+    /* keyboard: whatever takes focus is shown at once */
+    document.addEventListener('focusin',e=>{of.forEach((it,t)=>{if(t.contains(e.target)||e.target.contains(t))it.forEach(done)})})}}
 /* ---- moments ---- */
 {const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches;
   /* the colour change: a second face in the pop colour fades in over the first */
@@ -63,10 +78,10 @@ if($('.case,.note')){const r=document.createElement('div'),de=document.documentE
     f.append(...[...h.childNodes].map(n=>n.cloneNode(true)));f.querySelectorAll('img').forEach(i=>i.loading='eager');h.append(f);return f};
   const show=h=>{const f=face(h);f.getBoundingClientRect();f.classList.add('on')};
   const hide=h=>{const f=$(':scope>.flip',h);if(f)f.classList.remove('on')};
-  /* the lean: follows the pointer with a little lag, settles flat when it leaves */
+  /* the lean: the cursor pulls the nearest corner toward you. Follows the pointer with a little lag, settles flat when it leaves */
   const lean=(host,el,max)=>{let tx=0,ty=0,x=0,y=0,z=0,tz=0,id=0;
     const step=()=>{x+=(tx-x)*.055;y+=(ty-y)*.055;z+=(tz-z)*.055;const still=Math.abs(tx-x)+Math.abs(ty-y)+Math.abs(tz-z)<.002;if(still){x=tx;y=ty;z=tz}
-      const st=el.style;st.setProperty('--ry',(x*max).toFixed(2)+'deg');st.setProperty('--rx',(-y*max).toFixed(2)+'deg');st.setProperty('--px',(-x*4).toFixed(1)+'px');st.setProperty('--py',(-y*4).toFixed(1)+'px');st.setProperty('--z',(1+z*.03).toFixed(4));
+      const st=el.style;st.setProperty('--ry',(-x*max).toFixed(2)+'deg');st.setProperty('--rx',(y*max).toFixed(2)+'deg');st.setProperty('--px',(x*4).toFixed(1)+'px');st.setProperty('--py',(y*4).toFixed(1)+'px');st.setProperty('--z',(1+z*.03).toFixed(4));
       id=still?0:requestAnimationFrame(step)};
     const run=()=>{if(!id)id=requestAnimationFrame(step)};
     host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();tx=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1));ty=Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1));tz=1;run()});
