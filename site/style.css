@@ -166,9 +166,6 @@ mark{background:none;color:#B3261E;border-bottom:2px dashed}
 .lede p+p{margin-top:.8em}
 .lede{padding:20px var(--p) 0;font-size:var(--f-body);line-height:1.5;letter-spacing:-.01em;text-wrap:pretty}
 .lede p{max-width:var(--measure)}
-dialog{border:0;background:none;margin:auto;max-width:none;max-height:none}
-dialog::backdrop{background:rgba(14,17,22,.95)}
-dialog img{max-width:94vw;max-height:93svh;cursor:zoom-out}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;font-weight:600}
 footer div{display:flex;gap:22px}
 @media (hover:hover){.nav a:hover{background-size:100% 2px}}
@@ -192,7 +189,7 @@ footer div{display:flex;gap:22px}
 ::view-transition-new(root){animation-duration:.2s}
 .wv{animation:wave .45s var(--out) both;animation-delay:calc(var(--w)*55ms + 60ms)}
 @keyframes wave{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-dialog[open],dialog[open]::backdrop{animation:fade .18s ease-out}
+
 @keyframes fade{from{opacity:0}}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}
 html{scroll-behavior:auto}}
@@ -731,7 +728,6 @@ body{color:var(--ink);background:var(--reg) calc(var(--p) / 2 - 5.5px) 120px/11p
 .row small{background:none;color:var(--ink);border:var(--l1) solid var(--ink);padding:4px 7px 3px}
 /* next case study: printed, not reversed */
 .after .next{background:transparent;color:var(--ink);outline:var(--l2) solid var(--ink);outline-offset:-1.5px}
-.after .next *{color:var(--ink)!important}
 .after .next .tag{background:none!important;border:var(--l3) solid var(--ink);text-transform:uppercase;letter-spacing:.04em;font-size:14px;font-weight:700;padding:7px 12px 6px}
 /* hinted grid between sections: a row of registration marks on the 13 column lines, with the section's name in the micro voice at the right end */
 
@@ -1779,14 +1775,63 @@ html:has(.lost.full)::before{background:#14110F}
 .arr:not(.in){opacity:0}
 .arr.in{animation:arrive var(--t4) var(--out) var(--ad,0ms) backwards}}
 @keyframes arrive{from{opacity:0;transform:translateY(13px)}}
-/* gallery photographs: the picture leans in a little inside its own frame. Opening one lifts it onto the dark. */
+/* gallery photographs: the picture leans in a little inside its own frame. */
 .wall button.sh{overflow:hidden;border-radius:var(--r)}
 .wall button.sh img{border-radius:0;transition:transform var(--t4) var(--out)}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.wall button.sh:hover img{transform:scale(1.025)}}
-@media (prefers-reduced-motion:no-preference){dialog[open] img{animation:lift var(--t3) var(--out)}}
-@keyframes lift{from{opacity:0;transform:scale(.975)}}
 /* pressed: buttons answer the finger */
 .btn,.vp,.snd button{transition-property:background,color,border-color,transform}
 .btn:active,.vh>button.vp:active,.snd button:active{transform:translateY(1px)}
 /* the sticky section label keeps its full height before its text arrives, so the page never nudges */
 .bar .now{min-height:1.15em}
+
+/* next project: one whole card, like the work cards on Home. Ink panel, title in its own color, even padding. Hover turns the whole card. */
+.after .next,.after .next:focus-visible{display:block}
+.after .next .shot{display:grid;grid-template-columns:34px minmax(0,1.618fr) minmax(0,1fr);background:#14110F;isolation:isolate}
+.after .next .shot .lab{grid-column:1;grid-row:1}
+.after .next .shot .txt{grid-column:3;grid-row:1;display:flex;flex-direction:column;gap:21px;border:0;padding:clamp(21px,2.6vw,42px);color:#EFEBE2;background:#14110F;min-width:0;container-type:inline-size;transition:background var(--t4) var(--out),color var(--t4) var(--out)}
+.after .next .txt .tag{color:inherit!important;margin:0!important}
+.after .next .txt strong{color:var(--c);font-size:clamp(24px,16.4cqi,68px);line-height:.98;text-wrap:balance;transition:color var(--t4) var(--out)}
+.after .next .txt em{color:inherit;margin-top:auto;text-wrap:balance}
+.after .next.lit .txt{background:var(--c);color:#14110F}
+.after .next.lit .txt strong{color:#14110F}
+@media (max-width:820px){.after .next .shot{grid-template-columns:34px minmax(0,1fr)}.after .next .shot .lab{grid-row:1/3}.after .next .shot .ph{grid-column:2;grid-row:1}
+.after .next .shot .txt{grid-column:2;grid-row:2;gap:13px;padding:21px 21px 34px}.after .next .txt em{margin-top:0}.after .next .txt strong{font-size:clamp(34px,14cqi,64px)}}
+@media (max-width:560px){.after .next .shot{grid-template-columns:26px minmax(0,1fr)}}
+
+/* lightbox: the photograph on ink, the margin rail with the set name, its caption, Close, and one thin line for position. */
+.lb-on{overflow:hidden}
+.lb{--pap:#EFEBE2;--m:clamp(21px,3.4vw,55px);border:0;padding:0 var(--m) 0 0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#14110F;color:var(--pap);overflow:hidden;overscroll-behavior:contain}
+.lb::backdrop{background:none}
+.lb[open]{display:grid;grid-template-columns:34px minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto auto;column-gap:var(--m)}
+.lb .stage{grid-column:2/-1;grid-row:1;position:relative;margin:var(--m) 0 21px;touch-action:pan-y pinch-zoom}
+.lb .stage img{position:absolute;max-width:none;max-height:none;border-radius:0;opacity:0;transform-origin:0 0;transition:opacity var(--t4) cubic-bezier(.33,0,.1,1)}
+.lb .stage img.on{opacity:1;z-index:1}
+.lb.first *{transition:none!important}
+.lb .half{position:absolute;z-index:3;top:0;bottom:0;left:0;width:50%;border:0;padding:0;background:none;cursor:none}
+.lb .half+.half{left:50%}
+.lb .cap{grid-column:2;grid-row:2;margin:0;min-height:44px;padding-top:11px;font-size:16px;line-height:1.35;color:var(--pap);max-width:none}
+.lb .lab{grid-column:1;grid-row:1/-1;position:relative;border-right:1px solid rgba(239,235,226,.28);display:block;width:auto;padding:0;background:none;writing-mode:horizontal-tb;transform:none}
+.lb .lab .core{position:absolute;top:0;left:0;width:34px;height:34px;background:var(--major)}
+.lb .lab .y{position:absolute;top:55px;left:0;width:34px;display:flex;align-items:center;writing-mode:vertical-rl;transform:rotate(180deg);justify-content:flex-end;font:500 var(--f-micro)/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--pap);white-space:nowrap}
+.lb .shut{grid-column:3;grid-row:2;align-self:start;min-height:44px;padding:0 13px;border:1px solid var(--pap);background:none;color:var(--pap);font:500 var(--f-micro)/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background var(--t2) var(--out),color var(--t2) var(--out)}
+.lb .strip{grid-column:2/-1;grid-row:3;position:relative;height:44px;margin-bottom:8px;cursor:ew-resize;touch-action:none;user-select:none}
+.lb .strip::before{content:"";position:absolute;left:0;right:0;top:21px;height:1px;background:rgba(239,235,226,.4)}
+.lb .strip::after{content:"";position:absolute;left:var(--brk);top:20px;width:13px;height:3px;margin-left:-6px;background:#14110F}
+.lb .strip i{z-index:1;position:absolute;left:0;top:20px;height:3px;background:var(--major);transition:transform var(--t4) var(--out)}
+.lb .tip{position:fixed;left:0;top:0;z-index:4;pointer-events:none;opacity:0;padding:10px 13px;background:var(--major);color:#14110F;border-radius:var(--r);font:500 var(--f-micro)/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;transition:opacity var(--t2) var(--out)}
+.lb .tip.on{opacity:1}
+.lb :focus-visible{outline:2px solid var(--pap);outline-offset:-2px;border-radius:var(--r)}
+@media (hover:hover){.lb .shut:hover{background:var(--pap);color:#14110F}}
+@media (hover:none){.lb .half{cursor:auto}}
+/* keyboard focus on the line: the line itself lights up */
+.lb .strip:focus-visible{outline:0}.lb .strip:focus-visible::before{background:var(--pap);height:3px;top:20px}.lb .strip:focus-visible i{height:13px;top:15px}
+@media (max-width:560px){.lb[open]{grid-template-columns:26px minmax(0,1fr) auto}.lb .lab .core{width:26px;height:26px}.lb .lab .y{width:26px;top:42px}}
+@media (max-height:500px){.lb .stage{margin:13px 0 5px}.lb .strip{margin-bottom:0}}
+@media screen and (prefers-reduced-motion:no-preference){
+.lb[open]{animation:plate var(--t3) ease-out}
+.lb[open]:not(.out) :is(.lab,.cap,.strip,.shut){animation:enterf var(--t3) ease-out 146ms backwards}
+.lb{transition:background var(--t3) ease-out}.lb.out{background:transparent}.lb.out *{outline:0!important}
+.lb.out :is(.lab,.cap,.strip,.shut,.tip){opacity:0;transition:opacity var(--t2) ease-out}}
+@media print{.lb{display:none!important}}
+@keyframes plate{from{background-color:transparent}}
