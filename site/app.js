@@ -93,7 +93,7 @@ if($('.case,.note')){const r=document.createElement('div'),de=document.documentE
 /* everything else arrives the same way. Objects (cards, facts, frames, photographs, people, results) fade up in a short wave, left to right, then down.
    Reading text never moves. Runs once per object, and only for things still below the first screen when the page has already painted. */
 {const G=[['.work .pj','.po>*'],['.sec>h2,.set>h2'],['.roles .job'],['.hello .hi','h2,p'],['.facts','dt,dd'],['.story h3,.crew h3,.imp h3'],['.ex .fr'],['figure.w:not(.ex)'],['figure.d:not(.ex)>div>*'],['figure.g .grid>*'],
-    ['.q blockquote,.fq blockquote'],['.party>div>*'],['.crew li'],['.imp .main'],['.tiles>li'],['.after .next','.ph,.txt>*'],['.ab-row'],['.wall button'],['.ftg','.nm>*,.ct>*,.geo>*,.lk a>*']];
+    ['.q blockquote,.fq blockquote'],['.party>div>*'],['.crew li'],['.imp .main'],['.tiles>li',':scope>*'],['.after .next','.ph,.txt>*'],['.ab-row'],['.wall button'],['.ftg','.nm>*,.ct>*,.geo>*,.lk a>*']];
   if(!RM&&'IntersectionObserver' in window){const of=new Map(),painted=performance.getEntriesByName('first-contentful-paint').length>0,vh=innerHeight;
     const done=e=>{e.classList.remove('arr','in');e.style.removeProperty('--ad')};
     const arrive=(es,o)=>{const now=es.filter(e=>e.isIntersecting);if(!now.length){es.forEach(e=>{if(e.boundingClientRect.bottom<0){(of.get(e.target)||[]).forEach(done);o.unobserve(e.target)}});return}
