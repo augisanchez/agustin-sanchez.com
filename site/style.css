@@ -1835,7 +1835,7 @@ html:has(.lost.full)::before{background:var(--block)}
    2px bone lines cut the block into cells and run off its edges. There is no outline. Plex Mono 11px throughout.
    The AS cell takes the page color and is always a square: its width equals the rows it spans.
    Layout follows the block's own width. Phone: role and place, coordinates, icons. 460: one row over icons. 780: icons gain names. 960: links beside the coordinates. */
-:root{--block:var(--k);--on-block:var(--bone);--cut-c:var(--paper);--stone:rgba(27,28,31,.12);--on-stone:var(--k);--tick:rgba(27,28,31,.32);--tick2:rgba(27,28,31,.45);--cap:#5A534A;--cut:2px;--ft:clamp(24px,4vh,40px);--fh:62px;--fm:calc(clamp(20px,4vw,64px)/2 - 5.5px);--fv:max(13px,var(--fm))}
+:root{--block:var(--k);--on-block:var(--bone);--cut-c:var(--paper);--tick:rgba(27,28,31,.32);--tick2:rgba(27,28,31,.45);--cap:#5A534A;--cut:2px;--ft:clamp(24px,4vh,40px);--fh:62px;--fm:calc(clamp(20px,4vw,64px)/2 - 5.5px);--fv:max(13px,var(--fm))}
 @media (max-width:801px){:root{--fh:76px}}
 @media (max-width:560px){:root{--fm:20px}}  /* phones have no ruler or marks: use the content margin */
 .ft{flex:none;container:ft/inline-size;margin:var(--s6) var(--fm) var(--fv)}
@@ -1915,7 +1915,7 @@ html:has(.lost.full)::before{background:var(--block)}
 .case .party>div{gap:var(--cut)}
 .case .party span,.case .party figcaption,.case .party li{border-radius:0!important}
 /* print: relabel the block tokens once and every ink block, plate and tab turns into black on white, with black cuts */
-@media print{:root{--block:#fff;--on-block:#000;--cut-c:#000;--stone:#fff;--on-stone:#000}
+@media print{:root{--block:#fff;--on-block:#000;--cut-c:#000;}
 *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 .ftg{grid-template:"as nm ct geo" 30px/62px minmax(0,1fr) auto auto!important}  /* the links are hidden on paper */
 .case .imp .main h4{color:var(--ink)}}
@@ -1963,11 +1963,11 @@ main>.big+.set{padding-top:var(--s6)}
 
 /* ===== Stone block (2026-12-24) =====
    The light version of the ink block. Same cells, same cuts, two tokens relabelled. Not a new color: a 12% wash of ink over the page, like the hairlines, so it flips with the mode. For supporting facts that should sit quieter than an ink block. */
-.stone{--block:var(--stone);--on-block:var(--on-stone)}
+.clear{--block:var(--paper);--on-block:var(--ink);--cut-c:var(--ink);padding:var(--cut)}  /* clear block: the page is the fill, and one ink line draws the edge and the cuts */
 
 /* ===== Dark mode (2026-12-24) =====
-   Tokens only: the ground is charcoal, ink blocks sink below it, stone blocks take the same block color as Roles, and cuts always match the ground. Screen only, so print stays light. */
-@media screen{html[data-theme=dark]{color-scheme:dark;--ink:var(--bone);--paper:#242528;--block:#121315;--on-block:var(--bone);--stone:var(--block);--on-stone:var(--bone);--hair:rgba(239,235,226,.24);--tick:rgba(239,235,226,.36);--tick2:rgba(239,235,226,.5);--cap:#B9B6B0;  --reg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='400'%3E%3Cpath d='M5.5 0v11M0 5.5h11' stroke='%23EFEBE2' stroke-width='1' opacity='.34'/%3E%3C/svg%3E");--reg1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 0v11M0 5.5h11' stroke='%23EFEBE2' stroke-width='1' opacity='.34'/%3E%3C/svg%3E");--reg1h:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath d='M6.5 0v13M0 6.5h13' stroke='%23EFEBE2' stroke-width='1' opacity='.8'/%3E%3C/svg%3E");--reg1m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' preserveAspectRatio='xMinYMid meet'%3E%3Cpath d='M5.5 0v11M0 5.5h11' stroke='%23EFEBE2' stroke-width='1' opacity='.42'/%3E%3C/svg%3E");}
+   Tokens only: the ground is charcoal, ink blocks sink below it, clear blocks keep the page as their fill, and cuts always match the ground. Screen only, so print stays light. */
+@media screen{html[data-theme=dark]{color-scheme:dark;--ink:var(--bone);--paper:#242528;--block:#121315;--on-block:var(--bone);--hair:rgba(239,235,226,.24);--tick:rgba(239,235,226,.36);--tick2:rgba(239,235,226,.5);--cap:#B9B6B0;  --reg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='400'%3E%3Cpath d='M5.5 0v11M0 5.5h11' stroke='%23EFEBE2' stroke-width='1' opacity='.34'/%3E%3C/svg%3E");--reg1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M5.5 0v11M0 5.5h11' stroke='%23EFEBE2' stroke-width='1' opacity='.34'/%3E%3C/svg%3E");--reg1h:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath d='M6.5 0v13M0 6.5h13' stroke='%23EFEBE2' stroke-width='1' opacity='.8'/%3E%3C/svg%3E");--reg1m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' preserveAspectRatio='xMinYMid meet'%3E%3Cpath d='M5.5 0v11M0 5.5h11' stroke='%23EFEBE2' stroke-width='1' opacity='.42'/%3E%3C/svg%3E");}
 /* the page colors: the soft set on bone, where a saturated color vibrates against ink, and the saturated set here on charcoal. Same hues. Both pass AA (tools/contrast.py) */
 [data-theme=dark] :is([data-c=home],[data-c=cross-training]),[data-theme=dark]:is([data-c=home],[data-c=cross-training]){--c:#FF5A1F}
 [data-theme=dark] [data-c=allcampus],[data-theme=dark][data-c=allcampus]{--c:#FFC629}
@@ -2028,3 +2028,5 @@ main .rb .em{color:var(--k)!important}.rb .to.em>*{background:var(--major)}
 @media (max-width:384px){html .nav{font-size:clamp(13.5px,4.3vw,16px)}.nav nav{gap:14px}}
 @media (min-width:621px) and (max-width:760px){html .nav{font-size:15.5px}.nav>a{font-size:20px}.nav nav{gap:26px}.nav .thm{top:0}}
 @media (min-width:761px) and (max-width:1200px){.nav nav{gap:30px}}
+/* clear block: a filled cell covers the ink line on every side, so its edge is its own color. The extra padding keeps the text on the same lines */
+.mb.clear>a{margin:calc(var(--cut)*-1);padding:calc(21px + var(--cut))}
