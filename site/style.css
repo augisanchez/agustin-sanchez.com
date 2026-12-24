@@ -1837,3 +1837,11 @@ html:has(.lost.full)::before{background:#14110F}
 .lb.out :is(.lab,.cap,.strip,.shut,.tip){opacity:0;transition:opacity var(--t2) ease-out}}
 @media print{.lb{display:none!important}}
 @keyframes plate{from{background-color:transparent}}
+/* TPJ, the finish: a soft blur, then the photograph. Two photographs with the film's own gap between them, each clipped to its frame.
+   The loop and its pause button live in app.js */
+.dgx .sf{display:grid;grid-template-columns:562fr 582fr;gap:4.4%;border-radius:0;overflow:visible}
+.dgx .sf .fr1{display:block;min-width:0;overflow:hidden;border-radius:var(--r)}
+.dgx .sf .bl{display:block;width:100%;height:100%}
+.dgx .sf img{object-position:50% 40%;border-radius:0}
+.dgx .sf.vh>button.vp{right:0;bottom:0;padding:8px;background-clip:content-box;border-radius:11px}
+.dgx .sf.vh>button.vp svg{width:14px;height:14px}
