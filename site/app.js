@@ -157,3 +157,44 @@ if(!RM&&'IntersectionObserver' in window)$$('.sf').forEach(f=>{const B={filter:'
   B.forEach(b=>b.onclick=()=>{const t=d.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',t)}catch(e){}set(t)});
   mq.addEventListener('change',e=>{if(!saved())set(e.matches?'dark':'light')});
   addEventListener('storage',e=>{if(e.key==='theme'&&e.newValue)set(e.newValue)});sync()}
+/* registration marks: every mark is a real break in the content, measured from the page. A section break is a full row: both margins plus the column lines
+   of what comes next. A break between major elements is a mark in the margin, and each margin follows the column beside it. Same verticals as the nav and footer.
+   Where a column edge sits right beside the margin, the margin mark stands for both. */
+{const NS='http://www.w3.org/2000/svg',L=document.createElementNS(NS,'svg'),P=document.createElementNS(NS,'path');L.setAttribute('class','rgl');L.setAttribute('aria-hidden','true');L.append(P);document.body.prepend(L);
+  /* the impact section is solid ink, so its marks are bone and sit on top of it. Its tiles already have full-width lines, so they get none */
+  const L2=L.cloneNode(true),P2=L2.firstChild;L2.classList.add('on');document.body.append(L2);
+  /* offsets, not rects: an element that is still arriving is moved by a transform, and its place on the page is not */
+  const at=e=>{let x=0,y=0,n=e;while(n){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return{l:x,t:y,r:x+e.offsetWidth,b:y+e.offsetHeight}};
+  const kids=e=>[...e.children].filter(c=>c.offsetHeight>1&&!/absolute|fixed/.test(getComputedStyle(c).position));
+  /* the vertical lines of a grid: outer edges, and the middle of each gap in its first line */
+  const lines=c=>{const a=c.map(at),t=Math.min(...a.map(q=>q.t)),f=a.filter(q=>Math.abs(q.t-t)<4).sort((p,q)=>p.l-q.l);return[f[0].l,...f.slice(1).map((q,i)=>(f[i].r+q.l)/2),f[f.length-1].r]};
+  const cols=e=>{const g=$('.work,.mb,.wall',e),j=$('.job',e);if(g)return lines(kids(g));if(j&&e.matches('.roles'))return lines(kids(j));
+    if(e.matches('.imp')){const m=$('.main',e);return m?lines([m]):[]}if(e.matches('.after'))return lines([$('.next',e)]);
+    const h=$('h3',e),p=$('.t p',e);if(!h)return lines([e]);const w=at(h),q=p?at(p):w;return[w.l,q.r,w.r]};
+  const mid=(a,b)=>(a+b)/2;
+  const draw=()=>{const W=document.documentElement.clientWidth,m=at($('.nav>a')).l,wide=W>560,X=[m/2,W-m/2],row=[],side=[[],[]],pair=y=>{side[0].push(y);side[1].push(y)};
+    const A=$('.case'),top=e=>at(kids(e)[0]||e).t,bot=e=>Math.max(at(e).t,...kids(e).map(c=>at(c).b));
+    const S=A?[...$$('.story>.part,.story>.imp,.story>.crew,.after')]:[...$$('main>.hero,main>.sec,main>.set')];
+    if(A){let was=null;const tk=$('.ticket'),flow=[...kids($('.story')).flatMap(e=>e.matches('.part')?kids(e).filter(c=>!c.matches('.bar')).map((c,i)=>[c,i?0:e]):[[e,e.matches('.imp,.crew')?e:0]]),...[...$$('.after .next')].map(e=>[e,e.closest('.after')])];
+      if(tk)was=at(tk).b;
+      flow.forEach(([c,sec])=>{const q=at(c);if(was!=null){const y=mid(was,q.t);sec?row.push([y,cols(sec)]):pair(y)}
+        if(c.matches('.t'))$$('h4',c).forEach(h=>{const v=h.previousElementSibling;if(v&&!v.matches('h3'))pair(mid(at(v).b,at(h).t))});was=q.b;
+        /* a team list is a stack of people: a mark for each gap */
+        if(c.matches('.crew')){const u=$('ul',c),r=$('.rl',c),t=[...new Set(kids(u).map(v=>at(v).t))].sort((a,b)=>a-b),f=y=>Math.max(...kids(u).filter(v=>at(v).t===y).map(v=>at(v).b));if(r)pair(mid(at(r).b,t[0]));t.slice(1).forEach((y,i)=>pair(mid(f(t[i]),y)))}})}
+    else S.forEach((e,i)=>{if(i)row.push([mid(bot(S[i-1]),top(e)),cols(e)])});
+    /* grids of cards and photographs: a mark for each gap, read from the column that touches the margin */
+    $$('.work,.wall').forEach(g=>{const a=kids(g).map(at);if(!a.length)return;const x0=Math.min(...a.map(q=>q.l)),x1=Math.max(...a.map(q=>q.r));
+      [a.filter(q=>q.l<x0+4),a.filter(q=>q.r>x1-4)].forEach((c,k)=>c.sort((p,q)=>p.t-q.t).forEach((q,i)=>{if(i)side[k].push(mid(c[i-1].b,q.t))}))});
+    /* About is two columns: the left margin follows the portrait and contact, the right margin follows the story */
+    const o=$('.ab-open');if(o){const s=$('.ab-side'),r=$('.reach'),b=[...$$('.ab-row',o)],two=at($('.ab-text')).l>at(s).l+9;
+      if(two)side[0].push(mid(at(s).b,at(r).t));else pair(mid(at($('.ab-text')).b,at(r).t));
+      b.forEach((e,i)=>{const y=mid(at(i?b[i-1].lastElementChild:$('.ab-sign')).b,at(e.firstElementChild).t);!two||y>at(r).b?pair(y):side[1].push(y)})}
+    const ft=$('.ftg'),fy=ft?at(ft).t-parseFloat(getComputedStyle(ft.closest('footer')||ft).marginBottom)-5.5:0,D=[],put=(x,y)=>{const Y=Math.round(y)+.5;D.push(`M${(x-5.5).toFixed(2)} ${Y}h11M${x.toFixed(2)} ${Y-5.5}v11`)};
+    row.forEach(([y,c])=>c.forEach((x,i)=>{if(!c.slice(0,i).some(z=>Math.abs(z-x)<34)&&!(wide&&X.some(z=>Math.abs(z-x)<72)))put(x,y)}));
+    if(wide)[0,1].forEach(k=>{const keep=row.map(r=>r[0]);if(ft)keep.push(fy);side[k].sort((p,q)=>p-q).forEach(y=>{if(!keep.some(z=>Math.abs(z-y)<55))keep.push(y)});keep.forEach(y=>put(X[k],y))});
+    const K=[];if(wide)$$('.imp').forEach(e=>{const c=kids(e),q=at(e),ys=[];c.forEach((n,i)=>{if(i&&!n.matches('.key,.tiles,.src'))ys.push(mid(at(c[i-1]).b,at(n).t));});
+      const k=D.length,ok=[];ys.sort((a,b)=>a-b).forEach(y=>{if(y>q.t+34&&y<q.b-34&&!ok.some(z=>Math.abs(z-y)<55)){ok.push(y);X.forEach(x=>put(x,y))}});K.push(...D.splice(k))});P2.setAttribute('d',K.join(''));
+    const H=document.documentElement.scrollHeight;L.style.height=L2.style.height=document.body.offsetHeight+'px';P.setAttribute('d',$('.lost')?'':D.join(''));
+    /* the reading bar's ticks sit where the sections start, not every tenth */
+    const rd=$('.read');if(rd){$$('b',rd).forEach(b=>b.remove());const z=H-innerHeight;S.forEach(e=>{const v=(at(e).t-innerHeight*.35)/z;if(v>.01&&v<.995){const b=document.createElement('b');b.style.top=(v*100).toFixed(2)+'%';rd.append(b)}})}};
+  let k;const ask=()=>{cancelAnimationFrame(k);k=requestAnimationFrame(draw)};new ResizeObserver(ask).observe($('main'));addEventListener('resize',ask);addEventListener('load',ask);if(document.fonts)document.fonts.ready.then(ask);ask()}
