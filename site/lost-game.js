@@ -1,9 +1,9 @@
-/* 404 game, "Debris": the error breaks apart. Paper and ink.
-   Ink for everything; --result (ultramarine) only for what you clear. Nothing moves until the visitor starts it. */
+/* 404 game, "Debris": the error breaks apart. Ink on orange.
+   Bone only for what you clear. Nothing moves until the visitor starts it. */
 (function(){
 const cv=document.querySelector('canvas.debris');if(!cv)return;
 const R=getComputedStyle(document.documentElement),tok=(n,f)=>R.getPropertyValue(n).trim()||f;
-const INK=tok('--ink','#14110F'),RES=tok('--result','')||tok('--acc','#2A3FD1');
+const INK=tok('--ink','#14110F'),RES='#EFEBE2';
 const MONO='500 11px "IBM Plex Mono",ui-monospace,monospace';
 const ctx=cv.getContext('2d'),keys={};let W=0,H=0,pat,raf=0,last=0,running=false,visible=true,S={state:'idle'};
 
@@ -17,12 +17,16 @@ function showUI(){if(!ui)return;const fine=matchMedia('(pointer:fine)').matches,
   if(S.state==='won'){uq.innerHTML=`Vanquished<br>in ${Math.round(S.t/60)} seconds`;ub.textContent='Again'}else{uq.innerHTML='Vanquish<br>the 404';ub.textContent='Start'}
   uh.textContent=(fine?'Arrows to fly. Space to fire.':'Tap where you want to fire.')+(b?` Best ${b} s.`:'');ui.hidden=S.state==='play'}
 
-/* the dot fill: our golden-angle dot field (same dot as the dot shadow, r 1.05), clipped to each glyph. Cached per glyph and size. */
+/* each size has its own ink pattern, so a digit changes as it breaks: fine dots, bolder dots, then hatch.
+   The outline is one outer line (the font's 4 is drawn from overlapping parts). Cached per glyph and size. */
 const sprites=new Map();let DPR=1;
-function sprite(g,r){const k=g+'|'+Math.round(r);if(sprites.has(k))return sprites.get(k);
-  const S=Math.ceil(r*2.6),c=document.createElement('canvas');c.width=c.height=Math.ceil(S*DPR);const o=c.getContext('2d');o.scale(DPR,DPR);o.translate(S/2,S/2);
-  o.font=`700 ${Math.round(r*2)}px Archivo,sans-serif`;o.textAlign='center';o.textBaseline='alphabetic';o.fillStyle=INK;o.fillText(g,0,r*.72);
-  o.globalCompositeOperation='source-in';o.beginPath();const n=Math.ceil((S*S*.6)/38);for(let i=0;i<n;i++){const d=3.5*Math.sqrt(i),a=i*2.39996;const x=Math.cos(a)*d,y=Math.sin(a)*d;o.moveTo(x+1.05,y);o.arc(x,y,1.05,0,6.283)}o.fill();
+function sprite(g,r){const big=Math.min(W*(W<700?.15:.12),H*.22),lv=r<big*.4?2:r<big*.8?1:0,k=g+'|'+Math.round(r);if(sprites.has(k))return sprites.get(k);
+  const S=Math.ceil(r*2.6),mk=()=>{const c=document.createElement('canvas');c.width=c.height=Math.ceil(S*DPR);const o=c.getContext('2d');o.scale(DPR,DPR);o.translate(S/2,S/2);
+    o.font=`700 ${Math.round(r*2)}px "Inter Tight",Inter,sans-serif`;o.textAlign='center';o.textBaseline='alphabetic';o.lineJoin='miter';o.miterLimit=3;o.lineWidth=3;o.fillStyle=o.strokeStyle=INK;return [c,o]};
+  const [f,a]=mk();a.fillText(g,0,r*.72);a.globalCompositeOperation='source-in';
+  if(lv===2){a.fillStyle=pat;a.fillRect(-S,-S,S*2,S*2)}
+  else{const gap=lv?6:3.5,d0=lv?2.1:1.05,n=Math.ceil(S*S*1.6/(gap*gap*3.1416));a.beginPath();for(let i=0;i<n;i++){const d=gap*Math.sqrt(i),t=i*2.39996,x=Math.cos(t)*d,y=Math.sin(t)*d;a.moveTo(x+d0,y);a.arc(x,y,d0,0,6.283)}a.fill()}
+  const [c,o]=mk();o.strokeText(g,0,r*.72);o.globalCompositeOperation='destination-out';o.fillText(g,0,r*.72);o.globalCompositeOperation='source-over';o.drawImage(f,-S/2,-S/2,S,S);
   const v={c,S};sprites.set(k,v);return v}
 function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);pat=hatch();DPR=d;sprites.clear()}
 function reset(state){
@@ -53,8 +57,7 @@ function step(){
 function draw(){
   ctx.clearRect(0,0,W,H);
   ctx.textAlign='center';ctx.textBaseline='alphabetic';
-  for(const r of S.rocks){ctx.save();ctx.translate(r.x,r.y);ctx.rotate(r.rot);ctx.font=`700 ${Math.round(r.r*2)}px Archivo,sans-serif`;
-    const y=r.r*.72;if(small(r)){ctx.fillStyle=pat;ctx.fillText(r.g,0,y)}else{const sp=sprite(r.g,r.r);ctx.drawImage(sp.c,-sp.S/2,-sp.S/2,sp.S,sp.S)}ctx.lineWidth=1.5;ctx.strokeStyle=INK;ctx.lineJoin='miter';ctx.strokeText(r.g,0,y);ctx.restore()}
+  for(const r of S.rocks){ctx.save();ctx.translate(r.x,r.y);ctx.rotate(r.rot);const sp=sprite(r.g,r.r);ctx.drawImage(sp.c,-sp.S/2,-sp.S/2,sp.S,sp.S);ctx.restore()}
   ctx.fillStyle=INK;for(const b of S.shots)ctx.fillRect(b.x-1.5,b.y-1.5,3,3);
   ctx.fillStyle=RES;for(const d of S.dots){ctx.beginPath();ctx.arc(d.x,d.y,2.5,0,6.283);ctx.fill()}
   const sh=S.ship;if(!(sh.inv>0&&(S.t>>3)&1)){ctx.save();ctx.translate(sh.x,sh.y);ctx.rotate(sh.a);ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.lineJoin='miter';

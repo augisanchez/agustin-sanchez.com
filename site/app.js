@@ -1,31 +1,17 @@
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* work table: nothing is active until a row is hovered or focused. The image slides to the active row and wipes to its project, and wipes away when the pointer leaves */
-const work=$('.work');
-if(work){
-  const pv=$('.pv'),rows=$$('.row'),im=$$('.pv img');let cur=-1,y=0,to=0,raf=0,off=-1e3;
-  const step=()=>{y+=(to-y)*(RM?1:.14);pv.style.transform=`translateY(${y}px)`;raf=Math.abs(to-y)>.3?requestAnimationFrame(step):0};
-  window.setRow=i=>{if(i===cur)return;im.forEach((e,j)=>{e.classList.toggle('was',i>=0&&j===cur);e.classList.toggle('on',j===i)});rows.forEach((r,j)=>r.classList.toggle('on',j===i));const none=cur<0;cur=i;
-    if(i<0){off=performance.now();return}
-    const r=rows[i].parentElement;to=Math.max(0,Math.min(r.offsetTop+r.offsetHeight/2-20-pv.offsetHeight/2,work.offsetHeight-pv.offsetHeight-40));if(none&&performance.now()-off>500)y=to;raf||step()};
-  window.restRow=()=>setRow(rows.findIndex(r=>r.matches(':hover')&&matchMedia('(hover:hover)').matches||r.matches(':focus-visible')));
-  rows.forEach((r,i)=>{r.onpointerenter=e=>e.pointerType==='mouse'&&setRow(i);r.onfocus=()=>r.matches(':focus-visible')&&setRow(i);r.onblur=restRow});
-  work.onpointerleave=restRow;addEventListener('pageshow',e=>e.persisted&&!('onpagereveal' in window)&&restRow());
-}
-/* headline lines rise on first view */
-const big=$('.big[data-rise]');
-if(big&&!RM)document.fonts.ready.then(()=>{const t=big.textContent.trim();big.setAttribute('aria-label',t);big.innerHTML=t.split(' ').map(w=>`<i style="font-style:normal">${w}</i>`).join(' ');
-  const L=[];let top=null;$$('i',big).forEach(e=>{if(e.offsetTop!==top){L.push([]);top=e.offsetTop}L.at(-1).push(e.textContent)});
-  big.innerHTML=L.map((l,i)=>`<span class="ln" aria-hidden="true"><span style="--i:${i}">${l.join(' ')}</span></span>`).join('');addEventListener('resize',()=>big.textContent=t,{once:true})});
-/* home: keep the hover picture in step after a page swap */
-work&&addEventListener('pagereveal',()=>restRow());
 /* videos play only in view */
-const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!RM?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.3});$$('video').forEach(v=>io.observe(v));
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!RM&&!e.target.dataset.off?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.3});$$('video').forEach(v=>io.observe(v));
+/* every looping clip can be paused (WCAG 2.2.2), and stays paused until asked. With reduced motion it starts paused. */
+$$('video').forEach(v=>{const b=document.createElement('button'),n=v.getAttribute('aria-label')||'video';b.type='button';b.className='vp';
+  const say=()=>{const p=v.paused&&(v.dataset.off||RM);b.setAttribute('aria-label',(p?'Play: ':'Pause: ')+n);b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="'+(p?'M8 5V19L19 12Z':'M8 5V19M16 5V19')+'"/></svg>'};
+  b.onclick=()=>{if(v.paused){delete v.dataset.off;v.play().catch(()=>{})}else{v.dataset.off=1;v.pause()}say()};
+  v.addEventListener('play',say);v.addEventListener('pause',say);v.parentNode.classList.add('vh');v.after(b);say()});
 /* photographs */
 const d=$('dialog');if(d){const di=$('img',d);$$('.wall button').forEach(b=>b.onclick=()=>{const s=$('img',b);di.src=s.src;di.alt=s.alt;d.showModal()});d.onclick=()=>d.close()}
 
 /* music clips: silent until asked, only one with sound at a time */
-$$('.snd button').forEach(b=>{
+$$('.snd button:not(.vp)').forEach(b=>{
   const v=b.parentNode.querySelector('video'),name=b.getAttribute('aria-label').replace('Sound on: ','');let first=true;
   const sync=()=>{const t=v.muted?'Sound on':'Mute';b.innerHTML='<svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 9H8L13 5V19L8 15H4Z"/>'+(v.muted?'<path d="M16 9V15M19 7V17"/>':'<path d="M16 9L21 15M21 9L16 15"/>')+'</svg>'+t;b.setAttribute('aria-label',t+': '+name);b.classList.toggle('live',!v.muted)};
   b.removeAttribute('aria-pressed');
@@ -33,7 +19,7 @@ $$('.snd button').forEach(b=>{
     if(!v.muted){v.muted=true;if(RM)v.pause();return}
     $$('.snd video').forEach(o=>{if(o!==v&&!o.muted){o.muted=true;if(RM)o.pause()}});
     if(first){v.currentTime=0;first=false}
-    v.muted=false;v.play().catch(()=>{});
+    delete v.dataset.off;v.muted=false;v.play().catch(()=>{});
   });
   v.addEventListener('volumechange',sync);sync();
 });
@@ -57,43 +43,51 @@ if(bars.length){
   addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(upd)},{passive:true});
   addEventListener('resize',size);size();
 }
-/* first screen arrives as one short wave: the blocks in view fade up in order, the rest of the page is already there */
-if(!RM){let w=0;const vh=innerHeight;$$('main>:not(h1.big),main>article>:not(h1.big),.work li').forEach(e=>{if(e.querySelector('.work li')||w>9)return;const r=e.getBoundingClientRect();if(r.top<vh&&r.bottom>0){e.style.setProperty('--w',w++);e.classList.add('wv')}})}
-
-/* Section divider: three registration marks centred in the gap between
-   the last content of one section and the first content of the next. */
-(function(){
-  var SEL='.sec,.set,.case .part,.case .imp,.case .crew';
-  function edge(el,first){
-    var v=first?Infinity:-Infinity;
-    el.querySelectorAll('*').forEach(function(c){
-      if(c.children.length&&!c.matches('img,svg,video,picture,canvas'))return;
-      var cs=getComputedStyle(c);
-      if(cs.position==='absolute'||cs.position==='fixed'||cs.visibility==='hidden')return;
-      var b=c.getBoundingClientRect(); if(!b.height)return;
-      v=first?Math.min(v,b.top):Math.max(v,b.bottom);
-    });
-    return v;
-  }
-  function place(){
-    document.querySelectorAll(SEL).forEach(function(s){
-      var p=s.previousElementSibling;
-      while(p&&!p.offsetHeight)p=p.previousElementSibling;
-      if(!p)return;
-      var a=edge(p,false),b=edge(s,true);
-      if(!isFinite(a)||!isFinite(b))return;
-      s.style.setProperty('--mid',Math.round((a+b)/2-s.getBoundingClientRect().top)+'px');
-    });
-  }
-  var q=0;function soon(){if(!q)q=requestAnimationFrame(function(){q=0;place()})}
-  place();
-  addEventListener('load',soon);
-  document.addEventListener('load',soon,true); /* each image as it arrives */
-  if(window.ResizeObserver)new ResizeObserver(soon).observe(document.body);
-  if(document.fonts)document.fonts.ready.then(soon);
-})();
-
-/* reading progress on articles: a hatched track that fills with ultramarine dots as you scroll */
+/* reading progress on articles: a thin track that fills as you scroll */
 if($('.case,.note')){const r=document.createElement('div'),de=document.documentElement;let t=0;r.className='read';r.setAttribute('aria-hidden','true');r.innerHTML='<i></i>';document.body.prepend(r);
-  const u=()=>{t=0;const m=de.scrollHeight-innerHeight;r.style.setProperty('--read',m>0?Math.min(1,Math.max(0,scrollY/m)).toFixed(4):0)};
+  const u=()=>{t=0;const m=de.scrollHeight-innerHeight;const v=m>0?Math.min(1,Math.max(0,scrollY/m)):0;r.style.setProperty('--read',v.toFixed(4));};
   addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(u)},{passive:true});addEventListener('resize',u);u()}
+/* diagrams arrive as a wave: every text block, box and count dot fades up in turn, timed by where it sits (left to right, then down), about 1.1s for the whole diagram */
+{const fs=$$('.dgx');if(fs.length&&!RM&&'IntersectionObserver' in window){document.documentElement.classList.add('dgw');
+  const items=f=>{const c=[...f.querySelectorAll('*')].filter(e=>{const s=getComputedStyle(e);if(s.display==='none'||e.closest('.stub')||e.closest('svg')&&e.tagName!=='svg')return false;
+      const txt=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()),leaf=!e.children.length;return (txt||leaf)&&(s.display!=='inline'||leaf)});
+    return c.filter(e=>!c.some(o=>o!==e&&o.contains(e)))};
+  const go=f=>{const r=f.getBoundingClientRect(),W=r.width||1,H=Math.max(r.height,1);
+    items(f).forEach(e=>{const b=e.getBoundingClientRect();if(b.width*b.height<4||b.right<r.left||b.left>r.right){e.classList.remove('wq');return}e.classList.add('wq');e.style.setProperty('--d',Math.round(Math.max(0,(b.left-r.left)/W*.55+(b.top-r.top)/H*.45)*1100)+'ms')})};
+  fs.forEach(f=>items(f).forEach(e=>e.classList.add('wq')));
+  const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){go(e.target);e.target.classList.add('in');o.unobserve(e.target)}}),{rootMargin:'0px 0px -15% 0px'});fs.forEach(f=>o.observe(f))}}
+/* ---- moments ---- */
+{const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  /* the colour change: a second face in the pop colour fades in over the first */
+  const face=h=>{let f=$(':scope>.flip',h);if(f)return f;f=document.createElement('span');f.className='flip';f.setAttribute('aria-hidden','true');f.inert=true;
+    f.append(...[...h.childNodes].map(n=>n.cloneNode(true)));f.querySelectorAll('img').forEach(i=>i.loading='eager');h.append(f);return f};
+  const show=h=>{const f=face(h);f.getBoundingClientRect();f.classList.add('on')};
+  const hide=h=>{const f=$(':scope>.flip',h);if(f)f.classList.remove('on')};
+  /* the lean: follows the pointer with a little lag, settles flat when it leaves */
+  const lean=(host,el,max)=>{let tx=0,ty=0,x=0,y=0,z=0,tz=0,id=0;
+    const step=()=>{x+=(tx-x)*.055;y+=(ty-y)*.055;z+=(tz-z)*.055;const still=Math.abs(tx-x)+Math.abs(ty-y)+Math.abs(tz-z)<.002;if(still){x=tx;y=ty;z=tz}
+      const st=el.style;st.setProperty('--ry',(x*max).toFixed(2)+'deg');st.setProperty('--rx',(-y*max).toFixed(2)+'deg');st.setProperty('--px',(-x*4).toFixed(1)+'px');st.setProperty('--py',(-y*4).toFixed(1)+'px');st.setProperty('--z',(1+z*.03).toFixed(4));
+      id=still?0:requestAnimationFrame(step)};
+    const run=()=>{if(!id)id=requestAnimationFrame(step)};
+    host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();tx=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1));ty=Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1));tz=1;run()});
+    host.addEventListener('pointerleave',()=>{tx=ty=tz=0;run()})};
+  const wire=(host,el)=>{const on=()=>{host.classList.add('lit');show(el)},off=()=>{host.classList.remove('lit');hide(el)};
+    if(HOV){host.addEventListener('pointerenter',on);host.addEventListener('pointerleave',off)}
+    if(host.matches('a')){host.addEventListener('focus',()=>{if(host.matches(':focus-visible'))on()});host.addEventListener('blur',off)}};
+  const cards=$$('.work .row');
+  cards.forEach(a=>{const po=$('.po',a);wire(a,po);if(HOV&&!RM)lean(a,po,3)});
+  $$('.after .next').forEach(a=>{const s=$('.shot',a);wire(a,$('.ph',s));if(HOV&&!RM)lean(a,s,1.5)});
+  $$('.hello .hi').forEach(h=>wire(h,h));
+  /* phones have no hover: the card in the middle of the screen takes its colour, one at a time */
+  if(!HOV&&!RM&&cards.length&&innerWidth<=620&&'IntersectionObserver' in window){
+    const o=new IntersectionObserver(es=>es.forEach(e=>{const a=e.target,p=$('.po',a);a.classList.toggle('lit',e.isIntersecting);e.isIntersecting?show(p):hide(p)}),{rootMargin:'-50% 0px -50% 0px'});cards.forEach(a=>o.observe(a))}
+  /* a one-pixel line on the nav ruler follows the cursor */
+  if(HOV&&!RM&&$('.nav')){const n=$('.nav'),i=document.createElement('i');i.className='ptr';i.setAttribute('aria-hidden','true');n.append(i);
+    addEventListener('pointermove',e=>{const p=parseFloat(getComputedStyle(i).left)||0,w=n.clientWidth-2*p,x=Math.round(Math.max(p,Math.min(p+w-1,e.clientX)))-p;i.style.setProperty('--x',x+'px');i.classList.add('on')},{passive:true});
+    document.documentElement.addEventListener('pointerleave',()=>i.classList.remove('on'))}
+  /* before and after: the same stage stays lit in both rows */
+  if(HOV)$$('.dgx').forEach(f=>{const rows=$$('.bpc',f);if(rows.length<2)return;
+    rows.forEach(r=>{[...r.children].forEach((ol,k)=>ol.addEventListener('pointerenter',()=>{f.classList.add('cmp');rows.forEach(q=>[...q.children].forEach((o,m)=>o.classList.toggle('on',m===k)))}));
+      r.addEventListener('pointerleave',()=>f.classList.remove('cmp'))})});
+  /* impact: the gain draws in once */
+  if(!RM&&'IntersectionObserver' in window)$$('.imp .main .draw').forEach(d=>{if(!$('.hb',d))return;d.classList.add('drawn');const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){d.classList.add('in');o.disconnect()}},{rootMargin:'0px 0px -20% 0px'});o.observe(d)})}
