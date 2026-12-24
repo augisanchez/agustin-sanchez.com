@@ -1755,3 +1755,8 @@ html:has(.lost.full)::before{background:#14110F}
 @media (hover:hover){.vh>button.vp:hover{background:var(--major);color:#14110F}}
 @media print{.vh>button.vp{display:none}}
 .nav>a:first-child{position:relative}.nav>a:first-child::after{content:"";position:absolute;inset:-12px -6px}
+
+/* studio cover: dithered photo in ink on the page color, edge to edge in the panel, ink line where it starts */
+.case .open .cover.dots.mul{margin-inline:calc(-1*var(--pad))!important;border-top:1px solid #14110F;border-radius:0;isolation:auto}
+.case .open .cover.dots.mul .sh{display:block;background:var(--major)}
+.case .open .cover.dots.mul img{border-radius:0;width:100%;height:auto;aspect-ratio:auto}
