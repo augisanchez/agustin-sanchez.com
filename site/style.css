@@ -179,8 +179,6 @@ footer div{display:flex;gap:22px}
 .job{grid-template-columns:1fr auto;gap:2px 16px}
 .job strong{grid-column:1/-1}}
 @media (max-width:430px){.nav{font-size:14px}}
-@media (max-width:374px){.nav{flex-direction:column;align-items:flex-start;gap:6px;padding-block:12px;font-size:15px}
-.nav nav{gap:16px}}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}
 .ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
 .ln>span{display:block;animation:rise .6s var(--out) both;animation-delay:calc(var(--i)*55ms)}
@@ -1429,9 +1427,12 @@ footer{margin-top:var(--s6)}
 /* ---------- The implied grid: marks, never lines. Every mark sits on one of six verticals: the two margin centres,
    the two content edges, and the centres of the two gutters in the three-column grid ---------- */
 :root{--gut:21px}
-html .nav{padding-bottom:29px}
-/* nav ruler: a tall tick on each content vertical, small ones between */
-html body:not(.x) .nav:not(.y)::after{content:"";position:absolute;left:var(--p);right:var(--p);height:11px!important;opacity:1!important;bottom:0;pointer-events:none;background:
+html .nav{align-items:center;padding-top:52px;padding-bottom:31px;font-size:18px}
+.nav>a{font-size:24px;letter-spacing:-.025em}
+@media (max-width:560px){html .nav{padding-top:31px;padding-bottom:16px;font-size:15px;gap:8px}.nav>a{font-size:18px}}
+@media (max-width:384px){html .nav{flex-direction:column;align-items:flex-start;gap:13px;font-size:16px}.nav nav{gap:16px}.nav>a{font-size:20px}}
+/* nav ruler: hangs from the top strip, above the name and links. A tall tick on each content vertical, small ones between */
+html body:not(.x) .nav:not(.y)::after{content:"";position:absolute;left:var(--p);right:var(--p);height:11px!important;opacity:1!important;top:8px;bottom:auto;pointer-events:none;background:
 linear-gradient(var(--ink),var(--ink)) 0 0/1px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) 100% 0/1px 100% no-repeat,
 linear-gradient(var(--ink),var(--ink)) 33.333% 0/1px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) 66.667% 0/1px 100% no-repeat,
 linear-gradient(to right,rgba(20,17,15,.45) 1px,transparent 1px) 0 0/calc((100% - .5px)/24) 5px repeat-x!important}
@@ -1539,7 +1540,7 @@ html body .case .part.part::before,html body .case .crew.crew::before{top:calc(c
 .hello .hi:has(a:focus-visible)>.flip{visibility:hidden}
 .hello .hi:has(>p a[href^=mailto]:hover)>.flip a[href^=mailto],.hello .hi:has(>p a[target]:hover)>.flip a[target]{text-decoration-thickness:3px!important}
 /* nav ruler: a pointer rides the ticks */
-.nav .ptr{position:absolute;bottom:0;left:var(--p);width:1px;height:16px;background:var(--ink);opacity:0;transform:translateX(var(--x,0px));transition:opacity var(--t3) var(--out);pointer-events:none}
+.nav .ptr{position:absolute;top:8px;left:var(--p);width:1px;height:16px;background:var(--ink);opacity:0;transform:translateX(var(--x,0px));transition:opacity var(--t3) var(--out);pointer-events:none}
 .nav .ptr.on{opacity:1}
 /* before and after: point at a stage and the same stage stays lit in both rows */
 .dgx .bpc ol{transition:opacity var(--t2) var(--out)}
