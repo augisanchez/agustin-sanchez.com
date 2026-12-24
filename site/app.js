@@ -8,7 +8,39 @@ $$('video').forEach(v=>{const b=document.createElement('button'),n=v.getAttribut
   b.onclick=()=>{if(v.paused){delete v.dataset.off;v.play().catch(()=>{})}else{v.dataset.off=1;v.pause()}say()};
   v.addEventListener('play',say);v.addEventListener('pause',say);v.parentNode.classList.add('vh');v.after(b);say()});
 /* photographs */
-const d=$('dialog');if(d){const di=$('img',d);$$('.wall button').forEach(b=>b.onclick=()=>{const s=$('img',b);di.src=s.src;di.alt=s.alt;d.showModal()});d.onclick=()=>d.close()}
+/* the lightbox: the photograph, its caption, and one thin line that shows where you are and can be dragged. The cursor says where a click goes. */
+{const d=$('dialog.lb');if(d){const th=$$('.wall button'),N=th.length,st=$('.stage',d),im=$$('img',st),strip=$('.strip',d),dot=$('i',strip),cap=$('.cap',d),set=$('.lab .y',d),tip=$('.tip',d),half=$$('.half',d);
+  let cur=-1,on=0,job=0,busy=false;const pic=i=>$('img',th[i]),E='cubic-bezier(.22,1,.36,1)';
+  dot.style.width=100/N+'%';strip.style.setProperty('--brk',th.findIndex(b=>b.closest('.set')!==th[0].closest('.set'))/N*100+'%');
+  strip.setAttribute('aria-valuemax',N);
+  const box=i=>{const p=pic(i),r=p.getAttribute('width')/p.getAttribute('height'),W=st.clientWidth,H=st.clientHeight,w=Math.min(W,H*r);return{w,h:w/r,x:(W-w)/2,y:(H-w/r)/2}};
+  const size=(e,b)=>Object.assign(e.style,{width:b.w+'px',height:b.h+'px',left:b.x+'px',top:b.y+'px'});
+  const near=i=>[1,N-1].forEach(k=>{new Image().src=pic((i+k)%N).src});
+  const go=async(i,first)=>{i=(i+N)%N;if(i===cur&&!first)return;const me=++job,p=pic(i),b=box(i),nx=im[1-on];
+    cur=i;dot.style.transform=`translateX(${i*100}%)`;strip.setAttribute('aria-valuenow',i+1);strip.setAttribute('aria-valuetext',p.alt);
+    nx.src=p.src;try{await nx.decode()}catch(e){}if(me!==job)return;
+    nx.alt=p.alt;size(nx,b);nx.classList.add('on');im[on].classList.remove('on');im[on].alt='';on=1-on;cap.textContent=p.alt;set.textContent=$('h2',th[i].closest('.set')).textContent;near(i)};
+  const from=(e,r)=>{const q=e.getBoundingClientRect();return`translate(${r.left-q.left}px,${r.top-q.top}px) scale(${r.width/q.width})`};
+  th.forEach((b,i)=>b.onclick=async()=>{d.classList.remove('out');d.classList.add('first');im.forEach(e=>e.classList.remove('on'));d.showModal();document.documentElement.classList.add('lb-on');strip.focus({preventScroll:true});await go(i,true);
+    if(!RM)im[on].animate([{transform:from(im[on],b.getBoundingClientRect())},{transform:'none'}],{duration:618,easing:E});requestAnimationFrame(()=>d.classList.remove('first'))});
+  /* closing puts the photograph back in its place on the page, wherever you ended up */
+  const shut=()=>{if(busy)return;busy=true;job++;const t=th[cur];t.classList.remove('arr','in');t.scrollIntoView({block:'center',behavior:'instant'});
+    const end=()=>{busy=false;d.close();d.classList.remove('out');document.documentElement.classList.remove('lb-on');cur=-1;t.focus({preventScroll:true})};
+    if(RM)return end();d.classList.add('out');const a=im[on].animate([{transform:'none'},{transform:from(im[on],t.getBoundingClientRect())}],{duration:382,easing:E,fill:'forwards'});a.finished.then(()=>{end();a.cancel()})};
+  $('.shut',d).onclick=shut;d.addEventListener('cancel',e=>{e.preventDefault();shut()});
+  half.forEach((h,k)=>{h.onclick=()=>{go(cur+(k?1:-1))}});
+  d.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(k){e.preventDefault();go(cur+k)}else if(e.key==='Home'){e.preventDefault();go(0)}else if(e.key==='End'){e.preventDefault();go(N-1)}});
+  /* cursor label, mouse only */
+  st.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=e.clientX>innerWidth/2;tip.textContent=r?'Next':'Previous';tip.style.transform=`translate(${e.clientX}px,${e.clientY}px) translate(-50%,-50%)`;tip.classList.add('on')});
+  st.addEventListener('pointerleave',()=>tip.classList.remove('on'));
+  /* line: press or drag along it */
+  const at=x=>{const r=strip.getBoundingClientRect();return Math.max(0,Math.min(N-1,Math.floor((x-r.left)/r.width*N)))};let drag=false;
+  strip.addEventListener('pointerdown',e=>{drag=true;strip.setPointerCapture(e.pointerId);go(at(e.clientX))});
+  strip.addEventListener('pointermove',e=>{if(drag)go(at(e.clientX))});['pointerup','pointercancel'].forEach(n=>strip.addEventListener(n,()=>drag=false));
+  /* swipe */
+  let sx=0,sy=0;st.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  st.addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(Math.abs(x)>40&&Math.abs(x)>Math.abs(y)){e.preventDefault();go(cur+(x<0?1:-1))}else if(y>90){e.preventDefault();shut()}});
+  addEventListener('resize',()=>{if(d.open&&cur>-1){size(im[on],box(cur))}})}}
 
 /* music clips: silent until asked, only one with sound at a time */
 $$('.snd button:not(.vp)').forEach(b=>{
@@ -59,7 +91,7 @@ if($('.case,.note')){const r=document.createElement('div'),de=document.documentE
 /* everything else arrives the same way. Objects (cards, facts, frames, photographs, people, results) fade up in a short wave, left to right, then down.
    Reading text never moves. Runs once per object, and only for things still below the first screen when the page has already painted. */
 {const G=[['.work .pj','.po>*'],['.sec>h2,.set>h2'],['.roles .job'],['.hello .hi','h2,p'],['.facts>div'],['.story h3,.crew h3,.imp h3'],['.ex .fr'],['figure.w:not(.ex)'],['figure.d:not(.ex)>div>*'],['figure.g .grid>*'],
-    ['.q blockquote,.fq blockquote'],['.party>div>*'],['.crew li'],['.imp .main'],['.tiles>li'],['.after .next','.shot,.txt'],['.ab-row'],['.wall button']];
+    ['.q blockquote,.fq blockquote'],['.party>div>*'],['.crew li'],['.imp .main'],['.tiles>li'],['.after .next','.ph,.txt>*'],['.ab-row'],['.wall button']];
   if(!RM&&'IntersectionObserver' in window){const of=new Map(),painted=performance.getEntriesByName('first-contentful-paint').length>0,vh=innerHeight;
     const done=e=>{e.classList.remove('arr','in');e.style.removeProperty('--ad')};
     const o=new IntersectionObserver(es=>{const now=es.filter(e=>e.isIntersecting);if(!now.length){es.forEach(e=>{if(e.boundingClientRect.bottom<0){(of.get(e.target)||[]).forEach(done);o.unobserve(e.target)}});return}
