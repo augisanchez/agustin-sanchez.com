@@ -76,8 +76,10 @@ if(bars.length){
   addEventListener('resize',size);size();
 }
 /* reading progress on articles: a thin track that fills as you scroll */
-if($('.case,.note')){const r=document.createElement('div'),de=document.documentElement;let t=0;r.className='read';r.setAttribute('aria-hidden','true');r.innerHTML='<i></i>';document.body.prepend(r);
-  const u=()=>{t=0;const m=de.scrollHeight-innerHeight;const v=m>0?Math.min(1,Math.max(0,scrollY/m)):0;r.style.setProperty('--read',v.toFixed(4));};
+if($('.case,.note')){const r=document.createElement('div'),de=document.documentElement,ft=$('.ft');let t=0;r.className='read';r.setAttribute('aria-hidden','true');r.innerHTML='<i></i>';document.body.prepend(r);
+  const u=()=>{t=0;const m=de.scrollHeight-innerHeight;const v=m>0?Math.min(1,Math.max(0,scrollY/m)):0;r.style.setProperty('--read',v.toFixed(4));
+    /* as the footer comes up, the track shortens and keeps the footer's own margin above it */
+    if(ft){const b=ft.getBoundingClientRect();r.style.setProperty('--lift',Math.max(0,innerHeight-b.top+parseFloat(getComputedStyle(ft).marginBottom)).toFixed(1)+'px')}};
   addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(u)},{passive:true});addEventListener('resize',u);u()}
 /* diagrams arrive as a wave: every text block, box and count dot fades up in turn, timed by where it sits (left to right, then down), about 1.1s for the whole diagram */
 {const fs=$$('.dgx');if(fs.length&&!RM&&'IntersectionObserver' in window){document.documentElement.classList.add('dgw');
@@ -90,17 +92,19 @@ if($('.case,.note')){const r=document.createElement('div'),de=document.documentE
   const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){go(e.target);e.target.classList.add('in');o.unobserve(e.target)}}),{rootMargin:'0px 0px -15% 0px'});fs.forEach(f=>o.observe(f))}}
 /* everything else arrives the same way. Objects (cards, facts, frames, photographs, people, results) fade up in a short wave, left to right, then down.
    Reading text never moves. Runs once per object, and only for things still below the first screen when the page has already painted. */
-{const G=[['.work .pj','.po>*'],['.sec>h2,.set>h2'],['.roles .job'],['.hello .hi','h2,p'],['.facts>div'],['.story h3,.crew h3,.imp h3'],['.ex .fr'],['figure.w:not(.ex)'],['figure.d:not(.ex)>div>*'],['figure.g .grid>*'],
-    ['.q blockquote,.fq blockquote'],['.party>div>*'],['.crew li'],['.imp .main'],['.tiles>li'],['.after .next','.ph,.txt>*'],['.ab-row'],['.wall button']];
+{const G=[['.work .pj','.po>*'],['.sec>h2,.set>h2'],['.roles .job'],['.hello .hi','h2,p'],['.facts','dt,dd'],['.story h3,.crew h3,.imp h3'],['.ex .fr'],['figure.w:not(.ex)'],['figure.d:not(.ex)>div>*'],['figure.g .grid>*'],
+    ['.q blockquote,.fq blockquote'],['.party>div>*'],['.crew li'],['.imp .main'],['.tiles>li'],['.after .next','.ph,.txt>*'],['.ab-row'],['.wall button'],['.ftg','.nm>*,.ct>*,.geo>*,.lk a>*']];
   if(!RM&&'IntersectionObserver' in window){const of=new Map(),painted=performance.getEntriesByName('first-contentful-paint').length>0,vh=innerHeight;
     const done=e=>{e.classList.remove('arr','in');e.style.removeProperty('--ad')};
-    const o=new IntersectionObserver(es=>{const now=es.filter(e=>e.isIntersecting);if(!now.length){es.forEach(e=>{if(e.boundingClientRect.bottom<0){(of.get(e.target)||[]).forEach(done);o.unobserve(e.target)}});return}
+    const arrive=(es,o)=>{const now=es.filter(e=>e.isIntersecting);if(!now.length){es.forEach(e=>{if(e.boundingClientRect.bottom<0){(of.get(e.target)||[]).forEach(done);o.unobserve(e.target)}});return}
       const top=Math.min(...now.map(e=>e.boundingClientRect.top));
       now.forEach(({target:t,boundingClientRect:r})=>{o.unobserve(t);of.get(t).forEach((e,i)=>{
         const own=e===t?0:i*70;e.style.setProperty('--ad',Math.round(Math.min(620,Math.max(0,r.left)/innerWidth*330+Math.max(0,r.top-top)*.25+own))+'ms');
-        e.addEventListener('animationend',v=>{if(v.target===e)done(e)});e.classList.add('in')})})},{rootMargin:'0px 0px -7% 0px'});
+        e.addEventListener('animationend',v=>{if(v.target===e)done(e)});e.classList.add('in')})})};
+    /* the footer is the last thing on the page, so it can never rise past the 7% line the rest waits for */
+    const o=new IntersectionObserver(arrive,{rootMargin:'0px 0px -7% 0px'}),last=new IntersectionObserver(arrive);
     G.forEach(([q,k])=>$$(q).forEach(t=>{if(t.closest('.dgx')||of.has(t))return;const r=t.getBoundingClientRect();if(painted&&r.top<vh&&r.bottom>0)return;
-      const it=k?$$(k,t):[t];if(!it.length)return;it.forEach(e=>e.classList.add('arr'));of.set(t,it);o.observe(t)}));
+      const it=k?$$(k,t):[t];if(!it.length)return;it.forEach(e=>e.classList.add('arr'));of.set(t,it);(t.matches('.ftg')?last:o).observe(t)}));
     /* keyboard: whatever takes focus is shown at once */
     document.addEventListener('focusin',e=>{of.forEach((it,t)=>{if(t.contains(e.target)||e.target.contains(t))it.forEach(done)})})}}
 /* a soft blur, then the photograph, on a loop while it is on screen. Each photograph has its own turn: the second follows the first.

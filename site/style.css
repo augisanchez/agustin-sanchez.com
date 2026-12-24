@@ -166,8 +166,6 @@ mark{background:none;color:#B3261E;border-bottom:2px dashed}
 .lede p+p{margin-top:.8em}
 .lede{padding:20px var(--p) 0;font-size:var(--f-body);line-height:1.5;letter-spacing:-.01em;text-wrap:pretty}
 .lede p{max-width:var(--measure)}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;font-weight:600}
-footer div{display:flex;gap:22px}
 @media (hover:hover){.nav a:hover{background-size:100% 2px}}
 @media (max-width:820px),(hover:none){.pv{display:none}
 .row{grid-template-columns:1fr auto;gap:0 16px;padding-bottom:30px}
@@ -692,7 +690,7 @@ body:has(.kitref) .nav>a{color:var(--ink)}
 .case .imp .main .key{margin-top:16px}
 /* hinted grid: registration marks repeat down both margins, ticks mark the 12 columns under the nav. Very light: they hint, never box */
 
-body:is(:has(.case),:has(.kitref)){background:var(--reg) calc(var(--p) / 2 - 5.5px) 120px/11px 400px repeat-y,var(--reg) calc(100% - var(--p) / 2 + 5.5px) 120px/11px 400px repeat-y,var(--grain),var(--paper)}
+body:is(:has(.case),:has(.kitref)){background:var(--reg) calc(var(--p) / 2 - 5.5px) calc(100% - var(--fh) - 2*var(--fv) - 11px)/11px 400px repeat-y,var(--reg) calc(100% - var(--p) / 2 + 5.5px) calc(100% - var(--fh) - 2*var(--fv) - 11px)/11px 400px repeat-y,var(--grain),var(--paper)}
 body:is(:has(.case),:has(.kitref)) .nav::after{content:"";position:absolute;left:var(--p);right:var(--p);bottom:0;height:5px;opacity:.32;pointer-events:none;background:linear-gradient(var(--ink),var(--ink)) 0 0/1px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) 100% 0/1px 100% no-repeat,linear-gradient(to right,var(--ink) 1px,transparent 1px) 0 0/calc(100% / 12) 100% repeat-x}
 @media (max-width:560px){body:is(:has(.case),:has(.kitref)){background:var(--grain),var(--paper)}
 body:is(:has(.case),:has(.kitref)) .nav::after{background:linear-gradient(to right,var(--ink) 1px,transparent 1px) 0 0/calc(100% / 4) 100% repeat-x,linear-gradient(var(--ink),var(--ink)) 100% 0/1px 100% no-repeat}}
@@ -709,7 +707,7 @@ figure.ruler{padding:0!important}
 .case figure.party figcaption{color:var(--paper)}
 /* ===== SITE-WIDE: paper and ink everywhere ===== */
 
-body{color:var(--ink);background:var(--reg) calc(var(--p) / 2 - 5.5px) 120px/11px 400px repeat-y,var(--reg) calc(100% - var(--p) / 2 + 5.5px) 120px/11px 400px repeat-y,var(--grain),var(--paper)}
+body{color:var(--ink);background:var(--reg) calc(var(--p) / 2 - 5.5px) calc(100% - var(--fh) - 2*var(--fv) - 11px)/11px 400px repeat-y,var(--reg) calc(100% - var(--p) / 2 + 5.5px) calc(100% - var(--fh) - 2*var(--fv) - 11px)/11px 400px repeat-y,var(--grain),var(--paper)}
 .nav{background:var(--grain),var(--paper)}
 .nav>a{color:var(--ink)}
 .nav::after{content:"";position:absolute;left:var(--p);right:var(--p);bottom:0;height:5px;opacity:.32;pointer-events:none;background:linear-gradient(var(--ink),var(--ink)) 0 0/1px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) 100% 0/1px 100% no-repeat,linear-gradient(to right,var(--ink) 1px,transparent 1px) 0 0/calc(100% / 12) 100% repeat-x}
@@ -861,11 +859,6 @@ body{padding-top:var(--gb)}
 html{scroll-padding-top:calc(72px + var(--gb))}
 @media (max-width:560px){:root{--gb:0px}
 .gridbar{display:none}}
-/* footer: one small line. Colophon left, links right, hairline above */
-footer{align-items:baseline;font:500 var(--f-micro)/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;font-variant-numeric:tabular-nums;border-top:var(--l1) solid currentColor;margin:clamp(90px,15vh,160px) var(--p) 0;padding:12px 0 40px}
-footer .links{display:flex;flex-wrap:wrap;gap:6px 22px}
-footer a{text-decoration:none}
-@media (hover:hover){footer a:hover{text-decoration:underline;text-underline-offset:3px;color:inherit}}
 /* Facts: a simple table. 1px outer border, 1px rules between rows and between label and value. */
 .case .facts{border:1px solid var(--ink);padding:0!important;background:none}
 .case .facts div,.case .facts div:first-child{display:grid;gap:0;border:0;border-top:1px solid var(--ink);padding:0;max-width:none}
@@ -966,8 +959,8 @@ footer a{text-decoration:none}
 .next:focus-visible,.row:focus-visible{outline-offset:-2px;outline-color:var(--paper)}
 .row:focus-visible{outline-color:var(--ink)}
 /* targets: 44px hit area without changing the look */
-.nav nav a,footer .links a{position:relative}
-.nav nav a::after,footer .links a::after{content:"";position:absolute;inset:-12px -6px}
+.nav nav a{position:relative}
+.nav nav a::after{content:"";position:absolute;inset:-12px -6px}
 /* text links */
 .case .t a,.kitref p a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;transition:text-decoration-thickness var(--t1)}
 @media (hover:hover){.case .t a:hover,.kitref p a:hover{text-decoration-thickness:2px}}
@@ -995,7 +988,7 @@ footer a{text-decoration:none}
 /* print: ink on white, no chrome, links spelled out */
 @media print{:root{--paper:#fff;--grain:none}
 body{background:#fff!important}
-.nav,.bar,.skip,.snd,.pv,video,.after,footer .links{display:none!important}
+.nav,.bar,.skip,.snd,.pv,video,.after,.ftg .lk{display:none!important}
 .case :is(figure,.imp,.dgx,.facts,.q,.fq){break-inside:avoid}
 .case .t a[href^=http]::after{content:" (" attr(href) ")";font-size:.8em}
 .sh::after,.lab .shx::after{display:none}
@@ -1170,7 +1163,7 @@ main:has(>.lost.full)+footer{display:none}
 /* Reading progress on articles: a vertical bar in the LEFT margin (clear of the browser scrollbar), centred on the registration-mark column,
    starting just under the second left mark (the page's marks sit at 120px + 400px steps).
    Ink hatch is the track, ultramarine dot grid is what you've read, a solid line marks the edge. */
-.read{position:fixed;z-index:15;pointer-events:none;width:10px;left:calc(var(--p) / 2 - 5px);top:calc(120px + 11px + 14px);bottom:clamp(24px,4vh,40px);background:repeating-linear-gradient(45deg,var(--ink) 0 1px,transparent 1px 4.25px),var(--paper);transition:top .35s var(--out)}
+.read{position:fixed;z-index:15;pointer-events:none;width:10px;left:calc(var(--p) / 2 - 5px);top:calc(120px + 11px + 14px);bottom:max(var(--ft),var(--lift,0px));background:repeating-linear-gradient(45deg,var(--ink) 0 1px,transparent 1px 4.25px),var(--paper);transition:top .35s var(--out)}
 .read i{position:absolute;top:0;left:0;right:0;height:calc(var(--read,0) * 100%);background:radial-gradient(circle,var(--acc) 1.1px,transparent 1.6px) 1px 1px/4px 4px,var(--paper);box-shadow:0 2px 0 var(--acc)}
 .up .read{top:calc(6px + 14px)}  /* nav hidden: the bar grows up to just under the top strip */
 @media print,(max-width:560px){.read{display:none}}  /* phones have no registration column and images run to the edge */
@@ -1284,7 +1277,7 @@ main a:not(.btn):not(.next):not(.row),.case .t a{color:var(--ink);text-decoratio
 .sec h2{font-size:clamp(47px,6.2vw,89px);margin:0 0 var(--s5)}
 
 /* ---------- Home: the work. One poster size, one grid. Type above on ink (38.2%), picture below (61.8%), result on paper ---------- */
-.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6) 21px}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut)}
 .work .pj{border:0;padding:0;container-type:inline-size}
 .work .pj .row{display:block;min-height:0;padding:0;border:0;background:none;color:var(--ink);text-decoration:none;transition:none}
 .work .row *{transition:none;transform:none}
@@ -1295,7 +1288,7 @@ main a:not(.btn):not(.next):not(.row),.case .t a{color:var(--ink);text-decoratio
 .work .pj .row strong{margin:21px 21px 0 calc(21px - .03em);font-size:min(10.6cqi,64px);line-height:.94;letter-spacing:-.035em;color:var(--c);text-wrap:balance}
 .work .pj .row em{display:block;margin:13px 0 0;max-width:none;font-style:normal;font-size:18px;line-height:1.4;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
 @media (max-width:1000px){.work{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:620px){.work{grid-template-columns:minmax(0,1fr);gap:var(--s5)}}
+@media (max-width:620px){.work{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Home: roles and hello ---------- */
 .roles ul{border-bottom:1px solid var(--ink)}
@@ -1306,7 +1299,6 @@ main a:not(.btn):not(.next):not(.row),.case .t a{color:var(--ink);text-decoratio
 .hello .hi{--ink:#EFEBE2;background:#14110F;color:var(--ink);margin:0 var(--p);padding:var(--pad);display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:var(--s5);align-items:end}
 .sec.hello h2{margin:0;font-size:clamp(55px,8.54vw,123px);line-height:.86;letter-spacing:-.045em}
 .sec.hello p{font-size:clamp(18px,1.6vw,23px);line-height:1.5;letter-spacing:-.01em;max-width:none}
-footer{margin-top:var(--s6)}
 
 /* ---------- Detail page: opening ---------- */
 .case .open{--p:clamp(20px,4vw,64px);margin:var(--s3) var(--p) 0;background:var(--major);color:var(--ink);display:grid;grid-template-columns:34px minmax(0,1fr)}
@@ -1316,13 +1308,6 @@ footer{margin-top:var(--s6)}
 .case .open .desc{margin:var(--s5) 0 var(--pad);padding:0;max-width:21em;font-size:clamp(21px,2.3vw,37px);line-height:1.22;letter-spacing:-.025em;font-weight:600;text-wrap:pretty}
 .case .open .cover{margin:0}
 .case .open .cover img{aspect-ratio:1.618;width:100%}
-.case .ticket{--p:clamp(20px,4vw,64px);margin:0 var(--p);border:0;border-bottom:2px solid var(--ink)}
-.case .ticket .facts{margin:0;border:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.case .ticket .facts div,.case .ticket .facts div:first-child{grid-column:auto;display:block;border:0;padding:21px 21px 34px}
-.case .ticket .facts div+div{border-left:1px solid var(--ink)}
-.case .ticket .facts div:first-child{padding-left:0}
-.case .ticket .facts dt{border:0;padding:0 0 8px}
-.case .ticket .facts dd{padding:0;font-size:18px;line-height:1.4}
 
 /* ---------- Detail page: reading ---------- */
 .case .story>.t:first-child{padding-block:var(--s7) 0}
@@ -1387,9 +1372,6 @@ footer{margin-top:var(--s6)}
 .roles .job{grid-template-columns:minmax(0,1fr) auto}
 .case .open .big{font-size:clamp(38px,13vw,120px)}
 .case .open.long .big{font-size:clamp(34px,10vw,84px)}
-.case .ticket .facts{grid-template-columns:minmax(0,1fr)}
-.case .ticket .facts div{padding:13px 0!important}
-.case .ticket .facts div+div{border-left:0;border-top:1px solid var(--ink)}
 .case .imp .main h4{font-size:clamp(38px,12vw,96px)}
 }
 @media (max-width:560px){.nav>a{font-size:15px}.nav{gap:8px;font-size:14px}.nav nav{gap:12px}.nav nav a{padding:8px 5px;margin:-8px -5px}.lab{width:26px}.lab .core{width:26px;height:26px}
@@ -1406,7 +1388,6 @@ footer{margin-top:var(--s6)}
 .lab,.rail span{text-orientation:sideways}
 .case .q{padding:0;max-width:none;margin-inline:var(--p)!important}
 .case .q :is(blockquote,figcaption){margin-inline:0!important;padding-inline:0}
-.case .ticket .facts dd{text-wrap:balance}
 .dgx{letter-spacing:-.022em}
 .dgx :is(.mk,.key){letter-spacing:.06em}
 @media (max-width:820px){.hero{margin-top:var(--s4)}.hero .big{font-size:clamp(36px,10.9vw,90px)}}
@@ -1845,3 +1826,48 @@ html:has(.lost.full)::before{background:#14110F}
 .dgx .sf img{object-position:50% 40%;border-radius:0}
 .dgx .sf.vh>button.vp{right:0;bottom:0;padding:8px;background-clip:content-box;border-radius:11px}
 .dgx .sf.vh>button.vp svg{width:14px;height:14px}
+
+/* ===== Footer: one solid ink block (2026-12-24) =====
+   Its sides line up with the outer edges of the reading ruler and the margin marks. The same margin, never under 13px, sits above it, up to the ruler and the last marks, and below it (--fm at the sides, --fv above and below).
+   2px bone lines cut the block into cells and run off its edges. There is no outline. Plex Mono 11px throughout.
+   The AS cell takes the page color and is always a square: its width equals the rows it spans.
+   Layout follows the block's own width. Phone: role and place, coordinates, icons. 460: one row over icons. 780: icons gain names. 960: links beside the coordinates. */
+:root{--ft:clamp(24px,4vh,40px);--fh:62px;--fm:calc(clamp(20px,4vw,64px)/2 - 5.5px);--fv:max(13px,var(--fm))}
+@media (max-width:801px){:root{--fh:76px}}
+@media (max-width:560px){:root{--fm:20px}}  /* phones have no ruler or marks: use the content margin */
+.ft{flex:none;container:ft/inline-size;margin:var(--s6) var(--fm) var(--fv)}
+.ftg{display:grid;grid-template-columns:62px minmax(0,1fr) auto;grid-template-areas:"as nm ct" "as geo geo" "lk lk lk";gap:2px;background:#EFEBE2;color:#EFEBE2;font:500 var(--f-micro)/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;font-variant-numeric:tabular-nums;border-radius:var(--r);overflow:hidden}
+.ftg>*{min-width:0;box-sizing:border-box;min-height:30px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 9px;white-space:nowrap;background:#14110F}
+.ftg .as{grid-area:as;justify-content:center;padding:0;background:var(--major);color:#14110F;font-weight:700}
+.ftg .nm{grid-area:nm}.ftg .ct{grid-area:ct}.ftg .geo{grid-area:geo}
+.ftg .lk{grid-area:lk;padding:0;gap:2px;min-height:44px;background:none}
+.ftg .lk a{position:relative;flex:1 1 0;min-width:0;align-self:stretch;display:flex;align-items:center;justify-content:center;gap:7px;background:#14110F;color:inherit;text-decoration:none;transition:background-color var(--t4) var(--out),color var(--t4) var(--out)}
+.ftg .lk svg{flex:none;height:15px;width:auto}.ftg .lk svg[stroke]{height:18px;stroke-width:2}.ftg .lk svg[viewBox^="0 0 313"]{height:11px}
+.ftg .lk a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ftg .lk a:focus-visible{outline:2px solid #EFEBE2;outline-offset:-5px}
+@media (hover:hover){.ftg .lk a:hover{background:var(--major);color:#14110F}}
+@container ft (min-width:460px){.ftg>*{gap:13px;padding:0 13px}.ftg .as,.ftg .lk{padding:0}.ftg .lk{gap:2px}.ftg{grid-template-columns:76px minmax(0,1fr) auto auto;grid-template-areas:"as nm ct geo" "as lk lk lk"}}
+@container ft (min-width:780px){.ftg{grid-template-columns:62px minmax(0,1fr) auto auto}.ftg .lk{min-height:30px}.ftg .lk a{flex:1 1 auto;padding:0 6px}.ftg .lk a::after{content:"";position:absolute;inset:-14px 0 0}  /* 44px target; it grows upward because the page ends below */
+.ftg .lk a span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+.ftg .lk svg{height:12px}.ftg .lk svg[stroke]{height:14px}.ftg .lk svg[viewBox^="0 0 313"]{height:9px}}
+@container ft (min-width:960px){.ftg{grid-template-columns:62px minmax(0,1fr) auto;grid-template-areas:"as nm ct" "as lk geo"}}
+@media print{.ftg,.ftg>*{background:none!important;color:#000!important}.ftg{border-top:1px solid #000}}
+
+/* ===== Facts under the case opening: the same ink block as the footer (2026-12-24) =====
+   One solid block with 2px bone lines cutting it, no outline. The same 2px cut separates it from the colored opening above. Type stays as it was: mono labels, Inter values.
+   It answers to its own width: across, two by two, then a stack. */
+.case .open{border-radius:var(--r) var(--r) 0 0}
+.case .ticket{--p:clamp(20px,4vw,64px);margin:2px var(--p) 0;container:facts/inline-size}
+.case .ticket .facts{margin:0;border:0;display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:0!important;background:#EFEBE2;color:#EFEBE2;border-radius:0 0 var(--r) var(--r);overflow:hidden}
+.case .ticket .facts div,.case .ticket .facts div:first-child{grid-column:auto;display:block;border:0;padding:16px 21px 18px;background:#14110F}
+.case .ticket .facts dt{border:0;padding:0 0 6px}
+.case .ticket .facts dd{padding:0;font-size:18px;line-height:1.4;text-wrap:balance}
+.case .ticket .facts dd a,.case .ticket .facts dd a:hover{color:#EFEBE2!important;text-decoration-color:currentColor}
+.case .ticket .facts a:focus-visible{outline:2px solid #EFEBE2;outline-offset:3px}
+@container facts (min-width:560px){.case .ticket .facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container facts (min-width:900px){.case .ticket .facts{grid-template-columns:repeat(4,minmax(0,1fr))}.case .ticket .facts div,.case .ticket .facts div:first-child{padding:21px 21px 26px}}
+/* five facts: the block always closes. Last one full width, then three over two, then five across */
+@container facts (min-width:560px) and (max-width:899.9px){.case .ticket .facts div:last-child:nth-child(odd){grid-column:1/-1}}
+@container facts (min-width:900px){.case .ticket .facts:has(>div:nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}.case .ticket .facts:has(>div:nth-child(5))>div:nth-child(n){grid-column:span 2}.case .ticket .facts:has(>div:nth-child(5))>div:nth-child(n+4){grid-column:span 3}}
+@container facts (min-width:1180px){.case .ticket .facts:has(>div:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}.case .ticket .facts:has(>div:nth-child(5))>div:nth-child(n){grid-column:auto}}
+@media print{.case .ticket .facts,.case .ticket .facts div{background:none!important;color:#000!important}}
