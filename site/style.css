@@ -999,7 +999,7 @@ body{background:var(--paper)!important}
 :is(.sec,.set,.case .part,.case .imp,.case .crew)::before{display:none}}
 /* shadow: golden-angle dot field in place of the hatch (shadow.py). Deeper offset so the dots read. */
 
-.sh:after{background:url(/site/img/shadow-dots.svg) 100% 100%/2400px 1800px no-repeat}
+.sh:after{background:url(/site/img/shadow-dots.svg?v=e10f2972) 100% 100%/2400px 1800px no-repeat}
 .st-not::before{border-color:transparent;background:none}
 .bspec{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .note{--f-copy:clamp(18px,1.4vw,21px)}
