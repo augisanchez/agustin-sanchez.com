@@ -103,6 +103,15 @@ if($('.case,.note')){const r=document.createElement('div'),de=document.documentE
       const it=k?$$(k,t):[t];if(!it.length)return;it.forEach(e=>e.classList.add('arr'));of.set(t,it);o.observe(t)}));
     /* keyboard: whatever takes focus is shown at once */
     document.addEventListener('focusin',e=>{of.forEach((it,t)=>{if(t.contains(e.target)||e.target.contains(t))it.forEach(done)})})}}
+/* a soft blur, then the photograph, on a loop while it is on screen. Each photograph has its own turn: the second follows the first.
+   A loop needs a pause button (WCAG 2.2.2). Pausing leaves both photographs sharp. */
+if(!RM&&'IntersectionObserver' in window)$$('.sf').forEach(f=>{const B={filter:'blur(18px)',transform:'scale(1.16)'},S={filter:'blur(0px)',transform:'scale(1)'};
+  const all=$$('.bl',f).map((e,i)=>{const k=i*.17,a=e.animate([{...B,offset:0},{...B,offset:.1+k,easing:'ease-in-out'},{...S,offset:.36+k},{...S,offset:.74+k*.5,easing:'ease-in-out'},{...B,offset:.9+k*.5},{...B,offset:1}],{duration:7000,iterations:Infinity});a.pause();return{e,a}});
+  let off=false,seen=false;const b=document.createElement('button');b.type='button';b.className='vp';
+  const say=()=>{b.setAttribute('aria-label',(off?'Play':'Pause')+': photographs coming into focus');b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="'+(off?'M8 5V19L19 12Z':'M8 5V19M16 5V19')+'"/></svg>'};
+  b.onclick=()=>{off=!off;all.forEach(({e,a})=>{if(off){const c=getComputedStyle(e),now={filter:c.filter,transform:c.transform};a.cancel();e.animate([now,S],{duration:382,easing:'cubic-bezier(.22,1,.36,1)'})}else if(seen)a.play()});say()};
+  f.classList.add('vh');f.append(b);say();
+  new IntersectionObserver(es=>es.forEach(x=>{seen=x.isIntersecting;if(off)return;all.forEach(({a})=>{if(seen)a.play();else{a.pause();a.currentTime=0}})}),{threshold:.3}).observe(f)});
 /* ---- moments ---- */
 {const HOV=matchMedia('(hover:hover) and (pointer:fine)').matches;
   /* the colour change: a second face in the pop colour fades in over the first */
