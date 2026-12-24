@@ -92,8 +92,8 @@ if($('.case,.note')){const r=document.createElement('div'),de=document.documentE
   const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){go(e.target);e.target.classList.add('in');o.unobserve(e.target)}}),{rootMargin:'0px 0px -15% 0px'});fs.forEach(f=>o.observe(f))}}
 /* everything else arrives the same way. Objects (cards, facts, frames, photographs, people, results) fade up in a short wave, left to right, then down.
    Reading text never moves. Runs once per object, and only for things still below the first screen when the page has already painted. */
-{const G=[['.work .pj','.po>*'],['.sec>h2,.set>h2'],['.roles .job'],['.hello .hi','h2,p'],['.facts','dt,dd'],['.story h3,.crew h3,.imp h3'],['.ex .fr'],['figure.w:not(.ex)'],['figure.d:not(.ex)>div>*'],['figure.g .grid>*'],
-    ['.q blockquote,.fq blockquote'],['.party>div>*'],['.crew li'],['.imp .main'],['.tiles>li',':scope>*'],['.after .next','.ph,.txt>*'],['.ab-row'],['.wall button'],['.ftg','.nm>*,.ct>*,.geo>*,.lk a>*']];
+{const G=[['.work .pj','.po>*'],['.sec>h2'],['.set>.sb','h2,p'],['.roles .job'],['.mb','h3,p,a>*'],['.facts','dt,dd'],['.story h3,.crew h3,.imp h3'],['.ex .fr'],['figure.w:not(.ex)'],['figure.d:not(.ex)>div>*'],['figure.g .grid>*'],
+    ['.q blockquote,.fq blockquote'],['.party>div>*'],['.crew li'],['.imp .main'],['.tiles>li',':scope>*'],['.after .next','.ph,.txt>*'],['.ab-row'],['.reach .rb','a>*'],['.wall button'],['.ftg','.nm>*,.ct>*,.geo>*,.lk a>*']];
   if(!RM&&'IntersectionObserver' in window){const of=new Map(),painted=performance.getEntriesByName('first-contentful-paint').length>0,vh=innerHeight;
     const done=e=>{e.classList.remove('arr','in');e.style.removeProperty('--ad')};
     const arrive=(es,o)=>{const now=es.filter(e=>e.isIntersecting);if(!now.length){es.forEach(e=>{if(e.boundingClientRect.bottom<0){(of.get(e.target)||[]).forEach(done);o.unobserve(e.target)}});return}
@@ -137,7 +137,6 @@ if(!RM&&'IntersectionObserver' in window)$$('.sf').forEach(f=>{const B={filter:'
   const cards=$$('.work .row');
   cards.forEach(a=>{const po=$('.po',a);wire(a,po);if(HOV&&!RM)lean(a,po,3)});
   $$('.after .next').forEach(a=>{const s=$('.shot',a);wire(a,$('.ph',s));if(HOV&&!RM)lean(a,s,1.5)});
-  $$('.hello .hi').forEach(h=>wire(h,h));
   /* phones have no hover: the card in the middle of the screen takes its colour, one at a time */
   if(!HOV&&!RM&&cards.length&&innerWidth<=620&&'IntersectionObserver' in window){
     const o=new IntersectionObserver(es=>es.forEach(e=>{const a=e.target,p=$('.po',a);a.classList.toggle('lit',e.isIntersecting);e.isIntersecting?show(p):hide(p)}),{rootMargin:'-50% 0px -50% 0px'});cards.forEach(a=>o.observe(a))}
@@ -151,3 +150,10 @@ if(!RM&&'IntersectionObserver' in window)$$('.sf').forEach(f=>{const B={filter:'
       r.addEventListener('pointerleave',()=>f.classList.remove('cmp'))})});
   /* impact: the gain draws in once */
   if(!RM&&'IntersectionObserver' in window)$$('.imp .main .draw').forEach(d=>{if(!$('.hb',d))return;d.classList.add('drawn');const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){d.classList.add('in');o.disconnect()}},{rootMargin:'0px 0px -20% 0px'});o.observe(d)})}
+/* light and dark: two switches (nav on wide screens, footer on phones), one state. The change is one slow fade of the whole page */
+{const d=document.documentElement,B=$$('.thm'),mq=matchMedia('(prefers-color-scheme:dark)'),saved=()=>{try{return localStorage.getItem('theme')}catch(e){return null}};
+  const sync=()=>{const k=d.dataset.theme==='dark';B.forEach(b=>b.setAttribute('aria-pressed',k));const m=$('meta[name=theme-color]');if(m)m.content=getComputedStyle(d).getPropertyValue('--paper').trim()};
+  const set=t=>{const go=()=>{d.dataset.theme=t;sync()};if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(go);else go()};
+  B.forEach(b=>b.onclick=()=>{const t=d.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',t)}catch(e){}set(t)});
+  mq.addEventListener('change',e=>{if(!saved())set(e.matches?'dark':'light')});
+  addEventListener('storage',e=>{if(e.key==='theme'&&e.newValue)set(e.newValue)});sync()}

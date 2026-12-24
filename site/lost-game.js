@@ -3,7 +3,7 @@
 (function(){
 const cv=document.querySelector('canvas.debris');if(!cv)return;
 const R=getComputedStyle(document.documentElement),tok=(n,f)=>R.getPropertyValue(n).trim()||f;
-const INK=tok('--ink','#14110F'),RES='#EFEBE2';
+const INK=tok('--k','black'),RES=tok('--bone','white');
 const MONO='500 11px "IBM Plex Mono",ui-monospace,monospace';
 const ctx=cv.getContext('2d'),keys={};let W=0,H=0,pat,raf=0,last=0,running=false,visible=true,S={state:'idle'};
 
