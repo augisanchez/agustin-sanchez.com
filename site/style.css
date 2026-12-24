@@ -1521,8 +1521,6 @@ html body .case .part.part::before,html body .case .crew.crew::before{top:calc(c
 .work .ph{display:block;overflow:hidden;aspect-ratio:1000/874}
 .work .pj .row .ph img{transform:translate(var(--px,0px),var(--py,0px)) scale(var(--z,1))}
 /* corner crosses: where the card sits on the grid. They hold still while the card leans */
-.work .pj::after{content:"";position:absolute;inset:-10.5px;pointer-events:none;opacity:0;transition:opacity var(--t3) var(--out);background:var(--reg1h) 0 0/13px 13px no-repeat,var(--reg1h) 100% 0/13px 13px no-repeat,var(--reg1h) 0 100%/13px 13px no-repeat,var(--reg1h) 100% 100%/13px 13px no-repeat}
-.work .pj:has(.lit)::after{opacity:1}
 
 /* ---------- The colour change: one move, used on cards, the next case and Say hello. A second face in the page colour,
    added by app.js on first use, fades in over the first. Quick to answer, slow to settle ---------- */
@@ -1555,7 +1553,7 @@ html body .case .part.part::before,html body .case .crew.crew::before{top:calc(c
 .drawn.in .hb .y,.drawn.in .hb .h{transform:none;transition:transform 618ms cubic-bezier(.22,1,.36,1) 236ms}
 .drawn.in .hb .h{transition-duration:382ms;transition-delay:764ms}
 @media (max-width:760px){.after .next .shot .ph{min-height:62vw}}
-@media (prefers-reduced-motion:reduce){.flip,.flip.on,.work .pj::after,.dgx .bpc ol{transition:none}}
+@media (prefers-reduced-motion:reduce){.flip,.flip.on,.dgx .bpc ol{transition:none}}
 @media print{.flip,.nav .ptr{display:none}}
 
 /* Home title: one large lead, then the statement one golden step smaller, broken by phrase */
@@ -1760,3 +1758,35 @@ html:has(.lost.full)::before{background:#14110F}
 .case .open .cover.dots.mul{margin-inline:calc(-1*var(--pad))!important;border-top:1px solid #14110F;border-radius:0;isolation:auto}
 .case .open .cover.dots.mul .sh{display:block;background:var(--major)}
 .case .open .cover.dots.mul img{border-radius:0;width:100%;height:auto;aspect-ratio:auto}
+
+/* home: one quiet entrance. Headline lines rise and fade in turn, then the photo comes up out of the ink. Once, under a second, nothing shifts. */
+.hero .me{background:#14110F;border-radius:var(--r)}
+@media screen and (prefers-reduced-motion:no-preference){
+.hero .ent1{display:inline-block}
+.hero .ent1,.hero .hero-line>span,.hero .scope,.case .open .big,.case .open .desc,.case .open .cover,main>.big,.lede,.ab-side,.ab-intro>*{animation:enter var(--t4) var(--out) backwards}
+.hero .hero-line>span:nth-child(1){animation-delay:70ms}.hero .hero-line>span:nth-child(2){animation-delay:140ms}.hero .hero-line>span:nth-child(3){animation-delay:210ms}
+.hero .scope{animation-delay:280ms}
+.hero .me img{animation:enterf var(--t4) ease-out 236ms backwards}}
+@keyframes enter{from{opacity:0;transform:translateY(21px)}}
+@keyframes enterf{from{opacity:0}}
+
+/* every page opens like Home: title, then the line under it, then the picture */
+@media screen and (prefers-reduced-motion:no-preference){
+.case .open .desc,.lede,.ab-intro .ab-lead{animation-delay:90ms}
+.case .open .cover,.ab-intro .ab-sign{animation-delay:180ms}
+.case .open .cover,.ab-side{animation-name:enterf}
+/* objects arrive in a wave. app.js adds .arr, .in and --ad, and removes them when it is over */
+.arr:not(.in){opacity:0}
+.arr.in{animation:arrive var(--t4) var(--out) var(--ad,0ms) backwards}}
+@keyframes arrive{from{opacity:0;transform:translateY(13px)}}
+/* gallery photographs: the picture leans in a little inside its own frame. Opening one lifts it onto the dark. */
+.wall button.sh{overflow:hidden;border-radius:var(--r)}
+.wall button.sh img{border-radius:0;transition:transform var(--t4) var(--out)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.wall button.sh:hover img{transform:scale(1.025)}}
+@media (prefers-reduced-motion:no-preference){dialog[open] img{animation:lift var(--t3) var(--out)}}
+@keyframes lift{from{opacity:0;transform:scale(.975)}}
+/* pressed: buttons answer the finger */
+.btn,.vp,.snd button{transition-property:background,color,border-color,transform}
+.btn:active,.vh>button.vp:active,.snd button:active{transform:translateY(1px)}
+/* the sticky section label keeps its full height before its text arrives, so the page never nudges */
+.bar .now{min-height:1.15em}
