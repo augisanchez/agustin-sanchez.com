@@ -2044,3 +2044,8 @@ main .rb .em{color:var(--k)!important}.rb .to.em>*{background:var(--major)}
 html body .case .crew.crew{background:none}  /* the page shows through, so the margin marks do too */
 @media print{.rgl{display:none}}
 @media (max-width:350px){.hero .big{font-size:12.6vw}}
+
+/* Work cards: every title gets the height of the longest one (3 lines), so descriptions start at the same place on every card */
+.work .pj .row strong{min-height:calc(3 * .98em)}
+.work .pj .row em{text-wrap:pretty}
+@container (max-width:345px){.work .po{aspect-ratio:1/1.79}}  /* narrow cards: room for a fourth line above the photograph */
