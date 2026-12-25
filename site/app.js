@@ -159,7 +159,9 @@ if(!RM&&'IntersectionObserver' in window)$$('.sf').forEach(f=>{const B={filter:'
   addEventListener('storage',e=>{if(e.key==='theme'&&e.newValue)set(e.newValue)});sync()}
 /* registration marks: every mark is a real break in the content, measured from the page. A section break is a full row: both margins plus the column lines
    of what comes next. A break between major elements is a mark in the margin, and each margin follows the column beside it. Same verticals as the nav and footer.
-   Where a column edge sits right beside the margin, the margin mark stands for both. */
+   Where a column edge sits right beside the margin, the margin mark stands for both.
+   On case studies the reading bar covers the left margin, so the left mark moves in to the outer edge of the tabs that hang beside the diagrams and pictures
+   (or to the text edge, when the tabs reach the bar). It is the partner of the mark in the right margin: same look, same height, one for one. */
 {const NS='http://www.w3.org/2000/svg',L=document.createElementNS(NS,'svg'),P=document.createElementNS(NS,'path');L.setAttribute('class','rgl');L.setAttribute('aria-hidden','true');L.append(P);document.body.prepend(L);
   /* the impact section is solid ink, so its marks are bone and sit on top of it. Its tiles already have full-width lines, so they get none */
   const L2=L.cloneNode(true),P2=L2.firstChild;L2.classList.add('on');document.body.append(L2);
@@ -177,7 +179,7 @@ if(!RM&&'IntersectionObserver' in window)$$('.sf').forEach(f=>{const B={filter:'
     const S=A?[...$$('.story>.part,.story>.imp,.story>.crew,.after')]:[...$$('main>.hero,main>.sec,main>.set')];
     if(A){let was=null;const tk=$('.ticket'),flow=[...kids($('.story')).flatMap(e=>e.matches('.part')?kids(e).filter(c=>!c.matches('.bar')).map((c,i)=>[c,i?0:e]):[[e,e.matches('.imp,.crew')?e:0]]),...[...$$('.after .next')].map(e=>[e,e.closest('.after')])];
       if(tk)was=at(tk).b;
-      flow.forEach(([c,sec])=>{const q=at(c);if(was!=null){const y=mid(was,q.t);sec?row.push([y,cols(sec)]):pair(y)}
+      flow.forEach(([c,sec])=>{const q=at(c);if(was!=null){const y=mid(was,c===flow[0][0]?top(c):q.t);sec?row.push([y,cols(sec)]):pair(y)}
         if(c.matches('.t'))$$('h4',c).forEach(h=>{const v=h.previousElementSibling;if(v&&!v.matches('h3'))pair(mid(at(v).b,at(h).t))});was=q.b;
         /* a team list is a stack of people: a mark for each gap */
         if(c.matches('.crew')){const u=$('ul',c),r=$('.rl',c),t=[...new Set(kids(u).map(v=>at(v).t))].sort((a,b)=>a-b),f=y=>Math.max(...kids(u).filter(v=>at(v).t===y).map(v=>at(v).b));if(r)pair(mid(at(r).b,t[0]));t.slice(1).forEach((y,i)=>pair(mid(f(t[i]),y)))}})}
@@ -190,10 +192,11 @@ if(!RM&&'IntersectionObserver' in window)$$('.sf').forEach(f=>{const B={filter:'
       if(two)side[0].push(mid(at(s).b,at(r).t));else pair(mid(at($('.ab-text')).b,at(r).t));
       b.forEach((e,i)=>{const y=mid(at(i?b[i-1].lastElementChild:$('.ab-sign')).b,at(e.firstElementChild).t);!two||y>at(r).b?pair(y):side[1].push(y)})}
     const ft=$('.ftg'),fy=ft?at(ft).t-parseFloat(getComputedStyle(ft.closest('footer')||ft).marginBottom)-5.5:0,D=[],put=(x,y)=>{const Y=Math.round(y)+.5;D.push(`M${(x-5.5).toFixed(2)} ${Y}h11M${x.toFixed(2)} ${Y-5.5}v11`)};
-    row.forEach(([y,c])=>c.forEach((x,i)=>{if(!c.slice(0,i).some(z=>Math.abs(z-x)<34)&&!(wide&&X.some(z=>Math.abs(z-x)<72)))put(x,y)}));
-    if(wide)[0,1].forEach(k=>{const keep=row.map(r=>r[0]);if(ft)keep.push(fy);side[k].sort((p,q)=>p-q).forEach(y=>{if(!keep.some(z=>Math.abs(z-y)<55))keep.push(y)});keep.forEach(y=>put(X[k],y))});
+    const tx=A&&wide?at($('.story h3')).l:0,gx=tx-Math.min(55,Math.max(20,W*.038)),G=gx-X[0]>=72?gx:tx-X[0]>=55?tx:0,end=A?at($('.story')).b:0,imp=$$('.imp').map(at),inImp=y=>imp.some(q=>y>q.t&&y<q.b);
+    row.forEach(([y,c])=>c.forEach((x,i)=>{if(!c.slice(0,i).some(z=>Math.abs(z-x)<34)&&!(wide&&X.some(z=>Math.abs(z-x)<72))&&!(G&&y<end&&Math.abs(G-x)<72))put(x,y)}));
+    if(wide)[0,1].forEach(k=>{const keep=row.map(r=>r[0]);if(ft)keep.push(fy);side[k].sort((p,q)=>p-q).forEach(y=>{if(!keep.some(z=>Math.abs(z-y)<55))keep.push(y)});keep.forEach(y=>put(!k&&G&&y<end&&!inImp(y)?G:X[k],y))});
     const K=[];if(wide)$$('.imp').forEach(e=>{const c=kids(e),q=at(e),ys=[];c.forEach((n,i)=>{if(i&&!n.matches('.key,.tiles,.src'))ys.push(mid(at(c[i-1]).b,at(n).t));});
-      const k=D.length,ok=[];ys.sort((a,b)=>a-b).forEach(y=>{if(y>q.t+34&&y<q.b-34&&!ok.some(z=>Math.abs(z-y)<55)){ok.push(y);X.forEach(x=>put(x,y))}});K.push(...D.splice(k))});P2.setAttribute('d',K.join(''));
+      const k=D.length,ok=[];ys.sort((a,b)=>a-b).forEach(y=>{if(y>q.t+34&&y<q.b-34&&!ok.some(z=>Math.abs(z-y)<55)){ok.push(y);[G||X[0],X[1]].forEach(x=>put(x,y))}});K.push(...D.splice(k))});P2.setAttribute('d',K.join(''));
     const H=document.documentElement.scrollHeight;L.style.height=L2.style.height=document.body.offsetHeight+'px';P.setAttribute('d',$('.lost')?'':D.join(''));
     /* the reading bar's ticks sit where the sections start, not every tenth */
     const rd=$('.read');if(rd){$$('b',rd).forEach(b=>b.remove());const z=H-innerHeight;S.forEach(e=>{const v=(at(e).t-innerHeight*.35)/z;if(v>.01&&v<.995){const b=document.createElement('b');b.style.top=(v*100).toFixed(2)+'%';rd.append(b)}})}};
