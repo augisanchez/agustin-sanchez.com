@@ -209,6 +209,9 @@
 .pi-work{display:flex;flex-direction:column;background:var(--block);color:var(--on-block);border-radius:var(--r);overflow:hidden;text-decoration:none;padding:21px;min-height:280px;transition:background var(--t4) var(--out),color var(--t4) var(--out)}
 .pi-work strong{min-height:calc(var(--title-lines,1)*.98em);font:700 clamp(29px,3.4vw,47px)/.98 var(--disp);letter-spacing:-.0175em;color:var(--major);margin:21px 0 13px;transition:color var(--t4) var(--out)}
 @media (hover:hover){.pi-work:hover{background:var(--major);color:var(--k)}.pi-work:hover strong{color:var(--k)}}
+/* Picture: black and white, at the foot of the card. Its blacks take the block's ink. <span class="ph"><img alt=""></span>, last in the card. */
+.pi-work .ph{display:block;margin:auto -21px -21px;background:var(--block);isolation:isolate}.pi-work .ph img{display:block;width:100%;aspect-ratio:1000/874;object-fit:cover;border-radius:0;mix-blend-mode:screen}.pi-work span:has(+.ph){margin-bottom:34px}
+@media print{.pi-work .ph img{mix-blend-mode:normal}}
 .pi-work:focus-visible{background:var(--major);color:var(--k)}.pi-work:focus-visible strong{color:var(--k)}
 
 .pi-quote blockquote{font:700 clamp(29px,4.4vw,64px)/1 var(--disp);letter-spacing:-.02em;text-wrap:balance}
