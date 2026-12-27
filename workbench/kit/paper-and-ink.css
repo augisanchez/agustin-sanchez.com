@@ -33,7 +33,7 @@
 .pi-nav>a:first-child{font:700 18px/1.2 var(--disp);letter-spacing:-.01em}
 .pi-nav nav{display:flex;gap:var(--s2)}
 .pi-nav nav a{padding:10px 11px;border-radius:var(--r)}
-.pi-nav nav a[aria-current]{background:var(--major);color:var(--k)}
+.pi-nav nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em;text-decoration-skip-ink:none}  /* current page: a line only, no fill */
 .pi-theme{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;cursor:pointer}.pi-theme svg{width:16px;height:16px}[data-theme=dark] .pi-theme svg{transform:rotate(180deg)}
 @media (hover:hover){.pi-nav nav a:not([aria-current]):hover{text-decoration:underline;text-underline-offset:4px}}
 @media (max-width:560px){.pi-nav{gap:8px}.pi-nav>a:first-child{font-size:15px}.pi-nav nav{gap:0}.pi-nav nav a{padding:13px 6px;font-size:14px}}
