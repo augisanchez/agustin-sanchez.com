@@ -1,0 +1,223 @@
+/* Paper and ink: base and components. Load after tokens.css. Every class is prefixed pi-.
+   Two thirds Swiss (one left edge, space between sections, hierarchy by size and weight),
+   one third micrographic (small mono labels and marks at the edges, each carrying a real fact). */
+
+*,*::before,*::after{box-sizing:border-box}
+.pi{margin:0;background:var(--paper);color:var(--ink);font:400 var(--f-copy)/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+.pi :where(h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote){margin:0;padding:0}
+.pi :where(ul,ol){list-style:none}
+.pi :where(img,video,svg){display:block;max-width:100%}
+.pi :where(img,video){border-radius:var(--r)}
+.pi :where(button){font:inherit;color:inherit;background:none;border:0;padding:0}
+.pi :focus-visible{outline:var(--focus);outline-offset:var(--focus-off)}
+.pi :where(p,h1,h2,h3,h4,li){text-wrap:pretty}
+
+/* Page */
+.pi-page::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--strip);background:var(--major);z-index:var(--z-skip);pointer-events:none}
+.pi-page{min-height:100svh;display:flex;flex-direction:column}
+.pi-page>main{flex:1 0 auto;width:100%}
+.pi-wrap{padding-inline:var(--p)}
+.pi-section+.pi-section{margin-top:var(--s8)}
+.pi-page{position:relative}
+/* Registration marks: pi.js draws them where the content really breaks. Nothing to style per page. */
+.pi-marks{position:absolute;inset:0 0 auto;width:100%;overflow:visible;z-index:-1;pointer-events:none;fill:none;stroke:var(--tick);stroke-width:1}
+/* Reading bar: <div class="pi-read" aria-hidden="true"><i></i></div>. A tick for each section start, set by pi.js. */
+.pi-read{position:fixed;z-index:var(--z-bar);pointer-events:none;width:11px;left:calc(var(--p)/2 - 5.5px);top:34px;bottom:89px;border-radius:var(--r);background:var(--paper);box-shadow:inset 0 0 0 1px var(--ink)}
+.pi-read i{position:absolute;inset:0 0 auto;height:calc(var(--read,0)*100%);border-radius:var(--r);background:var(--major);box-shadow:inset 0 0 0 1px var(--k)}
+.pi-read b{position:absolute;left:100%;width:5px;height:1px;background:var(--tick2)}
+@media screen{[data-theme=dark] .pi-read{box-shadow:inset 0 0 0 1px var(--tick)}}
+@media print,(max-width:560px){.pi-read{display:none}}
+
+.pi-nav{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s4) var(--p);font:600 var(--f-ui)/1.4 var(--sans)}
+.pi-nav a{color:var(--ink);text-decoration:none}
+.pi-nav>a:first-child{font:700 18px/1.2 var(--disp);letter-spacing:-.01em}
+.pi-nav nav{display:flex;gap:var(--s2)}
+.pi-nav nav a{padding:10px 11px;border-radius:var(--r)}
+.pi-nav nav a[aria-current]{background:var(--major);color:var(--k)}
+.pi-theme{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;cursor:pointer}.pi-theme svg{width:16px;height:16px}[data-theme=dark] .pi-theme svg{transform:rotate(180deg)}
+@media (hover:hover){.pi-nav nav a:not([aria-current]):hover{text-decoration:underline;text-underline-offset:4px}}
+@media (max-width:560px){.pi-nav{gap:8px}.pi-nav>a:first-child{font-size:15px}.pi-nav nav{gap:0}.pi-nav nav a{padding:13px 6px;font-size:14px}}
+
+@media (max-width:480px){.pi-nav{flex-wrap:wrap}.pi-nav nav{margin-left:-6px}}
+
+/* Type. Sentence case everywhere. */
+.pi-title{font:700 var(--f-title)/.92 var(--disp);letter-spacing:-.025em;text-wrap:balance}
+.pi-h2{font:700 var(--f-sec)/1 var(--disp);letter-spacing:-.0175em;text-wrap:balance;max-width:17em}
+.pi-sub{font:700 var(--f-sub)/1.12 var(--disp);letter-spacing:-.0125em;margin:0 0 var(--s3)}
+.pi-lead{font:600 var(--f-lead)/1.18 var(--disp);letter-spacing:-.0125em;max-width:22em}
+.pi-h4{font:700 var(--f-h4)/1.15 var(--disp);letter-spacing:-.01em;margin-bottom:var(--s2)}
+.pi-copy{max-width:var(--measure)}.pi-copy p+p{margin-top:1em}
+.pi-micro{font:500 var(--f-micro)/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+/* Eyebrow: a square of the page color, then the topic in mono. Sits above what it labels. */
+.pi-tag{display:flex;align-items:center;gap:10px;font:500 var(--f-micro)/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:var(--s4)!important}
+.pi-tag::before{content:"";width:13px;height:13px;background:var(--major)}
+
+:where(.pi) a:where(:not([class])){color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+@media (hover:hover){:where(.pi) a:where(:not([class])):hover{text-decoration-thickness:2px}}
+
+/* Buttons: ink on the page color */
+.pi-btn{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s4);font:600 var(--f-ui)/1 var(--sans);text-decoration:none;border:var(--l2) solid var(--major);border-radius:var(--r);background:var(--major);color:var(--k);cursor:pointer;transition:background var(--t2) var(--out),color var(--t2) var(--out),border-color var(--t2) var(--out)}
+.pi-btn.quiet{background:transparent;border-color:var(--ink);color:var(--ink)}
+.pi-btn.icon{padding:0;width:44px;justify-content:center}
+@media (hover:hover){.pi-btn:not([disabled]):hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}}
+.pi-btn[disabled]{border:var(--l2) dashed var(--ink);background:transparent;color:var(--ink);opacity:.55;cursor:not-allowed}
+.pi-ic{width:24px;height:24px;flex:none}.pi-btn .pi-ic{width:18px;height:18px}
+
+/* Toggle: the iOS switch, 51 by 31, for one setting that is on or off. The label and the knob never change, the knob slides and the track fills.
+   The track has the same border as the buttons, and the knob is the same ink as the border. In dark mode a thin dark line keeps the knob clear of the track. --go is how far the knob travels. */
+.pi-toggle{--go:20px;display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0;font:600 var(--f-ui)/1.2 var(--sans);color:var(--ink);background:none;border:0;border-radius:var(--r);cursor:pointer;white-space:nowrap;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.pi-toggle i{flex:none;box-sizing:border-box;width:51px;height:31px;padding:2px;border:var(--l2) solid var(--ink);border-radius:99px;background:color-mix(in srgb,var(--ink) 30%,var(--paper));transition:background var(--t2) var(--out)}
+.pi-toggle i::before{content:"";display:block;box-sizing:border-box;width:24px;height:24px;border:1px solid var(--k);border-radius:50%;background:var(--ink);transform:translateX(var(--x,0));transition:transform var(--t2) var(--out)}
+.pi-toggle[aria-checked=true] i{background:var(--major)}
+.pi-toggle[aria-checked=true] i::before{transform:translateX(var(--x,var(--go)))}
+.pi-toggle.drag i::before{transition:none}
+.pi-toggle[disabled]{opacity:.45;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){.pi-toggle i,.pi-toggle i::before{transition:none}}
+@media (forced-colors:active){.pi-toggle i::before{background:ButtonText}.pi-toggle[aria-checked=true] i{background:Highlight}}
+
+.pi-field{display:grid;gap:var(--s2)}
+.pi-field label{font:500 var(--f-micro)/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.pi-input{min-height:44px;padding:0 var(--s3);font:400 var(--f-ui)/1.4 var(--sans);color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:var(--r)}
+
+/* Cover: the page color as one panel with an ink edge. Opens a page. */
+.pi-cover{position:relative;background:var(--major);color:var(--k);border-radius:var(--r);overflow:hidden;padding:var(--s5) var(--s5) 0 calc(var(--s5) + 34px)}
+.pi-cover .edge,.pi-photo .edge{position:absolute;left:0;top:0;bottom:0;width:34px;background:var(--block);color:var(--on-block);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:13px 0;font:500 var(--f-micro)/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.edge span{writing-mode:vertical-rl;transform:rotate(180deg)}
+/* Photograph of a person or place: same ink edge, square of the page color on top */
+.pi-photo{position:relative;border-radius:var(--r);overflow:hidden;padding-left:34px;background:var(--block)}
+.pi-photo .edge{padding-top:55px}.pi-photo .edge::before{content:"";position:absolute;top:0;left:0;width:34px;height:34px;background:var(--major)}
+.pi-photo img{border-radius:0;width:100%}
+
+/* Plate: every diagram. Ink ground, a tab of the page color hanging in the margin, dashed perforations between parts.
+   --ink and --paper swap inside, so a drawing made with tokens turns over with it. */
+.pi-plate{--ink:var(--on-block);--paper:var(--block);--hair:rgba(239,235,226,.28);position:relative;background:var(--block);color:var(--on-block);border-radius:0 var(--r) var(--r) 0;padding:var(--s5)}
+.pi-plate>.tab{position:absolute;right:100%;top:0;bottom:0;width:var(--stub);background:var(--major);color:var(--k);border-right:2px dashed var(--k);border-radius:var(--r) 0 0 var(--r);display:flex;justify-content:center;padding-top:21px;font:700 clamp(12px,1.25vw,18px)/1.2 var(--disp)}
+.pi-plate>.tab span,.pi-frame .tab span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;height:max-content}
+.pi-plate .part+.part{margin-top:var(--s5);padding-top:var(--s5);border-top:2px dashed var(--hair)}
+.pi-plate .pi-key{margin-top:var(--s5);padding-top:21px;border-top:2px dashed var(--hair)}
+.pi-box{border:var(--l2) solid var(--ink);border-radius:var(--r);padding:18px 21px}
+.pi-box.new{background:var(--major);border-color:var(--major);color:var(--k)}
+.pi-box.wip{border-style:dashed}
+
+/* Frame: every screenshot or recording. The picture stays full size and neutral; the tab and border sit on top. */
+.pi-frame>div{position:relative}
+.pi-frame .tab{position:absolute;right:100%;top:0;bottom:0;width:var(--stub);background:var(--block);color:var(--on-block);border-radius:var(--r) 0 0 var(--r);display:flex;justify-content:center;padding-top:21px;font:700 clamp(12px,1.25vw,18px)/1.2 var(--disp)}
+.pi-frame :is(img,video,.ph){width:100%;outline:1px solid var(--k);outline-offset:-1px;border-radius:0 var(--r) var(--r) 0}
+.pi-frame figcaption{margin-top:13px;font-size:var(--f-note);line-height:1.45;color:var(--quiet);max-width:var(--measure)}
+
+/* Key: needed whenever a drawing uses more than one fill */
+.pi-key{display:flex;flex-wrap:wrap;gap:8px 21px;font:500 var(--f-micro)/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.pi-key span{display:inline-flex;align-items:center;gap:8px}
+.pi-key i{width:11px;height:11px;flex:none;border:1px solid currentColor}
+.pi-key i.solid{background:var(--result);border-color:var(--result)}
+.pi-key i.hatch{background:var(--hatch)}.pi-key i.dashed{border-style:dashed}.pi-key i.circle{border-radius:50%}
+/* Count: one symbol and its number. Never a field of repeated shapes. */
+.pi-count{display:flex;align-items:center;gap:13px}
+.pi-count i{width:28px;height:28px;border:var(--l2) solid currentColor;border-radius:var(--r)}
+.pi-count b{font:700 clamp(47px,4.6vw,68px)/1 var(--disp);letter-spacing:-.0225em}
+
+/* INK BLOCK: the container for every supporting structure that repeats and holds short facts.
+   One solid ink block. --cut bone lines cut it into cells and run off its edges. No outline, no empty cells at any width.
+   Build: a grid with a --cut gap, bone ground, ink cells. Put pi-block on the parent, then one of the layouts below.
+   Not for reading text, photographs, screenshots, diagrams (use pi-plate) or work cards. */
+.pi-block{display:grid;gap:var(--cut);background:var(--cut-c);border-radius:var(--r);overflow:hidden;color:var(--on-block)}
+.pi-block>*{min-width:0;background:var(--block)}
+.pi-block a{color:var(--on-block)}.pi-block a:focus-visible{outline:2px solid var(--on-block);outline-offset:3px}
+
+/* Facts: a mono label over a value. Sits tight under a cover, split from it by the same cut. */
+.pi-cover+.pi-facts{margin-top:var(--cut);border-radius:0 0 var(--r) var(--r)}
+.pi-facts>div{padding:16px 21px 18px}
+.pi-facts dt{font:500 var(--f-micro)/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.pi-facts dd{font-size:18px;line-height:1.4;text-wrap:balance}
+@media (min-width:600px){.pi-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.pi-facts>div:last-child:nth-child(odd){grid-column:1/-1}}
+@media (min-width:960px){.pi-facts{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.pi-facts>div:last-child:nth-child(odd){grid-column:auto}.pi-facts>div{padding:21px 21px 26px}}
+
+/* Rows: a list of short records, such as roles. Three cells across, one cell on small screens. */
+.pi-rows>li{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:18px;line-height:1.4}
+.pi-rows>li>*{padding:5px 21px 17px}.pi-rows>li>:first-child{grid-column:1/-1;padding:17px 21px 0;font-weight:600}.pi-rows>li>:last-child{align-self:center}
+@media (min-width:821px){.pi-rows>li{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) 144px;gap:var(--cut);background:var(--cut-c)}.pi-rows>li>*,.pi-rows>li>:first-child,.pi-rows>li>:last-child{grid-column:auto;display:flex;align-items:center;align-self:stretch;padding:17px 21px;background:var(--block)}.pi-rows>li>:last-child{justify-content:flex-end}}
+
+.pi-rows>.cur>*,.pi-rows>.cur>:first-child,.pi-rows>.cur>:last-child{background:var(--major);color:var(--k)}.pi-rows>.cur{background:var(--major)}  /* the one row that is true now. One per block. */
+@media (min-width:821px){.pi-rows>.cur{background:var(--cut-c)}}
+
+/* Tiles: a heading and one line each, then one cell in the page color that links on. Add pi-clear for the quiet version. */
+.pi-tiles>*{padding:21px 21px 34px}
+.pi-tiles h3{font:700 22px/1.2 var(--disp);letter-spacing:-.01em;text-wrap:balance}.pi-tiles p{margin-top:13px;font-size:18px;line-height:1.5}
+.pi-tiles>a{display:flex;align-items:flex-end;justify-content:space-between;gap:13px;padding-bottom:21px;background:var(--major);color:var(--k);text-decoration:none;font:700 22px/1.2 var(--disp);letter-spacing:-.01em;transition:background-color var(--t4) var(--out),color var(--t4) var(--out)}
+.pi-tiles>a:focus-visible{outline:3px solid var(--k);outline-offset:-8px}
+.pi-tiles.pi-clear>a{margin:calc(var(--cut)*-1);padding:calc(21px + var(--cut))}  /* the colored cell covers the ink edge with its own */
+@media (hover:hover){.pi-tiles>a:hover{background:var(--ink);color:var(--paper)}}
+@media (min-width:620px){.pi-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1080px){.pi-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.pi-tiles>*{min-height:210px}}
+
+/* Contact: one row per place, an icon and a few words. The main one takes the page color. */
+.pi-reach a{display:grid;grid-template-columns:55px minmax(0,1fr);gap:var(--cut);background:var(--cut-c);text-decoration:none}
+.pi-reach a>*{background:var(--block);transition:background-color var(--t4) var(--out)}
+.pi-reach a>i{display:flex;align-items:center;justify-content:center}.pi-reach a>i svg{height:20px;width:auto}
+.pi-reach a>span{display:grid;gap:2px;padding:13px 21px 15px;font-size:16px;line-height:1.4}.pi-reach strong{font-weight:600;font-size:18px;line-height:1.3}
+.pi-reach .main{color:var(--k)}.pi-reach .main>*{background:var(--major)}
+.pi-reach a:focus-visible{outline:3px solid var(--on-block);outline-offset:-6px}.pi-reach .main:focus-visible{outline-color:var(--k)}
+@media (hover:hover){.pi-reach a:hover{color:var(--k)}.pi-reach a:hover>*{background:var(--major)}.pi-reach .main:hover{color:var(--paper)}.pi-reach .main:hover>*{background:var(--ink)}}
+
+/* Set opener: name on the left, description on the right, one cut between them. The one place a cut splits a name from its description. */
+.pi-set>*{padding:var(--s4)}.pi-set h2{font:700 clamp(34px,3.6vw,55px)/1 var(--disp);letter-spacing:-.0175em}.pi-set p{font-size:clamp(18px,1.45vw,21px);line-height:1.5}
+@media (min-width:561px){.pi-set{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}}@media (min-width:821px){.pi-set>*{padding:var(--s5)}}@media (max-width:560px){.pi-set{gap:0}.pi-set>*+*{padding-top:0}}
+
+/* People: one block per person. Portrait in the page color, then name and description together, with no line between them. The card gap separates people. */
+.pi-people{display:grid;gap:var(--gut)}
+.pi-people>li{display:grid;grid-template-columns:178px minmax(0,1fr);grid-template-rows:minmax(21px,1fr) auto auto minmax(21px,1fr);background:var(--block);color:var(--on-block);border-radius:var(--r);overflow:hidden;font-size:18px;line-height:1.5;break-inside:avoid}
+.pi-people img{grid-row:1/-1;width:100%;height:100%;min-height:178px;border-radius:0;object-fit:contain;object-position:50% 100%;background:var(--major);border-right:var(--cut) solid var(--cut-c)}
+.pi-people strong{grid-area:2/2;padding:0 34px;font:700 var(--f-h4)/1.15 var(--disp);letter-spacing:-.01em;text-wrap:balance}
+.pi-people p{grid-area:3/2;padding:8px 34px 0;max-width:42em}
+@media (max-width:700px){.pi-people{gap:13px}.pi-people>li{grid-template-columns:97px minmax(0,1fr);grid-template-rows:auto auto}.pi-people img{grid-area:1/1;min-height:97px;border-bottom:var(--cut) solid var(--cut-c)}.pi-people strong{grid-area:1/2;align-self:center;padding:13px 16px}.pi-people p{grid-area:2/1/auto/-1;padding:16px 21px 21px}}
+
+/* Results: the band itself is the block, so its cuts run to the edges of the screen */
+.pi-results{background:var(--block);color:var(--on-block);padding-top:var(--s7)}
+.pi-results .main{padding:0 var(--p) var(--s6)}
+.pi-results .main strong{display:block;font:700 clamp(38px,8.2vw,140px)/.95 var(--disp);letter-spacing:-.02em;color:var(--major);text-wrap:balance;margin-bottom:var(--s4)}
+.pi-results ul{display:grid;gap:var(--cut);padding-top:var(--cut);background:var(--cut-c)}
+.pi-results li{background:var(--block);padding:var(--s5) var(--p) var(--s6);font-size:18px;line-height:1.5}
+@media (min-width:900px){.pi-results ul{grid-template-columns:repeat(2,minmax(0,1fr))}.pi-results ul:has(>li:last-child:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}.pi-results li:not(:last-child){padding-right:var(--s5)}.pi-results li:not(:first-child){padding-left:var(--s5)}.pi-results ul:has(>li:nth-child(4))>li:nth-child(odd){padding-left:var(--p)}}
+
+/* ===== Footer: an ink block =====
+   Its sides line up with the outer edges of the reading ruler and the margin marks. The same margin, never under 13px, sits above it, up to the ruler and the last marks, and below it (--fm at the sides, --fv above and below).
+   2px bone lines cut the block into cells and run off its edges. There is no outline. Plex Mono 11px throughout.
+   The AS cell takes the page color and is always a square: its width equals the rows it spans.
+   Layout follows the block's own width. Phone: role and place, coordinates, icons. 460: one row over icons. 780: icons gain names. 960: links beside the coordinates. */
+:root{--fh:62px;--fm:calc(clamp(20px,4vw,64px)/2 - 5.5px);--fv:max(13px,var(--fm))}
+@media (max-width:801px){:root{--fh:76px}}
+@media (max-width:560px){:root{--fm:20px}}  /* phones have no ruler or marks: use the content margin */
+.pi-footer{flex:none;container:ft/inline-size;margin:var(--s6) var(--fm) var(--fv)}
+.pi-footer>div{display:grid;grid-template-columns:62px minmax(0,1fr) auto;grid-template-areas:"as nm ct" "as geo geo" "lk lk lk";gap:var(--cut);background:var(--cut-c);color:var(--on-block);font:500 var(--f-micro)/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;font-variant-numeric:tabular-nums;border-radius:var(--r);overflow:hidden}
+.pi-footer>div>*{min-width:0;box-sizing:border-box;min-height:30px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 9px;white-space:nowrap;background:var(--block)}
+.pi-footer>div .as{grid-area:as;justify-content:center;padding:0;background:var(--major);color:var(--k);font-weight:700}
+.pi-footer>div .nm{grid-area:nm}.pi-footer>div .ct{grid-area:ct}.pi-footer>div .geo{grid-area:geo}
+.pi-footer>div .lk{grid-area:lk;padding:0;gap:var(--cut);min-height:44px;background:none}
+.pi-footer>div .lk a{position:relative;flex:1 1 0;min-width:0;align-self:stretch;display:flex;align-items:center;justify-content:center;gap:7px;background:var(--block);color:inherit;text-decoration:none;transition:background-color var(--t4) var(--out),color var(--t4) var(--out)}
+.pi-footer>div .lk svg{flex:none;height:15px;width:auto}.pi-footer>div .lk svg[stroke]{height:18px;stroke-width:2}.pi-footer>div .lk svg[viewBox^="0 0 313"]{height:11px}
+.pi-footer>div .lk a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pi-footer>div .lk a:focus-visible{outline:2px solid var(--on-block);outline-offset:-5px}
+@media (hover:hover){.pi-footer>div .lk a:hover{background:var(--major);color:var(--k)}}
+@container ft (min-width:460px){.pi-footer>div>*{gap:13px;padding:0 13px}.pi-footer>div .as,.pi-footer>div .lk{padding:0}.pi-footer>div .lk{gap:var(--cut)}.pi-footer>div{grid-template-columns:76px minmax(0,1fr) auto auto;grid-template-areas:"as nm ct geo" "as lk lk lk"}}
+@container ft (min-width:780px){.pi-footer>div{grid-template-columns:62px minmax(0,1fr) auto auto}.pi-footer>div .lk{min-height:30px}.pi-footer>div .lk a{flex:1 1 auto;padding:0 6px}.pi-footer>div .lk a::after{content:"";position:absolute;inset:-14px 0 0}  /* 44px target; it grows upward because the page ends below */
+.pi-footer>div .lk a span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+.pi-footer>div .lk svg{height:12px}.pi-footer>div .lk svg[stroke]{height:14px}.pi-footer>div .lk svg[viewBox^="0 0 313"]{height:9px}}
+@container ft (min-width:960px){.pi-footer>div{grid-template-columns:62px minmax(0,1fr) auto;grid-template-areas:"as nm ct" "as lk geo"}}
+
+/* Work card: ink, with the title in its own color. Hover fades the color in.
+   Side by side, set --title-lines on .pi-cols to the line count of the longest title, so every description starts at the same height. */
+.pi-work{display:flex;flex-direction:column;background:var(--block);color:var(--on-block);border-radius:var(--r);overflow:hidden;text-decoration:none;padding:21px;min-height:280px;transition:background var(--t4) var(--out),color var(--t4) var(--out)}
+.pi-work strong{min-height:calc(var(--title-lines,1)*.98em);font:700 clamp(29px,3.4vw,47px)/.98 var(--disp);letter-spacing:-.0175em;color:var(--major);margin:21px 0 13px;transition:color var(--t4) var(--out)}
+@media (hover:hover){.pi-work:hover{background:var(--major);color:var(--k)}.pi-work:hover strong{color:var(--k)}}
+.pi-work:focus-visible{background:var(--major);color:var(--k)}.pi-work:focus-visible strong{color:var(--k)}
+
+.pi-quote blockquote{font:700 clamp(29px,4.4vw,64px)/1 var(--disp);letter-spacing:-.02em;text-wrap:balance}
+.pi-quote figcaption{margin-top:var(--s4);font-weight:600}
+.pi-dialog{border:var(--l2) solid var(--ink);border-radius:var(--r);background:var(--paper);color:var(--ink);padding:var(--s5);max-width:min(560px,calc(100vw - 2*var(--p)))}
+.pi-dialog::backdrop{background:rgba(27,28,31,.55)}
+
+@media (prefers-reduced-motion:reduce){.pi *{transition:none!important;animation:none!important}}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.pi-results .main strong{color:var(--on-block)}.pi-nav,.pi-marks{display:none}}
+
+/* Card grid: the gap across equals the gap down */
+.pi-cols{display:grid;gap:var(--gut);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}

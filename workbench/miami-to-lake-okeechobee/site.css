@@ -1,0 +1,107 @@
+/* Page layout only. Colors, type and components come from the kit. */
+html{scroll-behavior:smooth;scroll-padding-top:21px}
+main{padding-top:var(--s4)}
+.lead{margin:var(--s4) 0 var(--s6)}
+.after{margin-top:var(--s6)}
+.pi-copy .pi-sub:not(:first-child),.cul{margin-top:var(--s6)}
+.src{margin-top:var(--s4)!important;font-size:var(--f-note);line-height:1.5;color:var(--quiet);max-width:var(--measure)}
+.pi-plate .src{color:inherit}
+
+/* Plates */
+.pi-plate{margin-top:var(--s6);max-width:1024px;margin-left:clamp(0px,8vw,120px)}
+.two{display:grid;gap:var(--s5)}.two svg{width:100%;max-width:400px;height:auto}
+.two svg text{fill:var(--ink);font:500 15px var(--sans)}.two svg .nm text{font:700 18px var(--disp)}
+.legs{display:grid;gap:var(--s4);align-content:start}
+@media (min-width:821px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s6);align-items:center}}
+@media (max-width:560px){.pi-plate{padding:var(--s4)}}
+
+/* The day: one row per stop. Orange time = must have, dashed = flexible. */
+/* The day. The stop name leads; time and notes stay small. */
+.p-index{--tag:18px}
+.p-index main{padding-top:0}html:has(.p-index){scroll-padding-top:110px}
+/* Sticky header: title, key and filter on one line */
+.head{position:sticky;top:var(--strip);z-index:5;display:flex;align-items:center;gap:var(--s4);margin:0 calc(-1*var(--p));padding:13px var(--p);background:var(--paper);border-bottom:2px solid var(--ink)}
+.head h1{flex:1;min-width:0;font:700 clamp(23px,2.3vw,34px)/1.15 var(--disp);letter-spacing:-.0175em}.head h1 span{display:inline-block}
+.head .pi-key,.head .pi-toggle{flex:none}.head .pi-toggle b{font-weight:inherit}
+.p-index .pi-key i{width:10px;height:21px;border:0}
+.meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:13px;margin-top:var(--s4);font-size:17px;font-weight:600}
+.key-phone{display:none}
+/* Areas. Lines start at the tag, and the text keeps the page edge. */
+.grp{margin-top:var(--s7)}.key-phone+.grp{margin-top:var(--s5)}
+.gh,.rows,.cols{margin-left:calc(-1*var(--tag))}.gh,.rows>li,.cols{padding-left:var(--tag)}
+.gh{display:flex;flex-wrap:wrap;align-items:baseline;align-content:end;gap:5px 21px;min-height:57px;padding-bottom:13px;border-bottom:2px solid var(--ink)}
+.gh h2{font:700 24px/1.2 var(--disp);letter-spacing:-.01em}.gh p{font-size:16px;color:var(--quiet)}.gh .pi-btn{margin-left:auto;align-self:center}
+/* Rows */
+.rows>li,.cols{display:grid;grid-template-columns:55px minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);column-gap:var(--s4)}
+.rows>li{position:relative;align-items:baseline;padding-block:26px 30px;font-size:15px;line-height:1.5}
+.rows>li+li{border-top:1px solid var(--hair)}
+.cols{margin-top:16px;margin-bottom:-13px;font:500 var(--f-micro)/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}.cols span:first-child{grid-column:3}
+.rows .when{grid-column:1;font-size:15px;color:var(--quiet);font-variant-numeric:tabular-nums}
+.rows .what{grid-column:2}.rows .foot{grid-column:3}.rows .opp{grid-column:4}
+.rows h3{font:700 45px/1.05 var(--disp);letter-spacing:-.0225em;text-wrap:balance}
+.rows h3 a{text-decoration-color:transparent}.rows h3 a:is(:hover,:focus-visible){text-decoration-color:currentColor}
+.rows .what>p{margin-top:10px;color:var(--quiet);max-width:30em}
+.rows .lab{display:none}.main-only .rows .extra{display:none}
+/* Must have: an orange tag as tall as the row, joined to its lines */
+.rows .mk{position:absolute;top:0;bottom:0;left:0;width:10px;background:var(--major)}
+@media (min-width:821px){.cols+.rows>li:first-child .mk{top:calc(-3px - var(--f-micro)*1.4)}}
+/* Phone and tablet: larger text that fills the row */
+@media (max-width:820px){
+.cols{display:none}.grp{margin-top:var(--s6)}
+.rows>li{grid-template-columns:repeat(2,minmax(0,1fr));padding-block:21px 23px;font-size:17px}
+.rows .when,.rows .what{grid-column:1/-1}.rows .foot{grid-column:1}.rows .opp{grid-column:2}
+.rows .when{font-size:16px;margin-bottom:3px}.rows .when:empty{display:none}
+.rows h3{font-size:42px}.rows h3 a{display:inline-block;padding:6px 0;margin:-6px 0}
+.rows .foot,.rows .opp{padding-top:13px}.rows .lab{display:block;font-size:16px;font-weight:600}
+.rows>li p,.rows .what>p{text-wrap:wrap;max-width:none}
+}
+@media (max-width:760px){
+.head{gap:13px;padding-block:10px}.head h1{font-size:18px}.head .pi-key,.head .pi-toggle span{display:none}.head .pi-toggle{gap:8px;font-size:15px}
+.key-phone{display:flex;margin-top:21px}
+}
+@media (max-width:620px){
+.p-index{--tag:var(--p)}
+.rows>li{grid-template-columns:minmax(0,1fr);font-size:18px}.rows .opp{grid-column:1}
+.gh .pi-btn{margin-left:0;margin-top:8px}
+}
+
+/* Reading pages */
+.sub{margin-top:var(--s4)!important}
+.pi-title.long{font-size:clamp(44px,7vw,110px)}
+.jump{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s5)}
+.pi-tiles h3+ul{margin-top:13px}
+.pi-results{margin:var(--s8) calc(-1*var(--p)) 0}.pi-results+.pi-section{margin-top:var(--s8)}
+.pi-results .main .pi-micro{margin-bottom:21px}.pi-results .main p:last-child{font-size:21px;max-width:30em}
+/* Places */
+.intro{margin-bottom:var(--s4)!important;max-width:var(--measure)}
+.pi-tiles h4{font:700 22px/1.2 var(--disp);letter-spacing:-.01em}
+.area ul{margin-top:13px;font-size:17px;line-height:1.45}.area li+li{margin-top:10px}
+.area a{display:block;width:fit-content;padding:3px 0;font:700 19px/1.25 var(--disp)}.area span{display:block}
+.area{margin-top:var(--s5)}
+.pi-tiles>*{padding-bottom:21px}
+
+.story{margin-top:var(--s6)}.story li{display:grid;gap:var(--s2);padding:var(--s4) 0;border-top:1px solid var(--ink)}.story p+p{margin-top:var(--s2)}.story p{max-width:var(--measure)}
+@media (min-width:821px){.story li{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--s5)}}
+.lists{display:grid;gap:var(--s6);margin-top:var(--s6)}
+@media (min-width:821px){.lists{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6)}}
+.check li+li{border-top:1px solid var(--hair)}
+.check label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:13px;align-items:start;padding:13px 0;min-height:44px;cursor:pointer}
+.check input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--ink)}
+.check input:checked+span{text-decoration:line-through;color:var(--quiet)}
+.pi-footer .up{min-height:44px}
+@media (max-width:560px){.pi-section+.pi-section{margin-top:var(--s7)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Photos: the tab starts on the content edge */
+.pi-frame{margin:var(--s5) 0 0 var(--stub);max-width:900px}.pi-frame img{display:block;height:auto}
+.pi-frame .cr{display:block}
+.pair{display:grid;gap:0 var(--s4)}
+@media (min-width:821px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pair img{aspect-ratio:3/2;object-fit:cover}
+.pair+.pi-block{margin-top:var(--s5)}
+
+@media (min-width:821px){.pair.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.three img{aspect-ratio:1}.story+.pi-copy{margin-top:var(--s6)}.story h3 a{display:inline-block;padding:4px 0}
+.pi-block a.pi-btn{color:var(--k)}
+@media (hover:hover){.pi-block a.pi-btn:hover{background:var(--bone);border-color:var(--bone);color:var(--k)}}
+@media (max-width:420px){.head{gap:8px}.head h1{font-size:16px;letter-spacing:-.0125em}}

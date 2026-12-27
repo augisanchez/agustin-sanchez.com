@@ -1,0 +1,21 @@
+/* Same navigation as agustin-sanchez.com, so nothing moves between pages. Loads after paper-and-ink.css. */
+:root{--strip:8px}
+.pi-nav{position:relative;box-sizing:border-box;gap:12px;flex-wrap:nowrap;align-items:center;padding:52px var(--p) 31px;font-size:18px;line-height:1.45;white-space:nowrap}
+.pi-nav::after{content:"";position:absolute;top:8px;left:var(--p);right:var(--p);height:11px;pointer-events:none;background:linear-gradient(var(--ink),var(--ink)) 0 0/1px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) 100% 0/1px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) 33.333% 0/1px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) 66.667% 0/1px 100% no-repeat,linear-gradient(to right,color-mix(in srgb,var(--ink) 45%,transparent) 1px,transparent 1px) 0 0/calc((100% - .5px)/24) 5px repeat-x}
+.pi-nav>a:first-child{font:700 24px/1.2 var(--disp);letter-spacing:-.0125em;padding-bottom:3px}
+.pi-nav nav{display:flex;flex-wrap:nowrap;width:auto;margin:0;gap:clamp(11px,2vw,28px);justify-content:flex-start}
+.pi-nav nav a{font-size:inherit;padding:8px 11px;margin:-8px -11px;position:relative}
+.pi-nav nav a::after{content:"";position:absolute;inset:-3px 0}
+.pi-nav nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--ink)}
+.pi-nav .pi-theme{position:relative;top:3px;width:36px;height:36px;min-width:0;padding:0;margin:-8px;flex-shrink:0}
+.pi-nav .pi-theme::after{content:"";position:absolute;inset:-4px}
+.pi-nav .pi-theme svg{width:20px;height:20px;stroke-width:1.5}
+@media (min-width:761px) and (max-width:1200px){.pi-nav nav{gap:30px}}
+@media (min-width:621px) and (max-width:760px){.pi-nav{font-size:15.5px}.pi-nav>a:first-child{font-size:20px}.pi-nav nav{gap:26px}.pi-nav .pi-theme{top:0}}
+@media (max-width:620px){
+.pi-nav{flex-direction:column;align-items:flex-start;gap:16px;padding:31px var(--p) 16px;font-size:16px}
+.pi-nav>a:first-child{font-size:20px}
+.pi-nav nav{gap:21px}.pi-nav nav a{padding:8px 5px;margin:-8px -5px}
+.pi-nav .pi-theme{position:absolute;top:26px;right:var(--p);margin:0 -8px 0 0}
+}
+@media (max-width:384px){.pi-nav{font-size:clamp(13.5px,4.3vw,16px)}.pi-nav nav{gap:14px}}
