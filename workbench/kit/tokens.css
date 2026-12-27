@@ -1,0 +1,81 @@
+/* Paper and ink: tokens. The one source for color, type, space, lines, corners, motion and layers.
+   Values match agustin-sanchez.com (record-2 design, 2026-12-24). Change a value here, never in a component. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Inter+Tight:wght@600..800&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+:root{
+  /* Color: bone, ink and ONE major color per page. Photographs and screenshots keep their own color. */
+  --k:#1B1C1F;                /* the one ink value, fixed in both modes: text on a page color */
+  --bone:#EFEBE2;             /* the one bone value, fixed in both modes */
+  --ink:var(--k);             /* text and lines. Flips in dark mode */
+  --paper:var(--bone);        /* the page. Flips in dark mode */
+  --major:#FF7D4D;            /* the page color. Set it with data-c on <html>. Text on it is always ink. */
+  --result:var(--major);      /* the solid "result / new" mark in every drawing AND its key swatch */
+  --quiet:#5A534A;            /* captions only */
+  --hair:rgba(27,28,31,.2);   /* faint structure only, never text */
+  --hatch:repeating-linear-gradient(-45deg,var(--ink) 0 1px,transparent 1px 6px);
+
+  /* Type families */
+  --disp:"Inter Tight",Inter,sans-serif;               /* titles and headings, 700 */
+  --sans:Inter,system-ui,sans-serif;                   /* everything that reads */
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; /* micro labels only */
+
+  /* Type scale */
+  --f-title:clamp(52px,9.6vw,150px);   /* page title, 700, -.025em, line-height .92 */
+  --f-sec:clamp(36px,4.6vw,68px);      /* section heading, 700, -.0175em */
+  --f-lead:clamp(25px,2.7vw,42px);     /* lead, 600, -.0125em */
+  --f-sub:clamp(27px,2.4vw,38px);      /* subsection head: reads as a title on its own */
+  --f-h4:23px;                         /* heading inside cards, tiles and plates */
+  --f-copy:clamp(17px,15px + .5vw,21px);
+  --f-note:14px;                       /* captions */
+  --f-micro:11px;                      /* mono micro label, 500, uppercase, +.06em */
+  --f-ui:16px;
+  --measure:34em;
+
+  /* Space: golden ratio steps */
+  --s1:5px;--s2:8px;--s3:13px;--s4:21px;--s5:34px;--s6:55px;--s7:89px;--s8:144px;--s9:233px;--s10:377px;
+  --p:clamp(20px,4vw,64px);            /* page margin, also the content edge */
+  --stub:clamp(20px,3.8vw,55px);       /* width of the tab on a plate or a frame. It hangs in the margin. */
+
+  /* Lines and corners */
+  --l1:1px;--l2:1.5px;--l3:2px;
+  --block:var(--k);--on-block:var(--bone);--cut-c:var(--paper);  /* ink block: its cells, the text on them, and the cuts. Three jobs, three names, so print can relabel them. */
+  --cut:2px;                           /* the bone line that cuts an ink block into cells. It is a gap, not a border. */
+  --gut:21px;                          /* gap between cards, the same across and down */
+  --r:3px;                             /* every corner, except marks of 14px or less and bands that touch the screen edge */
+
+  /* Registration marks: drawn by pi.js at real breaks in the content, never repeated */
+  --tick:rgba(27,28,31,.34);--tick2:rgba(27,28,31,.5);--rule2:rgba(239,235,226,.4);
+
+  /* Motion: golden ratio steps */
+  --t1:146ms;--t2:236ms;--t3:382ms;--t4:618ms;
+  --out:cubic-bezier(.22,1,.36,1);
+  --io:cubic-bezier(.77,0,.175,1);
+
+  --focus:3px solid var(--ink);--focus-off:3px;
+  --strip:6px;
+  --z-content:1;--z-bar:10;--z-nav:20;--z-dialog:40;--z-skip:50;
+}
+/* One color per page. An overview page may hint at the others, once per item. */
+/* Either name works: the color, or the site page that uses it. */
+[data-c=home],[data-c=cross-training]{--major:#FF7D4D;--result:var(--major)}
+[data-c=yellow],[data-c=allcampus]{--major:#FFD666;--result:var(--major)}
+[data-c=pink],[data-c=healing-track]{--major:#FFB5DE;--result:var(--major)}
+[data-c=green],[data-c=studio]{--major:#55D08D;--result:var(--major)}
+[data-c=blue],[data-c=genomics]{--major:#9DB4FF;--result:var(--major)}
+[data-c=lime],[data-c=tpj]{--major:#E0F86E;--result:var(--major)}
+/* Paper: change the tokens, never the components */
+@media print{:root{--paper:#fff;--block:#fff;--on-block:#000;--cut-c:#000}}
+
+/* Clear block: the ink block inverted. The page is the fill, one ink line draws the edge and the cuts. */
+.pi-clear{--block:var(--paper);--on-block:var(--ink);--cut-c:var(--ink);padding:var(--cut)}
+
+/* Dark mode: set data-theme="dark" on <html>. The page is charcoal, ink blocks sink below it. Soft page colors on bone, saturated ones here. Screen only. */
+@media screen{html[data-theme=dark]{color-scheme:dark;--ink:var(--bone);--paper:#242528;--block:#121315;--hair:rgba(239,235,226,.24);--quiet:#B9B6B0;--major:#FF5A1F;--tick:rgba(239,235,226,.36);--tick2:rgba(239,235,226,.5)}
+[data-theme=dark]:is([data-c=home],[data-c=cross-training]),[data-theme=dark] :is([data-c=home],[data-c=cross-training]){--major:#FF5A1F}
+[data-theme=dark]:is([data-c=yellow],[data-c=allcampus]),[data-theme=dark] :is([data-c=yellow],[data-c=allcampus]){--major:#FFC629}
+[data-theme=dark]:is([data-c=pink],[data-c=healing-track]),[data-theme=dark] :is([data-c=pink],[data-c=healing-track]){--major:#FF9BD2}
+[data-theme=dark]:is([data-c=green],[data-c=studio]),[data-theme=dark] :is([data-c=green],[data-c=studio]){--major:#2FB36B}
+[data-theme=dark]:is([data-c=blue],[data-c=genomics]),[data-theme=dark] :is([data-c=blue],[data-c=genomics]){--major:#7C9BFF}
+[data-theme=dark]:is([data-c=lime],[data-c=tpj]),[data-theme=dark] :is([data-c=lime],[data-c=tpj]){--major:#D3F23A}
+}
