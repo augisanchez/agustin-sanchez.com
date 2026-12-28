@@ -15,6 +15,11 @@
   },
   "redirects": [
     {
+      "source": "/workbench/gear-closet/kits.html",
+      "destination": "/workbench/gear-closet/",
+      "permanent": false
+    },
+    {
       "source": "/contact.html",
       "destination": "/about.html#contact",
       "permanent": false
