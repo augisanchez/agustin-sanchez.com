@@ -139,10 +139,16 @@ body.pi-page:has(>main.poster){padding-bottom:0}
 @media(max-width:1000px){.gp .specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:701px) and (max-width:1000px){.gp .specs li:last-child{grid-column:1/-1}}
 @media(max-width:700px){.gp .specs{grid-template-columns:minmax(0,1fr);gap:var(--s5)}}
-/* The menu stays at the top. On small screens the title scrolls away and the links stay, in one row that swipes. */
+/* The menu stays at the top. On tablets the title scrolls away and the links stay. On phones the links open from a button. */
 html{scroll-padding-top:89px}
+.pi-page::before{z-index:60}
 .pi-nav{position:sticky;top:var(--strip);z-index:50;background:var(--paper);padding-block:13px;border-bottom:1px solid var(--hair)}
-@media(max-width:1000px){.pi-nav{top:calc(var(--strip) - 39px);gap:5px;padding-block:13px 3px}.pi-nav>a:first-child{flex:0 0 100%;font-size:18px}
-.pi-nav nav{flex:0 0 calc(100% + 2*var(--p));margin-inline:calc(var(--p)*-1);padding-inline:calc(var(--p) - 11px);box-sizing:border-box;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.pi-nav nav::-webkit-scrollbar{display:none}.pi-nav nav a{flex:none;padding:10px 11px;font-size:16px}.pi-nav a:focus-visible{outline-offset:-3px}}
+.pi-nav .menu{display:none}
+@media(min-width:761px) and (max-width:1000px){.pi-nav{top:calc(var(--strip) - 39px);flex-wrap:wrap;gap:5px;padding-block:13px 3px}.pi-nav>a:first-child{flex:0 0 100%;font-size:18px}.pi-nav nav{margin-left:-11px;flex-wrap:nowrap}.pi-nav nav a{padding:10px 11px;font-size:16px}}
+@media(max-width:760px){.pi-nav{flex-wrap:wrap;gap:0 13px;padding-block:5px}.pi-nav>a:first-child{font-size:18px;padding-block:11px}
+.pi-nav nav{flex:0 0 100%;flex-direction:column;flex-wrap:nowrap;gap:0;margin:0;padding:5px 0 13px}.pi-nav nav a{padding:11px 0;margin:0;font-size:18px;line-height:1.4}
+.pi-nav.js{flex-wrap:nowrap}.pi-nav.js nav{display:none;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;padding:8px var(--p) 21px;background:var(--paper);border-bottom:2px solid var(--ink);max-height:calc(100dvh - 70px);overflow-y:auto}.pi-nav.js.open nav{display:flex}
+.pi-nav.js .menu{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:var(--r)}
+.menu svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5}.menu .b,.open .menu .a{display:none}.open .menu .b{display:inline}
+.pi-nav a:focus-visible,.menu:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}}
 @media print{.pi-nav{position:static}}
-.pi-page::before{z-index:60}  /* the orange strip stays above the sticky menu */
