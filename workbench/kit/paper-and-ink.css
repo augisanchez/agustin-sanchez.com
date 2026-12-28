@@ -224,3 +224,10 @@
 
 /* Card grid: the gap across equals the gap down */
 .pi-cols{display:grid;gap:var(--gut);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+
+/* Larger text and wider text spacing: a long word breaks and controls wrap, so nothing runs off the screen. No effect at normal settings. */
+:where(.pi) :is(h1,h2,h3,h4,strong,.pi-title){overflow-wrap:break-word}
+.pi-field{grid-template-columns:minmax(0,1fr)}
+.pi-nav,.pi-nav nav{flex-wrap:wrap}
+.pi-toggle{white-space:normal;text-align:left;max-width:100%}
+.pi-input{max-width:100%;box-sizing:border-box}

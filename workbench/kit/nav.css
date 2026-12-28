@@ -1,9 +1,9 @@
 /* Same navigation as agustin-sanchez.com, so nothing moves between pages. Loads after paper-and-ink.css. */
 :root{--strip:8px}
-.pi-nav{position:relative;box-sizing:border-box;gap:12px;flex-wrap:nowrap;align-items:center;padding:52px var(--p) 31px;font-size:1.125rem;line-height:1.45;white-space:nowrap}
+.pi-nav{position:relative;box-sizing:border-box;gap:12px;flex-wrap:wrap;align-items:center;padding:52px var(--p) 31px;font-size:1.125rem;line-height:1.45;white-space:nowrap}
 .pi-nav::after{content:"";position:absolute;top:8px;left:var(--p);right:var(--p);height:11px;pointer-events:none;background:linear-gradient(var(--ink),var(--ink)) 0 0/1px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) 100% 0/1px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) 33.333% 0/1px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) 66.667% 0/1px 100% no-repeat,linear-gradient(to right,color-mix(in srgb,var(--ink) 45%,transparent) 1px,transparent 1px) 0 0/calc((100% - .5px)/24) 5px repeat-x}
 .pi-nav>a:first-child{font:700 1.5rem/1.2 var(--disp);letter-spacing:-.0125em;padding-bottom:3px}
-.pi-nav nav{display:flex;flex-wrap:nowrap;width:auto;margin:0;gap:clamp(11px,2vw,28px);justify-content:flex-start}
+.pi-nav nav{display:flex;flex-wrap:wrap;width:auto;max-width:100%;margin:0;gap:clamp(11px,2vw,28px);justify-content:flex-start}
 .pi-nav nav a{font-size:inherit;padding:8px 11px;margin:-8px -11px;position:relative}
 .pi-nav nav a::after{content:"";position:absolute;inset:-3px 0}
 .pi-nav .pi-theme{position:relative;top:3px;width:36px;height:36px;min-width:0;padding:0;margin:-8px;flex-shrink:0}

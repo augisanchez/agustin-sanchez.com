@@ -1694,7 +1694,7 @@ img,video,.btn,button,.skip,.hello .hi,.hello .flip,.case .open,.hero .me,.work 
 
 /* ---------- 9th pass: About, Photography, 404, impact counts ---------- */
 .btn{color:var(--k)}
-main>.big,.ab-open .big{font-size:clamp(3.25rem,9.6vw,9.375rem);line-height:.92;letter-spacing:-.025em}
+main>.big,.ab-open .big{font-size:clamp(3.25rem,9.6vw,8.125rem);line-height:.92;letter-spacing:-.025em}
 main>.big+.lede{padding-top:var(--s5);font-size:clamp(1.1875rem,1.6vw,1.5rem);line-height:1.5}
 .set h2{font-size:clamp(2.25rem,4.6vw,4.25rem)}
 .wall button.sh{margin-bottom:16px}.wall{column-gap:16px}
@@ -2049,3 +2049,11 @@ html body .case .crew.crew{background:none}  /* the page shows through, so the m
 .work .pj .row strong{min-height:calc(3 * .98em)}
 .work .pj .row em{text-wrap:pretty}
 @container (max-width:345px){.work .po{aspect-ratio:1/1.79}}  /* narrow cards: room for a fourth line above the photograph */
+
+/* Larger text and wider text spacing: the menu wraps and a long word breaks, so nothing runs off the screen. No effect at normal settings. */
+:is(h1,h2,h3,h4,strong){overflow-wrap:break-word}
+@media (max-width:374px){main>.big{padding-right:0}}  /* "Photography" stays on one line */
+.work .po{grid-template-rows:auto auto minmax(min-content,1fr) auto;min-height:min-content}  /* the card grows before its text hides behind the photograph */
+.work .mt{flex-wrap:wrap}
+.nav,.nav nav{flex-wrap:wrap}.nav nav{max-width:100%}
+.tiles>li{min-width:0}
