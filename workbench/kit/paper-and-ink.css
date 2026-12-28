@@ -174,7 +174,7 @@
 /* Results: the band itself is the block, so its cuts run to the edges of the screen */
 .pi-results{background:var(--block);color:var(--on-block);padding-top:var(--s7)}
 .pi-results .main{padding:0 var(--p) var(--s6)}
-.pi-results .main strong{display:block;font:700 clamp(2.375rem,8.2vw,8.75rem)/.95 var(--disp);letter-spacing:-.02em;color:var(--major);text-wrap:balance;margin-bottom:var(--s4)}
+.pi-results .main strong{display:block;font:700 var(--f-result)/.95 var(--disp);letter-spacing:-.02em;color:var(--major);text-wrap:balance;margin-bottom:var(--s4)}
 .pi-results ul{display:grid;gap:var(--cut);padding-top:var(--cut);background:var(--cut-c)}
 .pi-results li{background:var(--block);padding:var(--s5) var(--p) var(--s6);font-size:1.125rem;line-height:1.5}
 @media (min-width:900px){.pi-results ul{grid-template-columns:repeat(2,minmax(0,1fr))}.pi-results ul:has(>li:last-child:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}.pi-results li:not(:last-child){padding-right:var(--s5)}.pi-results li:not(:first-child){padding-left:var(--s5)}.pi-results ul:has(>li:nth-child(4))>li:nth-child(odd){padding-left:var(--p)}}

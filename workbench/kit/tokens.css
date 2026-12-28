@@ -21,7 +21,7 @@
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; /* micro labels only */
 
   /* Type scale */
-  --f-title:clamp(3.25rem,9.6vw,9.375rem);   /* page title, 700, -.025em, line-height .92 */
+  --f-title:clamp(4.5rem,max(9.6vw,10.45vw - .75rem),15.9375rem);   /* 72 to 255px. Phones have their own line below. */ /* page title, 700, -.025em, line-height .92 */
   --f-sec:clamp(2.25rem,4.6vw,4.25rem);      /* section heading, 700, -.0175em */
   --f-lead:clamp(1.5625rem,2.7vw,2.625rem);     /* lead, 600, -.0125em */
   --f-sub:clamp(1.6875rem,2.4vw,2.375rem);      /* subsection head: reads as a title on its own */
@@ -31,6 +31,8 @@
   --f-micro:.6875rem;                      /* mono micro label, 500, uppercase, +.06em */
   --f-ui:1rem;
   --measure:34em;
+
+  --f-result:clamp(2.9375rem,2.875rem + 7.5vw,14.875rem);   /* the headline result in a results band, 700, -.02em */
 
   /* Space: golden ratio steps */
   --s1:5px;--s2:8px;--s3:13px;--s4:21px;--s5:34px;--s6:55px;--s7:89px;--s8:144px;--s9:233px;--s10:377px;
@@ -56,6 +58,8 @@
   --strip:6px;
   --z-content:1;--z-bar:10;--z-nav:20;--z-dialog:40;--z-skip:50;
 }
+/* Phones and tablets: the title fills the width, and a long word still fits its line. Chosen by eye, 2026-12-28. */
+@media (max-width:820px){:root{--f-title:clamp(2.5rem,min(17.4vw - .5rem,2.8125rem + 4.2vw),4.9375rem);--f-result:clamp(2.75rem,14.9vw,7.625rem)}}
 /* One color per page. An overview page may hint at the others, once per item. */
 /* Either name works: the color, or the site page that uses it. */
 [data-c=home],[data-c=cross-training]{--major:#FF7D4D;--result:var(--major)}
