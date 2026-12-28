@@ -21,15 +21,15 @@
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; /* micro labels only */
 
   /* Type scale */
-  --f-title:clamp(52px,9.6vw,150px);   /* page title, 700, -.025em, line-height .92 */
-  --f-sec:clamp(36px,4.6vw,68px);      /* section heading, 700, -.0175em */
-  --f-lead:clamp(25px,2.7vw,42px);     /* lead, 600, -.0125em */
-  --f-sub:clamp(27px,2.4vw,38px);      /* subsection head: reads as a title on its own */
-  --f-h4:23px;                         /* heading inside cards, tiles and plates */
-  --f-copy:clamp(17px,15px + .5vw,21px);
-  --f-note:14px;                       /* captions */
-  --f-micro:11px;                      /* mono micro label, 500, uppercase, +.06em */
-  --f-ui:16px;
+  --f-title:clamp(3.25rem,9.6vw,9.375rem);   /* page title, 700, -.025em, line-height .92 */
+  --f-sec:clamp(2.25rem,4.6vw,4.25rem);      /* section heading, 700, -.0175em */
+  --f-lead:clamp(1.5625rem,2.7vw,2.625rem);     /* lead, 600, -.0125em */
+  --f-sub:clamp(1.6875rem,2.4vw,2.375rem);      /* subsection head: reads as a title on its own */
+  --f-h4:1.4375rem;                         /* heading inside cards, tiles and plates */
+  --f-copy:clamp(1.0625rem,.9375rem + .5vw,1.3125rem);
+  --f-note:.875rem;                       /* captions */
+  --f-micro:.6875rem;                      /* mono micro label, 500, uppercase, +.06em */
+  --f-ui:1rem;
   --measure:34em;
 
   /* Space: golden ratio steps */
