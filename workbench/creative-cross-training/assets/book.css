@@ -118,10 +118,16 @@ body.pi-page:has(>main.poster){padding-bottom:0}
 .todo{display:inline-block;max-width:100%;box-sizing:border-box;line-height:1.4;padding:5px 10px;margin:3px 0}
 .gp .top h2:only-child{grid-column:1/-1}
 @media(min-width:701px){.gp table:has(td:nth-child(4)) th:first-child{width:28%}.gp table:has(td:nth-child(4)) td:nth-child(2),.gp table:has(td:nth-child(4)) th:nth-child(2){width:16%}}
-/* Who it's for: one section per group. Name, picture and Who on top, the rest in a row below. */
-.rd .persona{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
-.rd .persona li{border-top:2px solid var(--line);padding-top:21px}
-.rd.who h3{font-size:22px;line-height:1.2;letter-spacing:-.01em}
-.rd .persona p{font-size:18px}
-@media(max-width:1000px){.rd .persona{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.rd .persona{grid-template-columns:minmax(0,1fr);gap:var(--s4)}}
+/* Who it's for: three groups side by side. Labels line up across the row. */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rd .groups{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(7,auto);gap:0 var(--s5);margin-top:var(--s2)}
+.groups li,.groups li>div:last-child,.groups dl{display:grid;grid-template-rows:subgrid}
+.groups li{grid-row:span 7}.groups li>div:last-child{grid-row:span 6}.groups dl{grid-row:span 5;margin:0}
+.rd .groups img,.groups .art{width:min(100%,233px);aspect-ratio:4/5}
+.groups .art{box-sizing:border-box;display:flex;align-items:flex-end;border:1.5px dashed var(--ink);border-radius:var(--r);padding:13px;font-size:16px;line-height:1.35}
+.rd .groups h3{margin:21px 0;font-size:clamp(26px,2.5vw,36px)}
+.groups dl>div{border-top:1px solid var(--ink);padding:13px 0 21px}
+.groups dt{font:700 18px/1.3 var(--disp);letter-spacing:-.01em}
+.groups dd{margin:5px 0 0;font-size:18px;line-height:1.45;text-wrap:pretty}
+@media(max-width:1000px){.rd .groups{display:block}.groups li{grid-template-rows:none;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:var(--s5);align-items:start}.groups li+li{margin-top:var(--s6)}.groups li>div:last-child,.groups dl{display:block}.rd .groups h3{margin-top:0}}
+@media(max-width:700px){.groups li{display:block}.rd .groups img,.groups .art{width:178px}.rd .groups h3{margin-top:21px}}
