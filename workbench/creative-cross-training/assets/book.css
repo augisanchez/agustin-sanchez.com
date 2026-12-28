@@ -118,3 +118,10 @@ body.pi-page:has(>main.poster){padding-bottom:0}
 .todo{display:inline-block;max-width:100%;box-sizing:border-box;line-height:1.4;padding:5px 10px;margin:3px 0}
 .gp .top h2:only-child{grid-column:1/-1}
 @media(min-width:701px){.gp table:has(td:nth-child(4)) th:first-child{width:28%}.gp table:has(td:nth-child(4)) td:nth-child(2),.gp table:has(td:nth-child(4)) th:nth-child(2){width:16%}}
+/* Who it's for: one section per group. Name, picture and Who on top, the rest in a row below. */
+.rd .persona{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
+.rd .persona li{border-top:2px solid var(--line);padding-top:21px}
+.rd.who h3{font-size:22px;line-height:1.2;letter-spacing:-.01em}
+.rd .persona p{font-size:18px}
+@media(max-width:1000px){.rd .persona{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.rd .persona{grid-template-columns:minmax(0,1fr);gap:var(--s4)}}
