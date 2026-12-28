@@ -132,3 +132,12 @@ body.pi-page:has(>main.poster){padding-bottom:0}
 @media(max-width:1000px){.rd .groups{display:block}.groups li{grid-template-rows:none;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:var(--s5);align-items:start}.groups li+li{margin-top:var(--s6)}.groups li>div:last-child,.groups dl{display:block}.rd .groups h3{margin-top:0}}
 @media(max-width:700px){.groups li{display:block}.rd .groups img,.groups .art{width:144px}.rd .groups h3{margin-top:21px}}
 .rd .stop{margin-top:var(--s5);min-height:44px;cursor:pointer}
+/* The format: a small label, one large answer, then a short note */
+.gp .specs{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6) var(--s5)}
+.gp .specs li{border-top:2px solid var(--line);padding-top:21px}
+.gp .specs h3{font-size:18px;line-height:1.3;letter-spacing:-.005em}
+.gp .specs h3+p{font:700 clamp(28px,2.7vw,40px)/1.1 var(--disp);letter-spacing:-.0175em;margin-top:8px;text-wrap:balance}
+.gp .specs p+p{margin-top:13px;max-width:26em}
+@media(max-width:1000px){.gp .specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:701px) and (max-width:1000px){.gp .specs li:last-child{grid-column:1/-1}}
+@media(max-width:700px){.gp .specs{grid-template-columns:minmax(0,1fr);gap:var(--s5)}}
