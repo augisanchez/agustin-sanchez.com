@@ -2057,3 +2057,4 @@ html body .case .crew.crew{background:none}  /* the page shows through, so the m
 .work .mt{flex-wrap:wrap}
 .nav,.nav nav{flex-wrap:wrap}.nav nav{max-width:100%}
 .tiles>li{min-width:0}
+@media (max-width:19.9em){.case .dgx.bpf .stu,.dgx.bpf .cl{grid-template-columns:minmax(0,1fr);gap:2px}}  /* phone with larger text: the blueprint stacks its labels */
