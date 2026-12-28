@@ -2058,3 +2058,22 @@ html body .case .crew.crew{background:none}  /* the page shows through, so the m
 .nav,.nav nav{flex-wrap:wrap}.nav nav{max-width:100%}
 .tiles>li{min-width:0}
 @media (max-width:19.9em){.case .dgx.bpf .stu,.dgx.bpf .cl{grid-template-columns:minmax(0,1fr);gap:2px}}  /* phone with larger text: the blueprint stacks its labels */
+
+/* Large titles, chosen by eye on 2026-12-28. Phone and large monitor: larger. Tablet and laptop: openings and page titles as before, results and the home headline larger.
+   Each line runs between two chosen sizes: 390 to 820 wide, then 1440 to 2560. */
+main>.big,.ab-open .big{font-size:clamp(4.5rem,max(9.6vw,10.45vw - .75rem),15.9375rem)}
+.case .open .big{font-size:clamp(2.9375rem,max(15.6vw,22.3vw - 6rem),29.6875rem)}
+.case .open.long .big{font-size:clamp(2.5rem,max(7.6vw,12.1vw - 4.0625rem),15.3125rem)}
+.case .imp .main h4{font-size:clamp(2.9375rem,2.875rem + 7.5vw,14.875rem)}
+@media (min-width:821px){.case .imp .main h4{margin-right:calc((100% - 100cqi)/2 + clamp(20px,4vw,64px))}}  /* the result runs to the right page margin, wider than the text */
+.hero .big{font-size:clamp(3.5rem,min(2.625rem + 6.96vw,16.9svh),13.75rem)}
+.hero .hero-line{font-size:clamp(2.1875rem,min(4.7vw,8svh),7.5rem)}  /* the second line keeps its own size */
+/* Phones: the longest word always fits its line */
+@media (max-width:820px){
+main>.big,.ab-open .big{font-size:clamp(2.5rem,min(17.4vw - .5rem,2.8125rem + 4.2vw),4.9375rem)}
+.case .open .big{font-size:clamp(2.375rem,min(17.4vw - .75rem,1.25rem + 10vw),6.375rem)}
+.case .open.long .big{font-size:clamp(2.125rem,min(17.4vw - 1.3125rem,1.4375rem + 7.2vw),5.125rem)}
+.case .imp .main h4{font-size:clamp(2.75rem,14.9vw,7.625rem)}
+.hero .big{font-size:clamp(3rem,17.2vw,8.875rem)}
+.hero .hero-line{font-size:clamp(1.4375rem,8.2vw,3.875rem)}
+}
