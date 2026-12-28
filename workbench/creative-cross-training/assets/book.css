@@ -12,14 +12,13 @@ tbody th{font:700 21px/1.25 var(--disp);letter-spacing:-.01em}
 .st{display:grid;gap:var(--s5);margin-top:var(--s5)}.st h3{margin-bottom:var(--s2)}.st p{max-width:var(--measure)}
 .map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin-block:var(--s5)}.map ul{display:grid;gap:var(--s2)}.pi-plate .pi-box{padding:13px;font-size:16px;line-height:1.4}
 .gh,.gr{display:grid;grid-template-columns:minmax(120px,3fr) repeat(15,minmax(0,1fr));align-items:center;min-height:38px}.gr{border-top:1px solid var(--hair)}.gr span{grid-column:1;grid-row:1;font-size:16px;line-height:1.25;padding:8px 8px 8px 0}.gr i{grid-row:1;height:18px;border:var(--l2) solid var(--ink);border-radius:var(--r)}.gr i.s{background:var(--major);border-color:var(--major)}
-.pager{display:flex;margin-top:var(--s7)}
 .pi-nav nav{flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:1000px){.pi-nav{flex-wrap:wrap}.pi-nav nav{justify-content:flex-start;margin-left:-11px;gap:0}}
 @media(max-width:560px){.pi-nav nav{margin-left:-6px}}
 @media(max-width:700px){thead{display:none}table,tbody,tr,th,td{display:block;width:auto!important}tr{border-top:1px solid var(--hair);padding:var(--s4) 0}th,td{border:0;padding:0}td{margin-top:var(--s3)}td::before{content:attr(data-l);display:block;font:500 var(--f-micro)/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}.pi-plate{padding:var(--s4)}.gh,.gr{grid-template-columns:92px repeat(15,minmax(0,1fr))}.gh .pi-micro{font-size:9px}.gr span{font-size:14px}}
 @media(max-width:600px){.map{grid-template-columns:1fr}}
 @media(max-width:360px){.pi-plate{padding:13px}.gh,.gr{grid-template-columns:76px repeat(15,minmax(0,1fr))}}
-@media print{.pi-section+.pi-section{margin-top:55px}tr{break-inside:avoid}.pager{display:none}}
+@media print{.pi-section+.pi-section{margin-top:55px}tr{break-inside:avoid}}
 /* Pitch pages: one reading column */
 .txt{margin-top:var(--s5)}.txt>p,.item p{max-width:var(--measure)}.txt>p+p,.item p+p{margin-top:1em}
 .item{margin-top:var(--s5)}.item:first-child{margin-top:0}.item .pi-sub{margin-bottom:var(--s2);font-size:clamp(24px,2vw,30px)}.item+p{margin-top:var(--s6)}
@@ -31,8 +30,8 @@ tbody th{font:700 21px/1.25 var(--disp);letter-spacing:-.01em}
 @media(min-width:1001px){
 .has-photo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:var(--s6);align-items:start}
 .has-photo>*{grid-column:1}
-.has-photo>.photo{grid-column:2;grid-row:1/span 30;position:sticky;top:34px;margin:0}
-.has-photo>.photo img{aspect-ratio:4/5;max-height:calc(100vh - 68px)}
+.has-photo>.photo{grid-column:2;grid-row:1/span 30;position:sticky;top:89px;margin:0}
+.has-photo>.photo img{aspect-ratio:4/5;max-height:calc(100vh - 123px)}
 .has-photo .pi-title{font-size:clamp(47px,6.4vw,110px)}}
 @media print{.has-photo{display:block}.photo img{max-height:377px}}
 .has-photo>.photo+.pi-section{margin-top:clamp(55px,7vw,110px)}
@@ -53,7 +52,6 @@ tbody th{font:700 21px/1.25 var(--disp);letter-spacing:-.01em}
 .poster .note>div{grid-column:2;border-left:2px solid var(--line);margin-left:calc(var(--s4)*-.5 - 1px);padding:var(--s4) 0 var(--s7) calc(var(--s4)*.5)}
 .poster .note h3{margin-bottom:var(--s4)}
 .poster .part:last-of-type{border-bottom:8px solid var(--line)}
-.poster .pager{margin-top:var(--s6)}
 @media(max-width:1000px){.poster .ch{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--s3)}.poster .ch h3{grid-column:1/-1}}
 @media(max-width:700px){.poster .big,.poster .ch{grid-template-columns:minmax(0,1fr);row-gap:var(--s4)}.poster .ch{row-gap:var(--s2);padding-bottom:var(--s5)}.poster .big{padding-bottom:var(--s6)}
 .poster .note{grid-template-columns:minmax(0,1fr) minmax(0,5fr);column-gap:0}.poster .note>div{margin:0;padding:var(--s3) 0 var(--s6) var(--s3)}}
@@ -141,3 +139,10 @@ body.pi-page:has(>main.poster){padding-bottom:0}
 @media(max-width:1000px){.gp .specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:701px) and (max-width:1000px){.gp .specs li:last-child{grid-column:1/-1}}
 @media(max-width:700px){.gp .specs{grid-template-columns:minmax(0,1fr);gap:var(--s5)}}
+/* The menu stays at the top. On small screens the title scrolls away and the links stay, in one row that swipes. */
+html{scroll-padding-top:89px}
+.pi-nav{position:sticky;top:var(--strip);z-index:50;background:var(--paper);padding-block:13px;border-bottom:1px solid var(--hair)}
+@media(max-width:1000px){.pi-nav{top:calc(var(--strip) - 39px);gap:5px;padding-block:13px 3px}.pi-nav>a:first-child{flex:0 0 100%;font-size:18px}
+.pi-nav nav{flex:0 0 calc(100% + 2*var(--p));margin-inline:calc(var(--p)*-1);padding-inline:calc(var(--p) - 11px);box-sizing:border-box;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.pi-nav nav::-webkit-scrollbar{display:none}.pi-nav nav a{flex:none;padding:10px 11px;font-size:16px}.pi-nav a:focus-visible{outline-offset:-3px}}
+@media print{.pi-nav{position:static}}
+.pi-page::before{z-index:60}  /* the orange strip stays above the sticky menu */
