@@ -15,38 +15,128 @@
   },
   "redirects": [
     {
+      "source": "/about.html",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/photography.html",
+      "destination": "/photography/",
+      "permanent": true
+    },
+    {
+      "source": "/work.html",
+      "destination": "/work/",
+      "permanent": true
+    },
+    {
+      "source": "/work/allcampus.html",
+      "destination": "/work/allcampus/",
+      "permanent": true
+    },
+    {
+      "source": "/work/cross-training.html",
+      "destination": "/work/cross-training/",
+      "permanent": true
+    },
+    {
+      "source": "/work/genomics.html",
+      "destination": "/work/genomics/",
+      "permanent": true
+    },
+    {
+      "source": "/work/healing-track.html",
+      "destination": "/work/healing-track/",
+      "permanent": true
+    },
+    {
+      "source": "/work/studio-leadership.html",
+      "destination": "/work/studio-leadership/",
+      "permanent": true
+    },
+    {
+      "source": "/work/the-photographic-journal.html",
+      "destination": "/work/the-photographic-journal/",
+      "permanent": true
+    },
+    {
+      "source": "/work/the-inbetween.html",
+      "destination": "/work/the-inbetween/",
+      "permanent": true
+    },
+    {
+      "source": "/work/the-outliers.html",
+      "destination": "/work/the-outliers/",
+      "permanent": true
+    },
+    {
+      "source": "/workbench/creative-cross-training/author.html",
+      "destination": "/workbench/creative-cross-training/author/",
+      "permanent": true
+    },
+    {
+      "source": "/workbench/creative-cross-training/contents.html",
+      "destination": "/workbench/creative-cross-training/contents/",
+      "permanent": true
+    },
+    {
+      "source": "/workbench/creative-cross-training/details.html",
+      "destination": "/workbench/creative-cross-training/details/",
+      "permanent": true
+    },
+    {
+      "source": "/workbench/creative-cross-training/market.html",
+      "destination": "/workbench/creative-cross-training/market/",
+      "permanent": true
+    },
+    {
+      "source": "/workbench/creative-cross-training/readers.html",
+      "destination": "/workbench/creative-cross-training/readers/",
+      "permanent": true
+    },
+    {
+      "source": "/workbench/gear-closet/gear.html",
+      "destination": "/workbench/gear-closet/gear/",
+      "permanent": true
+    },
+    {
+      "source": "/workbench/miami-to-lake-okeechobee/history.html",
+      "destination": "/workbench/miami-to-lake-okeechobee/history/",
+      "permanent": true
+    },
+    {
+      "source": "/workbench/miami-to-lake-okeechobee/places.html",
+      "destination": "/workbench/miami-to-lake-okeechobee/places/",
+      "permanent": true
+    },
+    {
       "source": "/workbench/gear-closet/kits.html",
       "destination": "/workbench/gear-closet/",
       "permanent": false
     },
     {
       "source": "/contact.html",
-      "destination": "/about.html#contact",
-      "permanent": false
-    },
-    {
-      "source": "/work.html",
-      "destination": "/#work",
+      "destination": "/about/#contact",
       "permanent": false
     },
     {
       "source": "/work/archa.html",
-      "destination": "/work/allcampus.html",
+      "destination": "/work/allcampus/",
       "permanent": false
     },
     {
       "source": "/work/design-direction.html",
-      "destination": "/work/studio-leadership.html",
+      "destination": "/work/studio-leadership/",
       "permanent": false
     },
     {
       "source": "/work/photography.html",
-      "destination": "/photography.html",
+      "destination": "/photography/",
       "permanent": false
     },
     {
       "source": "/work/portraits.html",
-      "destination": "/photography.html",
+      "destination": "/photography/",
       "permanent": false
     },
     {

@@ -18,3 +18,18 @@
 .pi-nav .pi-theme{position:absolute;top:26px;right:var(--p);margin:0 -8px 0 0}
 }
 @media (max-width:384px){.pi-nav{font-size:clamp(.84375rem,4.3vw,1rem)}.pi-nav nav{gap:14px}}
+/* Phone menu */
+.pi-nav .menu{display:none}
+@media (max-width:620px){
+html .pi-nav.site.js{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:16px;padding-bottom:8px;font-size:1rem}
+html .pi-nav.site.js .menu{display:grid;place-items:center;width:44px;height:44px;margin:0 -10px 0 0;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:var(--r)}
+.pi-nav.site .menu svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5}
+.pi-nav.site .menu .b,.pi-nav.site.open .menu .a{display:none}.pi-nav.site.open .menu .b{display:inline}
+html .pi-nav.site.js nav{display:none;position:absolute;z-index:30;top:100%;left:0;right:0;width:auto;max-width:none;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:8px var(--p) 24px;background-color:var(--paper);border-bottom:1px solid var(--ink)}
+html .pi-nav.site.js.open nav{display:flex}
+html .pi-nav.site.js nav a{display:block;margin:0;padding:12px 0;font:700 1.5rem/1.2 var(--disp);letter-spacing:-.0125em}
+html .pi-nav.site.js nav a::after{content:none}
+.pi-nav.site .menu:focus-visible,html .pi-nav.site.js nav a:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+}
+@media print{.pi-nav.site .menu{display:none!important}}
+@media (max-width:620px){html .pi-nav.site.js .pi-theme{position:relative;top:0;right:auto;width:44px;height:44px;margin:4px 0 0 -12px}}
