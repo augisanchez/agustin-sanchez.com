@@ -2314,3 +2314,4 @@ html .nav.js nav a::after{content:none}
 .case .pbs p{margin:0;font:400 1.125rem/1.45 var(--sans);color:inherit;max-width:24em;text-wrap:pretty}
 @media (max-width:1000px){.case .pbs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.case .pbs{grid-template-columns:minmax(0,1fr);margin-top:34px}.case .pbs>li{flex-direction:row;gap:21px;padding:26px 21px}.pbs svg{width:70px;height:56px}}
+@media (min-width:900px){.case .imp .tiles:not(:has(>li:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))}}
