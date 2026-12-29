@@ -74,12 +74,6 @@
 /* Clear block: the ink block inverted. The page is the fill, one ink line draws the edge and the cuts. */
 .pi-clear{--block:var(--paper);--on-block:var(--ink);--cut-c:var(--ink);padding:var(--cut)}
 
-/* Dark mode: set data-theme="dark" on <html>. The page is charcoal, ink blocks sink below it. Soft page colors on bone, saturated ones here. Screen only. */
-@media screen{html[data-theme=dark]{color-scheme:dark;--ink:var(--bone);--paper:#242528;--block:#121315;--hair:rgba(239,235,226,.24);--quiet:#B9B6B0;--major:#FF5A1F;--tick:rgba(239,235,226,.36);--tick2:rgba(239,235,226,.5)}
-[data-theme=dark]:is([data-c=home],[data-c=cross-training]),[data-theme=dark] :is([data-c=home],[data-c=cross-training]){--major:#FF5A1F}
-[data-theme=dark]:is([data-c=yellow],[data-c=allcampus]),[data-theme=dark] :is([data-c=yellow],[data-c=allcampus]){--major:#FFC629}
-[data-theme=dark]:is([data-c=pink],[data-c=healing-track]),[data-theme=dark] :is([data-c=pink],[data-c=healing-track]){--major:#FF9BD2}
-[data-theme=dark]:is([data-c=green],[data-c=studio]),[data-theme=dark] :is([data-c=green],[data-c=studio]){--major:#2FB36B}
-[data-theme=dark]:is([data-c=blue],[data-c=genomics]),[data-theme=dark] :is([data-c=blue],[data-c=genomics]){--major:#7C9BFF}
-[data-theme=dark]:is([data-c=lime],[data-c=tpj]),[data-theme=dark] :is([data-c=lime],[data-c=tpj]){--major:#D3F23A}
+/* Dark mode: set data-theme="dark" on <html>. The page is charcoal, ink blocks sink below it. The page colors are the same in both modes. Screen only. */
+@media screen{html[data-theme=dark]{color-scheme:dark;--ink:var(--bone);--paper:#242528;--block:#121315;--hair:rgba(239,235,226,.24);--quiet:#B9B6B0;--tick:rgba(239,235,226,.36);--tick2:rgba(239,235,226,.5)}
 }
