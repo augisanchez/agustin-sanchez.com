@@ -43,7 +43,7 @@
   --s8:144px;
   --s9:233px;
   --s10:377px;
-  --p:clamp(20px,4vw,64px);
+  --g:clamp(20px,4vw,64px);--p:var(--g);
   --rowgap:clamp(56px,8vh,110px);
   --gb:14px;
   --reg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='400'%3E%3Cpath d='M5.5 0v11M0 5.5h11' stroke='%231B1C1F' stroke-width='1' opacity='.34'/%3E%3C/svg%3E");
@@ -94,7 +94,7 @@ h2{font-size:var(--f-sec);line-height:1;letter-spacing:-.0175em;margin-bottom:24
 .nav a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:3px;transition:background-size .3s var(--out)}
 .nav a[aria-current]{background-size:100% 2px}
 .big{padding:clamp(28px,5vh,56px) var(--p) 0;font-size:clamp(2.4375rem,6.7vw,7.375rem);max-width:12.6em}
-.who{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,64px);padding:clamp(32px,6vh,64px) var(--p) 0}
+.who{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--g);padding:clamp(32px,6vh,64px) var(--p) 0}
 .who img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:34% 50%}
 .who p{font-size:clamp(1.25rem,2vw,1.875rem);line-height:1.32;letter-spacing:-.0075em;max-width:23em;text-wrap:pretty}
 .who p+p{margin-top:.8em}
@@ -129,7 +129,7 @@ h2{font-size:var(--f-sec);line-height:1;letter-spacing:-.0175em;margin-bottom:24
 figcaption{font-size:var(--f-note);line-height:1.4;max-width:32em!important;text-wrap:pretty;color:var(--mid);margin-top:10px}
 mark{background:none;color:currentColor;border-bottom:2px dashed}
 /* case proportions. Content is 1240px at most. Hero, title, section titles, quote, results: 100%. Text: 66%. Pictures: 100% or 66%. Phones: everything 100% */
-.case,.after{--p:max(clamp(20px,4vw,64px),calc(50% - 620px));--body:66%}
+.case,.after{--p:max(var(--g),calc(50% - 620px));--body:66%}
 @media (max-width:700px){.case{--body:100%}}
 .t>:not(h3),.facts div,.f>*,.p>*{max-width:var(--body)}
 .case .big{font-size:var(--f-title);letter-spacing:-.025em;line-height:.95;max-width:none}
@@ -429,7 +429,7 @@ html{scroll-behavior:auto}}
 /* Story case studies: one column and larger text.
    --col is the one column: titles, text and pictures share it. It is measured in body text, so a line holds about 65
    characters from tablet up, whatever the size. Every size grows in a straight line with the window. */
-.bleed,.bleed+.after{--f-note:clamp(1.0625rem,.96875rem + .35vw,1.375rem);--f-body:clamp(1.25rem,1.05625rem + 1.05vw,2.25rem);--f-lead:clamp(1.6875rem,1.375rem + 1.55vw,3.125rem);--f-quote:clamp(2.625rem,1.25rem + 6vw,8.25rem);--col:calc(var(--f-body)*32);--p:max(clamp(20px,4vw,64px),calc(50% - var(--col)/2));--body:100%;font-size:var(--f-note)}
+.bleed,.bleed+.after{--f-note:clamp(1.0625rem,.96875rem + .35vw,1.375rem);--f-body:clamp(1.25rem,1.05625rem + 1.05vw,2.25rem);--f-lead:clamp(1.6875rem,1.375rem + 1.55vw,3.125rem);--f-quote:clamp(2.625rem,1.25rem + 6vw,8.25rem);--col:calc(var(--f-body)*32);--p:max(var(--g),calc(50% - var(--col)/2));--body:100%;font-size:var(--f-note)}
 .bleed .desc{font-size:var(--f-lead);line-height:1.18;letter-spacing:-.015em;max-width:none;text-wrap:pretty}
 .bleed .t .lead{font-size:calc(var(--f-lead)*1.12);line-height:1.14;font-weight:500}
 .bleed figcaption{max-width:none!important}
@@ -496,7 +496,7 @@ html{scroll-behavior:auto}}
 /* Case study template, December pass.
    Headers 25% larger. Pictures run a little wider than the text, so a screenshot reads as a picture and not more text.
    Every picture carries the same shadow: offset down and right at 45°, drawn as diagonal lines */
-.bleed,.bleed+.after{--f-sec:clamp(2.5625rem,2.03125rem + 2.58vw,4.9375rem);--f-title:clamp(3rem,2.34375rem + 4.44vw,7.1875rem);--f-h4:calc(var(--f-lead)*1.25);--ow:calc(clamp(20px,4vw,64px) - 10px);--pi:max(10px,calc(var(--p) - var(--ow)));--sh:clamp(4px,.45vw,8px)}
+.bleed,.bleed+.after{--f-sec:clamp(2.5625rem,2.03125rem + 2.58vw,4.9375rem);--f-title:clamp(3rem,2.34375rem + 4.44vw,7.1875rem);--f-h4:calc(var(--f-lead)*1.25);--ow:calc(var(--g) - 10px);--pi:max(10px,calc(var(--p) - var(--ow)));--sh:clamp(4px,.45vw,8px)}
 .bleed .t h4,.bleed .crew>h4,.bleed .crew .rl h4{font-size:var(--f-h4)}
 .bleed .day h4{font-size:calc(var(--f-h4)*.82)}
 .bleed .imp h3{font-size:var(--f-title)}
@@ -1312,7 +1312,7 @@ main a:not(.btn):not(.next):not(.row),.case .t a{color:var(--ink);text-decoratio
 .sec.hello p{font-size:clamp(1.125rem,1.6vw,1.4375rem);line-height:1.5;letter-spacing:-.005em;max-width:none}
 
 /* ---------- Detail page: opening ---------- */
-.case .open{--p:clamp(20px,4vw,64px);margin:var(--s3) var(--p) 0;background:var(--major);color:var(--ink);display:grid;grid-template-columns:34px minmax(0,1fr)}
+.case .open{--p:var(--g);margin:var(--s3) var(--p) 0;background:var(--major);color:var(--ink);display:grid;grid-template-columns:34px minmax(0,1fr)}
 .case .open .in{padding:var(--pad);min-width:0}
 .case .open .big{margin:0 0 0 -.04em;padding:0;max-width:none;font-size:clamp(2.9375rem,13.2vw,14.5625rem);letter-spacing:-.025em;line-height:.8}
 .case .open.long .big{font-size:clamp(2.5rem,7.6vw,9rem);line-height:.88}
@@ -1842,7 +1842,7 @@ html:has(.lost.full)::before{background:var(--block)}
    2px bone lines cut the block into cells and run off its edges. There is no outline. Plex Mono 11px throughout.
    The AS cell takes the page color and is always a square: its width equals the rows it spans.
    Layout follows the block's own width. Phone: role and place, coordinates, icons. 460: one row over icons. 780: icons gain names. 960: links beside the coordinates. */
-:root{--block:var(--k);--on-block:var(--bone);--cut-c:var(--paper);--tick:rgba(27,28,31,.32);--tick2:rgba(27,28,31,.45);--cap:#5A534A;--cut:2px;--ft:clamp(24px,4vh,40px);--fh:62px;--fm:calc(clamp(20px,4vw,64px)/2 - 5.5px);--fv:max(13px,var(--fm))}
+:root{--block:var(--k);--on-block:var(--bone);--cut-c:var(--paper);--tick:rgba(27,28,31,.32);--tick2:rgba(27,28,31,.45);--cap:#5A534A;--cut:2px;--ft:clamp(24px,4vh,40px);--fh:62px;--fm:calc(var(--g)/2 - 5.5px);--fv:max(13px,var(--fm))}
 @media (max-width:801px){:root{--fh:76px}}
 @media (max-width:560px){:root{--fm:20px}}  /* phones have no ruler or marks: use the content margin */
 .ft{flex:none;container:ft/inline-size;margin:var(--s6) var(--fm) var(--fv)}
@@ -1866,7 +1866,7 @@ html:has(.lost.full)::before{background:var(--block)}
    One solid block with 2px bone lines cutting it, no outline. The same 2px cut separates it from the colored opening above. Type stays as it was: mono labels, Inter values.
    It answers to its own width: across, two by two, then a stack. */
 .case .open{border-radius:var(--r) var(--r) 0 0}
-.case .ticket{--p:clamp(20px,4vw,64px);margin:var(--cut) var(--p) 0;container:facts/inline-size}
+.case .ticket{--p:var(--g);margin:var(--cut) var(--p) 0;container:facts/inline-size}
 .case .ticket .facts{margin:0;border:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--cut);padding:0!important;background:var(--cut-c);color:var(--on-block);border-radius:0 0 var(--r) var(--r);overflow:hidden}
 .case .ticket .facts div,.case .ticket .facts div:first-child{grid-column:auto;display:block;border:0;padding:16px 21px 18px;background:var(--block)}
 .case .ticket .facts dt{border:0;padding:0 0 6px}
@@ -1898,7 +1898,7 @@ html:has(.lost.full)::before{background:var(--block)}
 .case .crew li>p,.case .crew li:last-child>p,.case .crew li:nth-last-child(2):nth-child(odd)>p{grid-area:2/1/auto/-1;padding:16px 21px 21px}}
 /* results: the band is the block, so its cuts run to the edges of the screen and off the bottom */
 .case .imp{padding-bottom:0;padding-inline:0;container-type:inline-size}
-.case .imp>:is(.tiles,.src){--p:max(clamp(20px,4vw,64px),calc(50cqw - var(--col)/2))}  /* the page margin, measured from the band, because % means the cell inside a cell */
+.case .imp>:is(.tiles,.src){--p:max(var(--g),calc(50cqw - var(--col)/2))}  /* the page margin, measured from the band, because % means the cell inside a cell */
 .case .imp>:not(.tiles,.src,.rail){margin-inline:var(--p)}
 .case .imp .main{border:0;border-radius:0;margin-top:var(--s6);padding:0 0 var(--s6)}
 .case .imp .tiles,.case .imp .tiles:has(>li:nth-child(4)){--in:clamp(21px,2.4vw,34px);margin:0;gap:var(--cut);padding-top:var(--cut);background:var(--cut-c);border-radius:0}
@@ -2078,7 +2078,7 @@ main>.big,.ab-open .big{font-size:clamp(4.5rem,max(9.6vw,10.45vw - .75rem),15.93
 .case .open .big{font-size:clamp(2.9375rem,max(15.6vw,22.3vw - 6rem),29.6875rem)}
 .case .open.long .big{font-size:clamp(2.5rem,max(7.6vw,12.1vw - 4.0625rem),15.3125rem)}
 .case .imp .main h4{font-size:clamp(2.9375rem,2.875rem + 7.5vw,14.875rem)}
-@media (min-width:821px){.case .imp .main h4{margin-right:calc((100% - 100cqi)/2 + clamp(20px,4vw,64px))}}  /* the result runs to the right page margin, wider than the text */
+@media (min-width:821px){.case .imp .main h4{margin-right:calc((100% - 100cqi)/2 + var(--g))}}  /* the result runs to the right page margin, wider than the text */
 .hero .big{font-size:clamp(3.5rem,min(2.625rem + 6.96vw,16.9svh),13.75rem)}
 .hero .hero-line{font-size:clamp(2.1875rem,min(4.7vw,8svh),7.5rem)}  /* the second line keeps its own size */
 /* Phones: the longest word always fits its line */
@@ -2326,7 +2326,7 @@ html .nav.js nav a::after{content:none}
 .case .imp.band .tiles .mk{display:block;margin:0 0 21px}
 .case .imp.band .tiles p{margin:0;font:600 clamp(1.125rem,1.7vw,1.5rem)/1.35 var(--sans);max-width:22em}
 .case .imp.band .tiles p+p{margin-top:13px;padding-top:13px;border-top:2px dashed var(--rule)}
-.case .imp.band .pbs{--in:clamp(21px,2.4vw,34px);--p:max(clamp(20px,4vw,64px),calc(50cqw - var(--col)/2));margin:var(--s6) 0 0;padding-top:var(--cut);gap:var(--cut);background:var(--cut-c);border-radius:0}
+.case .imp.band .pbs{--in:clamp(21px,2.4vw,34px);--p:max(var(--g),calc(50cqw - var(--col)/2));margin:var(--s6) 0 0;padding-top:var(--cut);gap:var(--cut);background:var(--cut-c);border-radius:0}
 .case .imp.band .pbs>li{padding:var(--s5) var(--in) var(--s6)}
 @media (min-width:1001px){.case .imp.band .pbs{grid-template-columns:calc(var(--p) + (100% - 2*var(--p) - 2*var(--cut))/3) minmax(0,1fr) calc(var(--p) + (100% - 2*var(--p) - 2*var(--cut))/3)}
 .case .imp.band .pbs>li:nth-child(3n+1){padding-left:var(--p)}.case .imp.band .pbs>li:nth-child(3n){padding-right:var(--p)}}
@@ -2439,3 +2439,23 @@ html .nav.js nav a::after{content:none}
 /* Next card: heading above, arrow by the title */
 .after.rel .next .txt strong .ic{width:.5em;height:.5em;margin-left:.25em;vertical-align:.06em}
 /* end Next card */
+
+/* TPJ archive map */
+.tpjmap .mpg{position:relative;aspect-ratio:100/77}
+.tpjmap .mpg>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tpjmap path{fill:none;stroke:var(--major);stroke-width:2px;vector-effect:non-scaling-stroke}.tpjmap path.mp-any{stroke-dasharray:2 7;stroke-linecap:round;stroke-width:3px}.tpjmap path.mp-who{stroke:var(--bone)}.tpjmap path.more{stroke:var(--bone);stroke-width:1px;opacity:.45}
+.tpjmap .mpr{display:contents}
+.tpjmap .mpf{position:absolute;left:var(--x);top:var(--y);width:13%;display:block;font:400 .9375rem/1.3 var(--sans);color:var(--bone)}.tpjmap .mpf.start{width:19%}
+.tpjmap .mpf img{display:block;width:100%;height:auto;border-radius:var(--r)}.tpjmap .mpf.start img{outline:3px solid var(--major);outline-offset:3px}
+.tpjmap .mpf b{display:block;margin-top:8px;font-weight:600}.tpjmap .mpf.start b{margin-top:12px}.tpjmap .mpf span{display:block}
+.tpjmap .mpe{position:absolute;left:var(--x);top:var(--y);width:3.6%;aspect-ratio:5/6;border:1px solid var(--bone);border-radius:2px;opacity:.45}
+.case .tpjmap strong{position:absolute;left:var(--x);top:var(--y);z-index:1;padding:5px 10px 6px;border-radius:var(--r);background:var(--major);color:var(--k);font:600 1rem/1.2 var(--sans);white-space:nowrap}
+.case .tpjmap .mp-who strong{background:var(--bone)}.case .tpjmap .mp-any strong{background:var(--block);color:var(--major);box-shadow:inset 0 0 0 2px var(--major)}
+@media (max-width:1100px){.tpjmap .mpg{aspect-ratio:auto;display:grid;gap:34px}.tpjmap :is(.mpg>svg,.mpe){display:none}.tpjmap .mpf,.tpjmap .mpf.start{position:static;width:auto}.tpjmap .mpf.start{max-width:260px;padding:6px}
+.tpjmap .mpr{display:grid;grid-template-columns:repeat(2,minmax(0,200px));gap:13px 16px;position:relative;padding-left:21px;border-left:2px solid var(--major)}.tpjmap .mpr.mp-who{border-color:var(--bone)}.tpjmap .mpr.mp-any{border-left-style:dashed}
+.case .tpjmap strong{position:static;grid-column:1/-1;justify-self:start}}
+@media (min-width:621px) and (max-width:1100px){.tpjmap .mpg{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);column-gap:34px}.tpjmap .mpf.start{grid-row:1/4;align-self:start;max-width:none}.tpjmap .mpr{grid-column:2}}
+/* end TPJ archive map */
+
+/* Tablets: a wider page margin on articles, so the reading bar has its own column and the tabs never sit under it */
+@media (min-width:561px) and (max-width:1099px){:root:has(.case,.note){--g:clamp(60px,9.5vw,80px)}.read{left:calc((var(--g) - min(4vw,34px))/2 - 8px)}}
