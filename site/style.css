@@ -2196,9 +2196,9 @@ main>.big+.sec{padding-top:var(--s6)}
 .case .t .arc{margin:0;padding:2px;display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:2px;max-width:none;width:auto;background:var(--ink);border-radius:var(--r);overflow:hidden}
 .case .arc div{display:flex;flex-direction:column;justify-content:space-between;gap:55px;margin:0;padding:21px 34px 34px 21px;border:0;background:var(--paper);color:var(--ink)}
 .case .arc div:last-child{grid-column:1/-1}
-.case .arc dt{margin:0;padding:0;font:700 1.125rem/1.2 var(--disp);color:var(--ink);display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:-.01em}
-.case .arc dt::before{content:"";width:13px;height:13px;background:var(--major)}
-.case .arc dd{margin:0;padding:0;font:600 clamp(1.4375rem,2vw,1.8125rem)/1.28 var(--disp);letter-spacing:-.0175em;max-width:24em;text-wrap:pretty}
+.case .part .t>dl.arc.arc{max-width:none;margin-left:0}
+.case .arc dt{margin:0;padding:0;font:700 clamp(2rem,3.6vw,3.25rem)/1 var(--disp);color:var(--ink);text-transform:none;letter-spacing:-.0225em}
+.case .arc dd{margin:0;padding:0;font:500 clamp(1.1875rem,1.6vw,1.4375rem)/1.4 var(--sans);letter-spacing:-.0075em;max-width:30em;text-wrap:pretty}
 .case .use{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin:55px var(--p) 0;padding:2px;list-style:none;background:var(--ink);border-radius:var(--r);overflow:hidden}
 .case .use li{display:flex;flex-direction:column;margin:0;padding:0;border:0;min-width:0;background:var(--paper)}
 .case .use li::before,.case .use li::after{content:none!important}
