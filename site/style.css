@@ -22,6 +22,7 @@
   --blue:var(--ink);
   --hi:var(--ink);
   /* Type */
+  --sans:"Inter",Arial,sans-serif;   /* reading text */
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --f-note:1rem;
   --f-body:clamp(1.125rem,1.6vw,1.4375rem);
@@ -2369,8 +2370,6 @@ html .nav.js nav a::after{content:none}
 .case .imp.band.ethos .ov .im .sp{min-height:0}.case .imp.band.ethos .ov .im img{display:block;width:100%;height:auto;aspect-ratio:1.6;object-fit:cover;object-position:0 0;border-radius:var(--r)}
 @media (max-width:1000px){.case .imp.band.ethos .ov{grid-template-columns:repeat(2,minmax(0,1fr))}.case .imp.band.ethos .ov>li:is(.hi,.co,.cl){grid-column:1/-1;padding-inline:0}.case .imp.band.ethos .ov>li.gr{padding:var(--s5) 0 var(--s5) var(--in)}.case .imp.band.ethos .ov>li.im:nth-last-child(2){padding-left:0}}
 @media (max-width:620px){.case .imp.band.ethos .ov{grid-template-columns:minmax(0,1fr)}.case .imp.band.ethos .ov>li:nth-child(n){grid-column:auto;padding:26px 0}.case .imp.band.ethos .ov>li.ty:nth-child(n){padding:26px 21px}.case .imp.band.ethos .ov .sp{min-height:0}.case .imp.band.ethos .ov .gr .sp,.case .imp.band.ethos .ov .cl .sp{height:144px}.case .imp.band.ethos .ov .co .sp{gap:21px;grid-template-columns:auto auto auto}.case .imp.band.ethos .ov .co .nv{grid-column:1/-1}.case .imp.band.ethos .ov .co .fx,.case .imp.band.ethos .ov .co .ky{grid-column:1/-1}}
-/* --sans was never defined on the site; set here only, so live text elsewhere does not change size */
-.case .ethos,.cd .pi-pp{--sans:"Inter",Arial,sans-serif}
 @media (max-width:360px){.cd strong{font-size:2.0625rem}}
 /* color example: pause and play */
 .cd .pi-pp{position:absolute;right:21px;top:21px;min-height:44px;padding:0 16px;border:1.5px solid var(--k);border-radius:var(--r);background:none;color:var(--k);font:600 1rem/1 var(--sans);cursor:pointer}.cd .pi-pp[hidden]{display:none}
