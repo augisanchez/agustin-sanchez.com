@@ -2397,7 +2397,7 @@ html .nav.js nav a::after{content:none}
 .case .hbp>.in{margin:13px 0 34px;padding:0;max-width:34em;font:400 1.0625rem/1.5 var(--sans);color:inherit}
 .hbp .gd{display:grid;grid-template-columns:7.25rem repeat(4,minmax(0,1fr));grid-template-rows:auto auto 34px auto 34px auto 55px auto;column-gap:13px;position:relative}
 .hbp :is(ol,li){display:contents}
-.case .hbp h5{grid-column:var(--c0);grid-row:1;margin:0 0 13px;padding:0;font:700 1.125rem/1.2 var(--disp);letter-spacing:-.01em;color:inherit}
+.case .hbp h5{grid-column:var(--c0);grid-row:1;margin:0 0 13px;padding:0;font:700 1.25rem/1.2 var(--disp);letter-spacing:-.01em;color:inherit}
 .hbp .ln{grid-column:1;grid-row:var(--r0);align-self:center;font:500 var(--f-micro)/1.3 var(--mono);text-transform:uppercase}
 .case .hbp .bx{grid-column:var(--c0);grid-row:var(--r0);margin:0;padding:13px 16px 16px;max-width:none;border:1.5px solid var(--bone);border-radius:var(--r);font:500 1rem/1.35 var(--sans);color:var(--bone);background:none}
 .case .hbp .bx.p{background:var(--major);border-color:var(--major);color:var(--k)}.case .hbp .bx.c{background:var(--bone);color:var(--k)}.case .hbp .bx.s{border-style:dashed}
@@ -2417,3 +2417,25 @@ html .nav.js nav a::after{content:none}
 .case .gxearly img{display:block;width:100%;height:auto;border-radius:2px}
 .case .gxearly li span{display:block;margin-top:.5rem;font:600 .875rem/1.3 var(--sans)}
 @media(max-width:700px){.case .gxearly ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Workflow diagram: the standard for case studies */
+.case .wfl ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:0}
+.case .wfl ol>li{display:grid;grid-row:span var(--rows);grid-template-rows:subgrid;align-content:start;margin:0;padding:0 16px;border:0;border-left:1.5px solid var(--bone);color:var(--bone);background:none}
+.case .wfl ol>li:first-child{padding-left:0;border-left:0}.case .wfl ol>li:last-child{padding-right:0}
+.wfl li::before,.wfl li::marker{content:none}
+.wfl svg{display:block;width:100%;max-width:156px;height:auto}.wfl circle.on{fill:var(--major)}.wfl circle.off{fill:var(--bone)}
+.case .wfl .wfn{margin:13px 0 0;padding:0;max-width:none;font:500 var(--f-micro)/1.35 var(--mono);text-transform:uppercase;color:var(--bone)}
+.case .wfl h5{margin:21px 0 0;padding:0;font:700 1.25rem/1.2 var(--disp);letter-spacing:-.01em;color:var(--bone)}
+.case .wfl .wfq{margin:5px 0 0;padding:0;max-width:none;font:600 1rem/1.35 var(--sans);color:var(--major)}
+.case .wfl ul{list-style:none;margin:13px 0 0;padding:0;display:block}
+.case .wfl ul li{display:block;margin:0;padding:8px 0;border:0;border-top:1px solid color-mix(in srgb,var(--bone) 40%,transparent);background:none;font:400 1rem/1.35 var(--sans);color:var(--bone)}
+.case .wfl .wfs s{display:block;margin:0 0 5px;padding:8px 10px;border:1.5px dashed var(--bone);border-radius:var(--r);font:400 .9375rem/1.3 var(--sans);color:var(--bone);text-decoration-thickness:1px}
+.case .wfl .wfb{margin:21px 0 0;padding:13px 16px;max-width:none;border-radius:var(--r);background:var(--major);color:var(--k);font:600 1.0625rem/1.35 var(--sans)}
+@media (max-width:1100px){.case .wfl ol{display:block}.case .wfl ol>li,.case .wfl ol>li:is(:first-child,:last-child){display:block;padding:21px 0;border-left:0;border-top:1.5px solid var(--bone)}.case .wfl ol>li:first-child{padding-top:0;border-top:0}
+.wfl svg{width:104px}}
+.case .wfl .key i.ks,.case .wfl .key i.kn{border-radius:50%}.case .wfl .key i.kn{width:5px;height:5px;background:var(--bone);border:0}
+/* end Workflow diagram */
+
+/* Next card: heading above, arrow by the title */
+.after.rel .next .txt strong .ic{width:.5em;height:.5em;margin-left:.25em;vertical-align:.06em}
+/* end Next card */
