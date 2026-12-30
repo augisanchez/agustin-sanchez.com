@@ -1848,7 +1848,9 @@ html:has(.lost.full)::before{background:var(--block)}
 .ft{flex:none;container:ft/inline-size;margin:var(--s6) var(--fm) var(--fv)}
 .ftg{display:grid;grid-template-columns:62px minmax(0,1fr) auto;grid-template-areas:"as nm ct" "as geo geo" "lk lk lk";gap:var(--cut);background:var(--cut-c);color:var(--on-block);font:500 var(--f-micro)/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;font-variant-numeric:tabular-nums;border-radius:var(--r);overflow:hidden}
 .ftg>*{min-width:0;box-sizing:border-box;min-height:30px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 9px;white-space:nowrap;background:var(--block)}
-.ftg .as{grid-area:as;justify-content:center;padding:0;background:var(--major);color:var(--k);font-weight:700}
+.ftg .as{grid-area:as;justify-content:center;padding:0;background:var(--major);color:var(--k)}
+.ftg .as svg{width:48px;height:auto}
+@media print{.ftg .as svg{width:28px}}
 .ftg .nm{grid-area:nm}.ftg .ct{grid-area:ct}.ftg .geo{grid-area:geo}
 .ftg .lk{grid-area:lk;padding:0;gap:var(--cut);min-height:44px;background:none}
 .ftg .lk a{position:relative;flex:1 1 0;min-width:0;align-self:stretch;display:flex;align-items:center;justify-content:center;gap:7px;background:var(--block);color:inherit;text-decoration:none;transition:background-color var(--t4) var(--out),color var(--t4) var(--out)}
