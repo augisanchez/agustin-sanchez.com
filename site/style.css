@@ -1914,11 +1914,14 @@ html:has(.lost.full)::before{background:var(--block)}
 .case .imp .tiles:has(>li:nth-child(4))>li:nth-child(even){padding-left:var(--in);padding-right:var(--p)}}
 .case .imp .tiles+.src{margin:0;padding:21px var(--p) 34px;border-top:var(--cut) solid var(--cut-c);max-width:none}
 /* roles on Home */
-.roles ul{display:grid;gap:var(--cut);background:var(--cut-c);border:0;border-radius:var(--r);overflow:hidden}
+/* a quiet block, one step darker than the page, the same as the tiles on About */
+.roles{--cell:color-mix(in srgb,#000 6%,var(--paper))}html[data-theme=dark] .roles{--cell:color-mix(in srgb,var(--block) 55%,var(--paper))}
+.roles ul{display:grid;gap:var(--cut);border:0}
+.roles .job:first-child{clip-path:inset(0 0 0 -8px round 0 var(--r) 0 0)}.roles .job:last-child{clip-path:inset(0 round 0 0 var(--r) var(--r))}
 .roles .job{border:0;padding:0;gap:var(--cut);align-items:stretch;grid-template-columns:calc((100% - 2*var(--gut))/3 + var(--gut)/2 - 1px) minmax(0,1fr) 144px}
-.roles .job>*{display:flex;align-items:center;background:var(--block);color:var(--on-block);padding:17px 21px}
+.roles .job>*{display:flex;align-items:center;background:var(--cell);color:var(--ink);padding:17px 21px}
 .roles .job .y{justify-content:flex-end}
-@media (max-width:820px){.roles .job{grid-template-columns:minmax(0,1fr) auto;gap:0;background:var(--block)}.roles .job strong{padding-bottom:0}.roles .job>span{padding-top:5px}}
+@media (max-width:820px){.roles .job{grid-template-columns:minmax(0,1fr) auto;gap:0;background:var(--cell)}.roles .job strong{padding-bottom:0}.roles .job>span{padding-top:5px}}
 /* the studio wall */
 .case .party{background:none}.case .party>div{background:var(--cut-c)}
 .case .party>div{gap:var(--cut)}
@@ -1966,9 +1969,8 @@ main>.big+.set{padding-top:var(--s6)}
 /* Before and after: labels sit on the right edge of each image, clear of the tab. The tab starts level with the image, as on every other framed image. */
 .case .story figure.ex.ba .tag{height:21px;line-height:21px;margin:0 0 8px!important;padding:0!important;text-align:right;display:block;width:auto}
 .case .story figure.ex.ba .stub{top:29px}
-/* Roles: the current one takes the page color */
-.roles .job.cur>*{background:var(--major);color:var(--k)}
-@media (max-width:820px){.roles .job.cur{background:var(--major)}}
+/* Roles: a bar in the page color hangs off the left of the current one, so its text keeps the shared edge */
+.roles .job.cur{position:relative}.roles .job.cur::before{content:"";position:absolute;top:0;bottom:0;left:-8px;width:8px;background:var(--major)}
 
 /* ===== Stone block (2026-12-24) =====
    The light version of the ink block. Same cells, same cuts, two tokens relabelled. Not a new color: a 12% wash of ink over the page, like the hairlines, so it flips with the mode. For supporting facts that should sit quieter than an ink block. */
